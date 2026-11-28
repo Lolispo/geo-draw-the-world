@@ -458,6 +458,25 @@ does, a throttled tile is visibly distinct from a photo-less one.
 
 ---
 
+## 87. Name Them All: US states and Chinese provinces (owner ask, 2026-11-27)
+
+Two more sets after countries and capitals. A set is plain data run through `fromList()`
+(`js/names-sets.js`) plus one entry in `NAME_SETS` (`js/names-game.js`); the game knows
+nothing about a set's contents. Needs a sourced list with aliases (e.g. "Inner Mongolia" /
+"Nei Mongol") and a continent-hint equivalent or none.
+
+---
+
+## 86. One shared game header and results screen (owner-approved, 2026-11-28)
+
+Every game builds its own top bar (back, title, progress, score) and results screen (big
+score, New best, Play again / Change / Menu): `quiz-game.js`, `draw-game.js`,
+`names-game.js`, `top-n-game.js`, `rank-line-game.js`. Extract `gameHeader()` and
+`resultsPanel()`. Spacing and button wording will even out across games, so show the owner
+before/after per game before shipping.
+
+---
+
 ## 85. Quiz: draw and place questions (batch 2 of the game-modes work)
 
 Owner asked for every game as a quiz question; batch 1 (mix, flag-missing, order, insert,
