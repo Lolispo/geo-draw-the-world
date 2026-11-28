@@ -93,15 +93,6 @@ function blank(canvas, img, hex) {
   return holeCanvas;
 }
 
-// The full flag, for after the answer.
-export async function paintFull(canvas, code) {
-  try {
-    const img = await loadImage(flagUrl(code, 'w640'));
-    canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
-    canvas.getContext('2d').drawImage(img, 0, 0);
-  } catch { /* the blanked or placeholder version stays */ }
-}
-
 // The flag drawn with `fill` showing through its hole.
 export function paintFilled(canvas, holeCanvas, fill) {
   if (!holeCanvas) return;

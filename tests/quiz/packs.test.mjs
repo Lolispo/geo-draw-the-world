@@ -17,6 +17,8 @@ test('every pack names a generator and full rounds build for every level', () =>
         assert.equal(qs.length, pack.size, `${pack.id}/${level}/${pool} seed ${seed}`);
         assert.ok(qs.every((q) => q.type === pack.type));
         assert.equal(new Set(qs.map((q) => q.reveal)).size, qs.length, `${pack.id}/${level}/${pool}: repeated answer`);
+        const flags = qs.map((q) => q.flag).filter(Boolean);
+        assert.equal(new Set(flags).size, flags.length, `${pack.id}/${level}/${pool}: repeated flag`);
       }
     }
   }
@@ -41,6 +43,9 @@ test('pack keys and titles', () => {
   // Flag Color Quiz kept its scores under this key before it became a pack.
   assert.equal(packScoreKey(PACKS.flags), 'flag-quiz-10');
   assert.equal(packTitle(PACKS.flags), 'Flag Color Quiz');
+  // So did Flag Color Picker, 100 points a round in both.
+  assert.equal(packScoreKey(PACKS['flag-picker']), 'flag-picker-10');
+  assert.equal(packTitle(PACKS['flag-picker']), 'Flag Color Picker');
   const flat = { id: 'x', title: 'X' };
   assert.equal(packScoreKey(flat), 'x');
   assert.equal(packTitle(flat), 'X');

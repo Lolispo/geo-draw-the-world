@@ -857,47 +857,7 @@ canvas {
   box-shadow: 0 0 20px #3fb95022;
 }
 
-#screen-flag-picker {
-  padding: 16px 12px;
-  overflow-y: auto;
-  justify-content: flex-start;
-}
-
-/* Flag Color Picker: flag beside the picker (shorter than stacked) */
-.flag-question-area.flag-picker-area {
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 24px;
-  justify-content: center;
-  align-items: center;
-}
-.flag-picker-area .flag-main-wrap { flex: 0 1 auto; }
-.flag-picker-area .flag-main-canvas { max-height: 220px; }
-
-/* Shown vs. live "with your color" preview, side by side */
-.flag-picker-compare {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: flex-start;
-}
-.flag-cmp-panel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-.flag-cmp-cap {
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-dim);
-}
-.flag-picker-area .flag-cmp-canvas { max-height: 160px; max-width: 260px; }
-
-/* Flag Color Picker — HSV picker */
+/* HSV colour picker (js/hsv-picker.js) */
 .picker-wrap {
   display: flex;
   flex-direction: column;
@@ -924,157 +884,7 @@ canvas {
   border-radius: 8px;
   border: 2px solid var(--border);
 }
-.picker-submit { padding: 10px 22px; }
-.picker-reveal { min-height: 28px; }
-.picker-reveal-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  justify-content: center;
-}
-.picker-cmp { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--text-dim); }
-.picker-cmp-sw {
-  display: inline-block;
-  width: 22px;
-  height: 22px;
-  border-radius: 4px;
-  border: 1px solid var(--border);
-  vertical-align: middle;
-}
-.picker-points { font-weight: 700; color: var(--green); }
 .hub-wide { grid-column: 1 / -1; }
-
-.flag-game-container {
-  width: 100%;
-  max-width: 900px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.flag-game-header {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  width: 100%;
-  flex-wrap: wrap;
-}
-.flag-game-header h2 {
-  font-size: 1.15rem;
-  font-weight: 600;
-  flex: 1;
-}
-.flag-game-progress {
-  font-size: 0.9rem;
-  color: var(--text-dim);
-  font-variant-numeric: tabular-nums;
-}
-.flag-game-score {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--green);
-  font-variant-numeric: tabular-nums;
-}
-
-.flag-question-area {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-}
-
-.flag-main-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.flag-question-label {
-  font-size: 1.1rem;
-  font-weight: 500;
-  color: var(--text);
-}
-
-.flag-main-display {
-  position: relative;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 2px solid var(--border);
-  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
-}
-
-.flag-main-canvas {
-  display: block;
-  max-width: 400px;
-  max-height: 260px;
-  width: auto;
-  height: auto;
-  border: none;
-  box-shadow: none;
-  border-radius: 0;
-}
-
-.flag-main-name {
-  font-size: 1.2rem;
-  font-weight: 600;
-  text-align: center;
-}
-
-/* Flag results */
-.flag-results-panel {
-  max-width: 500px;
-  width: 100%;
-  margin: 0 auto;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  animation: fadeIn 0.3s ease-out;
-}
-
-.flag-results-list {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  max-height: 300px;
-  overflow-y: auto;
-}
-
-.flag-result-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 10px;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  opacity: 0;
-  transform: translateX(10px);
-  animation: scoreRowIn 0.3s ease-out forwards;
-}
-.flag-result-row.correct {
-  background: #3fb95012;
-}
-.flag-result-row.wrong {
-  background: #f8514912;
-}
-.flag-result-name {
-  flex: 1;
-  font-weight: 500;
-}
-
-.flag-result-points {
-  font-size: 0.8rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  min-width: 36px;
-  text-align: right;
-}
-.flag-result-row.correct .flag-result-points { color: var(--green); }
-.flag-result-row.wrong .flag-result-points { color: var(--text-dim); }
 
 /* ========== MOBILE RESPONSIVE ========== */
 @media (max-width: 768px) {
@@ -1203,19 +1013,6 @@ canvas {
 
   .shortcuts-hint {
     display: none;
-  }
-
-  /* Flag Color Picker mobile */
-  .flag-game-header h2 {
-    font-size: 0.95rem;
-    width: 100%;
-  }
-  .flag-main-canvas {
-    max-width: 280px;
-    max-height: 180px;
-  }
-  .flag-question-label {
-    font-size: 0.95rem;
   }
 
   .tweak-controls {

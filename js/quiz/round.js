@@ -85,7 +85,8 @@ export function buildRound({ seed, mode, day }, raw, { territories = false } = {
 }
 
 // A round of one question type, for the menu games in packs.js. No two questions share
-// an answer, which is what makes ten of one type feel like a game rather than a rerun.
+// an answer, or a flag, which is what makes ten of one type feel like a game rather
+// than a rerun.
 export function buildTypeRound({ seed, type, size, mix, opts = {} }, raw, { territories = false } = {}) {
   const qd = makeQuizData(raw, { territories });
   const rng = makeRng(seed);
@@ -99,12 +100,13 @@ export function buildTypeRound({ seed, type, size, mix, opts = {} }, raw, { terr
     for (const b of fallbackBands(band)) {
       for (let i = 0; i < ATTEMPTS && !q; i++) {
         const c = gen(rng, b, qd, { ...opts });
-        if (c && !seen.has(c.reveal)) q = c;
+        if (c && !seen.has(c.reveal) && !(c.flag && seen.has(`flag:${c.flag}`))) q = c;
       }
       if (q) break;
     }
     if (!q) continue;
     seen.add(q.reveal);
+    if (q.flag) seen.add(`flag:${q.flag}`);
     out.push(q);
   }
   return out;

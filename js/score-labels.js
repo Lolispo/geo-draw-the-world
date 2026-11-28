@@ -112,7 +112,8 @@ registerScoreMode({
   format: (rec) => `${rec.score}/1000`,
 });
 
-// flag-quiz-<rounds>: the pack still writes flag-quiz-10, the key the old screen used.
+// flag-quiz-<rounds> and flag-picker-<rounds>: the packs still write the keys the old
+// screens used.
 registerScoreMode({
   group: GROUPS.FLAGS,
   match: (key) => {
@@ -126,7 +127,7 @@ registerScoreMode({
   group: GROUPS.FLAGS,
   match: (key) => {
     const n = prefixed(key, 'flag-picker-');
-    return n == null ? null : { label: 'Flag Color Picker', detail: `${n} rounds` };
+    return n == null ? null : { label: PACKS['flag-picker'].title, detail: `${n} rounds` };
   },
   format: (rec) => `${rec.score} pts`,
 });

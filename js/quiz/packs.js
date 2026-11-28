@@ -50,8 +50,25 @@ export const PACKS = {
     // Three options and a familiar flag are quick to reason out; the clock is what
     // makes it a game.
     timer: { max: 10, grace: 2 },
+    // The clock trims the points, so the results count right answers, not full marks.
+    tally: { word: 'right', min: 1, untimed: true },
+  },
+  'flag-picker': {
+    id: 'flag-picker',
+    title: 'Flag Color Picker',
+    type: 'mix',
+    size: 10,
+    mix: { gentle: 10, easy: 40, medium: 35, hard: 15 },
+    scoreKey: 'flag-picker-10',
+    // A perfect 100 needs the exact shade, so the results count near misses instead.
+    tally: { word: 'close', min: 80 },
   },
 };
+
+// The results line "N of 10 <word>": an answer counts at `min` points or more, judged
+// before the timer's cut when `untimed`. Without a tally it is full marks, "spot on".
+export const SPOT_ON = { word: 'spot on', min: 100 };
+export const packTally = (pack) => (pack && pack.tally) || SPOT_ON;
 
 export const packLevel = (pack, level) => (pack.levels ? (pack.levels[level] ? level : Object.keys(pack.levels)[0]) : null);
 export const packPool = (pack, pool) => (pack.pools ? (pack.pools[pool] ? pool : pack.defaultPool) : null);

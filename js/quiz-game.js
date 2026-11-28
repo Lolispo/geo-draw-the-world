@@ -14,7 +14,7 @@ import { flagUrl } from './flags.js';
 import { geoSummary } from './quiz/geo.js';
 import { playPlace, playSkip, playScoreReveal } from './sounds.js';
 import { buildRound, buildTypeRound } from './quiz/round.js';
-import { PACKS, packLevel, packPool, packScoreKey, packTitle, packLevelLabel, packRoundCfg } from './quiz/packs.js';
+import { PACKS, packLevel, packPool, packScoreKey, packTitle, packLevelLabel, packRoundCfg, packTally, SPOT_ON } from './quiz/packs.js';
 import { CONTROLS } from './quiz/controls/index.js';
 import { gapLabel } from './quiz/audit.js';
 import { paintBlanked } from './flag-blank.js';
@@ -650,6 +650,12 @@ export class QuizGame {
     }
   }
 
+  _tallyLine() {
+    const t = this.mode === 'pack' ? packTally(this.pack) : SPOT_ON;
+    const n = this.points.filter((p, i) => (t.untimed ? scoreAnswer(this.questions[i], this.answers[i]) : p) >= t.min).length;
+    return `${n} of ${this.questions.length} ${t.word}`;
+  }
+
   _next() {
     if (!this._answered) return;
     this.index++;
@@ -693,7 +699,7 @@ export class QuizGame {
       <h2>Results <span class="results-mode-label">${esc(this._title())}</span></h2>
       <div class="score-summary">
         <div class="big-score">${this.score} / ${this.total}</div>
-        <div class="score-counted">${correct} of ${this.questions.length} spot on</div>
+        <div class="score-counted">${this._tallyLine()}</div>
         ${this.mode === 'daily' ? `<div class="quiz-marks quiz-marks-big">${this.points.map((p, i) => markFor(this.questions[i], p)).join('')}</div>` : ''}
         ${this.mode === 'daily' && streak(this.dayKey) ? `<div class="quiz-streak">🔥${streak(this.dayKey)} day streak</div>` : ''}
         ${isNew ? '<div class="high-score-note" style="display:block">New High Score!</div>' : ''}
