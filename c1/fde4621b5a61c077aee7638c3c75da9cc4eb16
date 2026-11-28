@@ -1,0 +1,32 @@
+js/game-chrome.js
+  s_6c79d6be9cac2b::t_8aeb3b14dbf7b5 77
+  s_6c79d6be9cac2b::t_26fd0a973fd6fc 1-76,78-89
+css/style.css
+  s_6c79d6be9cac2b::t_ec0682038678ca 3428,3872-3938
+js/main.js
+  s_6c79d6be9cac2b::t_560966e8f06de6 76-77
+js/names-game.js
+  s_6c79d6be9cac2b::t_54d0bf48b5973e 6,83,175
+js/quiz-game.js
+  s_6c79d6be9cac2b::t_ac449224760f7d 8,89,154,212-217,254-261,674-675,677-682,686-692,707,709-710,713,715,717-719,721-724,726-740
+js/rank-line-game.js
+  s_6c79d6be9cac2b::t_365892f1a22d4a 11,22,25,57,68-69,73,108,178-183,599-604,612,617-632
+js/top-n-game.js
+  s_6c79d6be9cac2b::t_d62a5fa634cf02 27,356,583-592,984-1009
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c1fde4621b5a61c077aee7638c3c75da9cc4eb16",
+  "prompts": {},
+  "sessions": {
+    "s_6c79d6be9cac2b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "008088da-1baf-4f58-a618-59803147a425",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Petter Andersson <12279747+Lolispo@users.noreply.github.com>"
+    }
+  }
+}
