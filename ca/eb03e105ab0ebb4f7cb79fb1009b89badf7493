@@ -1,0 +1,19 @@
+css/style.css
+  s_6c79d6be9cac2b::t_ef94681bc39c00 3883-3885
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "caeb03e105ab0ebb4f7cb79fb1009b89badf7493",
+  "prompts": {},
+  "sessions": {
+    "s_6c79d6be9cac2b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "008088da-1baf-4f58-a618-59803147a425",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Petter Andersson <12279747+Lolispo@users.noreply.github.com>"
+    }
+  }
+}
