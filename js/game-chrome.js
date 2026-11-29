@@ -63,7 +63,8 @@ export function resultsPanel({ className, mode, score, outOf, grade, counted, be
   if (grade) summary.append(el('div', 'score-grade', grade));
   if (counted) summary.append(el('div', 'score-counted', counted));
   for (const n of extra) if (n) summary.append(n);
-  const bl = bestLine(best);
+  // A first round that scored nothing still sets a record, but it is not one to celebrate.
+  const bl = bestLine(best?.isNew && Number(score) === 0 ? null : best);
   if (bl) summary.append(bl);
   panel.append(summary);
 
