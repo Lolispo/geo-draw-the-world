@@ -8,6 +8,7 @@ import { loadDatasets, loadEntities, inCountryPool, getDataset, getDatasetList, 
 import { openCountryPanel } from './country-panel.js';
 import { flagUrl } from './flags.js';
 import { territoriesToggle } from './territories-toggle.js';
+import { gameHeader, headerStat, hearts, resultsPanel } from './game-chrome.js';
 import { shuffle } from './quiz/rng.js';
 
 const START_LIVES = 3;
@@ -18,9 +19,10 @@ const START_LIVES = 3;
 const isTouch = () => window.matchMedia('(pointer: coarse)').matches;
 
 export class RankLineGame {
-  constructor(containerEl, onFinish) {
+  constructor(containerEl, onFinish, onRoute = () => {}) {
     this.container = containerEl;
     this.onFinish = onFinish; // callback when returning to menu
+    this.onRoute = onRoute;
     this._loaded = false;
 
     this.dataset = null;       // active dataset config
@@ -52,6 +54,7 @@ export class RankLineGame {
 
   // Dataset picker — shown before a run when no dataset is preselected.
   showPicker() {
+    this.onRoute(null);
     this._picking = true;
     this.gameOver = false;
     this.current = null;
@@ -62,21 +65,12 @@ export class RankLineGame {
     const panel = document.createElement('div');
     panel.className = 'rank-picker';
 
-    const head = document.createElement('div');
-    head.className = 'rank-picker-head';
-    const backBtn = document.createElement('button');
-    backBtn.className = 'btn btn-tool';
-    backBtn.textContent = '← Back';
-    backBtn.addEventListener('click', () => this.onFinish(null));
-    head.appendChild(backBtn);
-    panel.appendChild(head);
+    panel.appendChild(gameHeader({ back: { label: 'Menu', onClick: () => this.onFinish(null) }, title: 'Rank the World' }));
 
-    const h = document.createElement('h2');
-    h.textContent = 'Rank the World';
     const sub = document.createElement('p');
     sub.className = 'rank-picker-sub';
     sub.textContent = 'Pick a dataset, then place each country on the line by its value. 3 lives.';
-    panel.append(h, sub);
+    panel.append(sub);
 
     panel.appendChild(territoriesToggle({ onChange: () => this.showPicker() }));
 
@@ -111,6 +105,7 @@ export class RankLineGame {
   start(datasetId = 'gdp-nominal') {
     this._picking = false;
     this.dataset = getDataset(datasetId);
+    this.onRoute(datasetId);
     // Fresh entry objects each run (we mutate `.revealed` on them).
     // Aggregates out always, dependent territories out unless the toggle is on.
     const entries = getEntries(datasetId).filter((e) => inCountryPool(e.code));
@@ -180,33 +175,12 @@ export class RankLineGame {
   }
 
   _renderHeader() {
-    const header = document.createElement('div');
-    header.className = 'rank-header';
-
-    const title = document.createElement('h2');
-    title.textContent = this.dataset.name;
-
-    const blurb = document.createElement('span');
-    blurb.className = 'rank-blurb';
-    blurb.textContent = this.dataset.blurb;
-
-    const run = document.createElement('span');
-    run.className = 'rank-run';
-    run.textContent = `Placed: ${this.runLength}`;
-
-    const lives = document.createElement('span');
-    lives.className = 'rank-lives';
-    lives.innerHTML = Array.from({ length: START_LIVES }, (_, i) =>
-      `<span class="heart ${i < this.lives ? '' : 'lost'}">❤</span>`
-    ).join('');
-
-    const backBtn = document.createElement('button');
-    backBtn.className = 'btn btn-tool';
-    backBtn.textContent = '← Back';
-    backBtn.addEventListener('click', () => { this._cleanupDrag(); this.onFinish(null); });
-
-    header.append(backBtn, title, blurb, run, lives);
-    return header;
+    return gameHeader({
+      back: { label: 'Datasets', onClick: () => { this._cleanupDrag(); this.showPicker(); } },
+      title: this.dataset.name,
+      sub: this.dataset.blurb,
+      stats: [headerStat(`Placed: ${this.runLength}`, 'rank-run'), hearts(this.lives, START_LIVES)],
+    });
   }
 
   _renderCardTray() {
@@ -622,13 +596,12 @@ export class RankLineGame {
     else if (this.runLength >= 10) grade = 'Sharp instincts!';
     else if (this.runLength >= 5) grade = 'Getting the feel!';
 
-    const c = this.container;
-    c.innerHTML = '';
-
-    const panel = document.createElement('div');
-    panel.className = 'rank-results-panel';
-
-    const finalList = this.placed.map((e, i) => `
+    const subhead = document.createElement('div');
+    subhead.className = 'rank-results-subhead';
+    subhead.textContent = `Final line — ${this.dataset.blurb}`;
+    const list = document.createElement('div');
+    list.className = 'rank-results-list';
+    list.innerHTML = this.placed.map((e, i) => `
       <div class="rank-result-row is-clickable" data-code="${e.code}" title="View ${e.name}" style="animation-delay:${Math.min(i, 30) * 0.03}s">
         <span class="rank-result-rank">${i + 1}</span>
         <img class="rank-flag" src="${flagUrl(e.code, 'w40')}" alt="" onerror="this.style.visibility='hidden'">
@@ -636,37 +609,26 @@ export class RankLineGame {
         <span class="rank-result-value">${formatValue(this.dataset.format, e.value)}</span>
       </div>
     `).join('');
-
-    panel.innerHTML = `
-      <h2>Results <span class="results-mode-label">${this.dataset.name}</span></h2>
-      <div class="score-summary">
-        <div class="big-score">${this.runLength}</div>
-        <div class="score-grade">${grade}</div>
-        <div class="score-counted">${clearedDeck ? 'You ranked the entire world!' : 'countries correctly ranked'}</div>
-        ${isNew
-          ? '<div class="high-score-note" style="display:block">New best run!</div>'
-          : (prev ? `<div class="high-score-note" style="display:block">Best run: ${prev.score}</div>` : '')}
-      </div>
-      <div class="rank-results-subhead">Final line — ${this.dataset.blurb}</div>
-      <div class="rank-results-list">${finalList}</div>
-      <div class="results-actions">
-        <button id="rank-play-again" class="btn btn-accent">Play Again</button>
-        <button id="rank-menu" class="btn btn-tool">Menu</button>
-      </div>
-    `;
-
-    c.appendChild(panel);
-
-    panel.querySelector('.rank-results-list').addEventListener('click', (ev) => {
+    list.addEventListener('click', (ev) => {
       const row = ev.target.closest('.rank-result-row[data-code]');
       if (row) openCountryPanel(row.dataset.code);
     });
 
-    document.getElementById('rank-play-again').addEventListener('click', () => {
-      this.start(this.dataset.id);
-    });
-    document.getElementById('rank-menu').addEventListener('click', () => {
-      this.onFinish(null);
-    });
+    const c = this.container;
+    c.innerHTML = '';
+    c.appendChild(resultsPanel({
+      className: 'rank-results-panel',
+      mode: this.dataset.name,
+      score: this.runLength,
+      grade,
+      counted: clearedDeck ? 'You ranked the entire world!' : 'countries correctly ranked',
+      best: { isNew, prev: prev ? `${prev.score}` : null },
+      body: [subhead, list],
+      actions: [
+        { label: 'Play again', accent: true, onClick: () => this.start(this.dataset.id) },
+        { label: 'Another dataset', onClick: () => this.showPicker() },
+        { label: 'Menu', onClick: () => this.onFinish(null) },
+      ],
+    }));
   }
 }

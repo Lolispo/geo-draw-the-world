@@ -73,7 +73,8 @@ class Game {
     );
     this.rankLineGame = new RankLineGame(
       document.getElementById('rank-line-container'),
-      () => this.showScreen(STATES.MENU)
+      () => this.showScreen(STATES.MENU),
+      (datasetId) => this._route(['rank', datasetId])
     );
     this.topNGame = new TopNGame(
       document.getElementById('top-n-container'),

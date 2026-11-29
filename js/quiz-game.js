@@ -5,6 +5,7 @@ import { loadDatasets, loadEntities, loadAttributes, loadFlags, formatValue } fr
 import { loadRelations } from './relations.js';
 import { getIncludeTerritories } from './settings.js';
 import { territoriesToggle } from './territories-toggle.js';
+import { gameHeader, headerStat, resultsPanel } from './game-chrome.js';
 import { getHighScore, saveScore } from './high-scores.js';
 import { drawSilhouette, drawPixelGrid } from './silhouette.js';
 import { loadShapeMasks } from './shape-match.js';
@@ -85,12 +86,7 @@ export class QuizGame {
     this._keyHandler = null;
     const c = this.container;
     c.innerHTML = '';
-    const head = el('div', 'quiz-header');
-    head.append(el('h2', null, 'Geography Quiz'));
-    const back = el('button', 'btn btn-tool', '← Menu');
-    back.addEventListener('click', () => this.onFinish());
-    head.append(back);
-    c.append(head);
+    c.append(gameHeader({ back: { label: 'Menu', onClick: () => this.onFinish() }, title: 'Geography Quiz' }));
 
     const key = localDateKey();
     const entry = loadDaily(key);
@@ -155,12 +151,7 @@ export class QuizGame {
     this.pack = pack;
     const c = this.container;
     c.innerHTML = '';
-    const head = el('div', 'quiz-header');
-    head.append(el('h2', null, pack.title));
-    const back = el('button', 'btn btn-tool', '← Menu');
-    back.addEventListener('click', () => this.onFinish());
-    head.append(back);
-    c.append(head);
+    c.append(gameHeader({ back: { label: 'Menu', onClick: () => this.onFinish() }, title: pack.title }));
     if (pack.pools) { this._packChooser(pack); return; }
     const row = el('div', 'quiz-home-random quiz-pack-levels');
     for (const [key, lv] of Object.entries(pack.levels)) {
@@ -218,9 +209,12 @@ export class QuizGame {
     return this.mode === 'daily' ? `Daily Quiz #${dailyNumber(this.dayKey)}` : MODE_LABEL[this.mode];
   }
 
-  _leave() {
-    if (this.mode === 'pack') this.onFinish();
-    else this.showHome();
+  // Mid-round the way out goes one step up: a pack with levels to its levels, the
+  // daily and random rounds to the quiz home.
+  _leaveTo() {
+    if (this.mode !== 'pack') return { label: 'Quiz', onClick: () => this.showHome() };
+    if (this.pack.levels) return { label: 'Levels', onClick: () => this.showPackLevels(this.pack) };
+    return { label: 'Menu', onClick: () => this.onFinish() };
   }
 
   start(mode, { seed } = {}) {
@@ -257,19 +251,14 @@ export class QuizGame {
     this._stopTimer();
     const timer = this._timer();
 
-    const head = el('div', 'quiz-header');
-    const h2 = el('h2', null, this.mode === 'pack' && this.pack.levels ? this.pack.title : this._title());
-    // The level goes on as a quieter tag that never wraps the header onto a second line.
-    if (this.mode === 'pack' && this.pack.levels) h2.append(' ', el('span', 'quiz-header-level', packLevelLabel(this.pack, this.level, this.pool)));
-    head.append(h2);
-    head.append(el('span', 'quiz-progress', `${this.index + 1} / ${this.questions.length}`));
-    this._scoreEl = el('span', 'quiz-score', `${this.score}`);
-    head.append(this._scoreEl);
-    const back = el('button', 'btn btn-tool', '✕');
-    back.title = 'Leave';
-    back.addEventListener('click', () => this._leave());
-    head.append(back);
-    c.append(head);
+    const leveled = this.mode === 'pack' && this.pack.levels;
+    this._scoreEl = headerStat(`${this.score}`, 'quiz-score');
+    c.append(gameHeader({
+      back: this._leaveTo(),
+      title: leveled ? this.pack.title : this._title(),
+      tag: leveled ? packLevelLabel(this.pack, this.level, this.pool) : null,
+      stats: [headerStat(`${this.index + 1} / ${this.questions.length}`, 'quiz-progress'), this._scoreEl],
+    }));
 
     if (this.mode === 'daily') c.append(this._marksStrip());
 
@@ -682,28 +671,25 @@ export class QuizGame {
   _finish() {
     this._keyHandler = null;
     const correct = this.points.filter((p) => p >= 100).length;
-    let isNew = false;
-    if (this.mode === 'daily') {
-      isNew = !!this._dailyIsNew;
-      this._dailyIsNew = false;
-    } else {
+    let best = null;
+    if (this.mode !== 'daily') {
       const key = this.mode === 'pack' ? packScoreKey(this.pack, this.level, this.pool) : `quiz-${this.mode}`;
-      isNew = saveScore(key, this.score, correct, this.questions.length);
+      const prev = getHighScore(key);
+      const isNew = saveScore(key, this.score, correct, this.questions.length);
+      best = { isNew, prev: prev ? `${prev.score}/${this.total}` : null };
+    } else {
+      best = this._dailyIsNew ? { isNew: true } : null;
+      this._dailyIsNew = false;
     }
     playScoreReveal();
 
-    const c = this.container;
-    c.innerHTML = '';
-    const panel = el('div', 'quiz-results');
-    panel.innerHTML = `
-      <h2>Results <span class="results-mode-label">${esc(this._title())}</span></h2>
-      <div class="score-summary">
-        <div class="big-score">${this.score} / ${this.total}</div>
-        <div class="score-counted">${this._tallyLine()}</div>
-        ${this.mode === 'daily' ? `<div class="quiz-marks quiz-marks-big">${this.points.map((p, i) => markFor(this.questions[i], p)).join('')}</div>` : ''}
-        ${this.mode === 'daily' && streak(this.dayKey) ? `<div class="quiz-streak">🔥${streak(this.dayKey)} day streak</div>` : ''}
-        ${isNew ? '<div class="high-score-note" style="display:block">New High Score!</div>' : ''}
-      </div>`;
+    const extra = [];
+    if (this.mode === 'daily') {
+      const marks = el('div', 'quiz-marks quiz-marks-big');
+      marks.innerHTML = this.points.map((p, i) => markFor(this.questions[i], p)).join('');
+      extra.push(marks);
+      if (streak(this.dayKey)) extra.push(el('div', 'quiz-streak', `🔥${streak(this.dayKey)} day streak`));
+    }
 
     const list = el('div', 'quiz-results-list');
     this.questions.forEach((q, i) => {
@@ -715,45 +701,42 @@ export class QuizGame {
         <div class="quiz-result-detail">${esc(yours)} · ${esc(q.reveal)}</div>`;
       list.append(row);
     });
-    panel.append(list);
 
     // A pack goes straight into its questions, so the pool is set here, for the next
     // round. Play again picks it up.
+    let settings = null;
     if (this.mode === 'pack') {
-      const row = el('div', 'quiz-pack-settings');
-      row.append(territoriesToggle());
-      panel.append(row);
+      settings = el('div', 'quiz-pack-settings');
+      settings.append(territoriesToggle());
     }
 
-    const actions = el('div', 'results-actions');
+    const actions = [];
     if (this.mode === 'daily') {
-      const copy = el('button', 'btn btn-accent', 'Copy result');
-      copy.addEventListener('click', async () => {
+      actions.push({ label: 'Copy result', accent: true, onClick: async (btn) => {
         const line = resultLine(this.dayKey, loadDaily(this.dayKey));
-        try { await navigator.clipboard.writeText(line); copy.textContent = 'Copied'; } catch { copy.textContent = line; }
-      });
-      const rnd = el('button', 'btn btn-tool', 'Random quiz');
-      rnd.addEventListener('click', () => this.showHome());
-      actions.append(copy, rnd);
+        try { await navigator.clipboard.writeText(line); btn.textContent = 'Copied'; } catch { btn.textContent = line; }
+      } });
+      actions.push({ label: 'Random quiz', onClick: () => this.showHome() });
     } else {
-      const again = el('button', 'btn btn-accent', 'Play again');
-      again.addEventListener('click', () => (this.mode === 'pack' ? this.startPack(this.pack.id, this.level, this.pool) : this.start(this.mode)));
-      actions.append(again);
-      if (this.mode === 'pack' && this.pack.levels) {
-        const levels = el('button', 'btn btn-tool', this.pack.pools ? 'Change' : 'Levels');
-        levels.addEventListener('click', () => this.showPackLevels(this.pack));
-        actions.append(levels);
-      }
-      if (this.mode !== 'pack') {
-        const home = el('button', 'btn btn-tool', 'Quiz home');
-        home.addEventListener('click', () => this.showHome());
-        actions.append(home);
-      }
+      actions.push({ label: 'Play again', accent: true,
+        onClick: () => (this.mode === 'pack' ? this.startPack(this.pack.id, this.level, this.pool) : this.start(this.mode)) });
+      if (this.mode === 'pack' && this.pack.levels) actions.push({ label: 'Another level', onClick: () => this.showPackLevels(this.pack) });
+      if (this.mode !== 'pack') actions.push({ label: 'Quiz home', onClick: () => this.showHome() });
     }
-    const menu = el('button', 'btn btn-tool', 'Menu');
-    menu.addEventListener('click', () => this.onFinish());
-    actions.append(menu);
-    panel.append(actions);
-    c.append(panel);
+    actions.push({ label: 'Menu', onClick: () => this.onFinish() });
+
+    const c = this.container;
+    c.innerHTML = '';
+    c.append(resultsPanel({
+      className: 'quiz-results',
+      mode: this._title(),
+      score: this.score,
+      outOf: this.total,
+      counted: this._tallyLine(),
+      extra,
+      best,
+      body: [list, settings],
+      actions,
+    }));
   }
 }

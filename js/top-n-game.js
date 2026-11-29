@@ -24,6 +24,7 @@ import { flagUrl } from './flags.js';
 import { shuffle } from './quiz/rng.js';
 import { getIncludeTerritories, setIncludeTerritories, getHideAnswers, setHideAnswers } from './settings.js';
 import { territoriesToggle } from './territories-toggle.js';
+import { gameHeader, headerStat, hearts, resultsPanel } from './game-chrome.js';
 
 // Rule 1 — N adapts to how many countries the filter actually has.
 //
@@ -352,16 +353,7 @@ export class TopNGame {
     const panel = document.createElement('div');
     panel.className = 'topn-picker';
 
-    const head = document.createElement('div');
-    head.className = 'topn-picker-head';
-    const back = document.createElement('button');
-    back.className = 'btn btn-tool';
-    back.textContent = '← Back';
-    back.addEventListener('click', () => this.onFinish(null));
-    const h = document.createElement('h2');
-    h.textContent = 'Top 10 / Bottom 10';
-    head.append(back, h);
-    panel.appendChild(head);
+    panel.appendChild(gameHeader({ back: { label: 'Menu', onClick: () => this.onFinish(null) }, title: 'Top 10 / Bottom 10' }));
 
     // A metric can stop being playable when the filter changes under it, so the
     // selection is repaired before anything is drawn rather than left dangling —
@@ -588,33 +580,16 @@ export class TopNGame {
 
   _renderRoundHead() {
     const r = this.round;
-    const head = document.createElement('div');
-    head.className = 'topn-round-head';
-
-    const back = document.createElement('button');
-    back.className = 'btn btn-tool';
-    back.textContent = '← Back';
-    back.addEventListener('click', () => this.showPicker());
-
-    const title = document.createElement('h2');
-    title.textContent = this._roundTitle(r);
-
-    const scope = document.createElement('span');
-    scope.className = 'topn-scope-chip';
-    scope.textContent = this._scopeLabel(r.scope);
-
-    const found = document.createElement('span');
-    found.className = 'topn-found';
-    found.textContent = `${r.found.size}/${r.n}`;
-
-    const lives = document.createElement('span');
-    lives.className = 'topn-lives';
-    lives.innerHTML = Array.from({ length: START_LIVES }, (_, i) =>
-      `<span class="heart ${i < r.lives ? '' : 'lost'}">❤</span>`).join('');
-
-    head.append(back, title, scope, found, lives);
-    if (r.style === 'flags') head.appendChild(this._flagSizeBtn());
-    return head;
+    return gameHeader({
+      back: { label: 'Top 10', onClick: () => this.showPicker() },
+      title: this._roundTitle(r),
+      tag: this._scopeLabel(r.scope),
+      stats: [
+        headerStat(`${r.found.size}/${r.n}`, 'topn-found'),
+        hearts(r.lives, START_LIVES),
+        r.style === 'flags' ? this._flagSizeBtn() : null,
+      ],
+    });
   }
 
   _flagSizeBtn() {
@@ -1006,41 +981,39 @@ export class TopNGame {
       ? `Found them all with ${r.lives} ${r.lives === 1 ? 'life' : 'lives'} left`
       : 'Out of lives';
 
+    const subhead = document.createElement('div');
+    subhead.className = 'topn-results-subhead';
+    subhead.textContent = this._subhead(reveal);
+    const ladder = document.createElement('div');
+    ladder.className = 'topn-ladder is-final';
+    ladder.innerHTML = answerRows + wrongRows;
+
+    const panel = resultsPanel({
+      className: 'topn-results',
+      mode: `${this._roundTitle(r)} · ${this._scopeLabel(r.scope)}`,
+      score: hits,
+      outOf: r.n,
+      grade,
+      counted: `${endNote} · ${styleLabel}${r.style === 'type' ? '' : ` · ${r.hard ? 'Hard' : 'Easy'}`}`,
+      best: { isNew, prev: prev ? `${prev.score}/${r.n}` : null },
+      body: [subhead, ladder],
+      actions: [
+        { label: 'Play again', accent: true, onClick: () => this.start(r.dataset.id, r.scope, r.higherFirst) },
+        cleared ? null : { id: 'topn-reveal', label: reveal ? '🙈 Hide answers' : '👀 Reveal answers', onClick: () => {
+          playScoreReveal();
+          this._setReveal(!this._revealed);
+        } },
+        { label: 'Change round', onClick: () => this.showPicker() },
+        { label: 'Menu', onClick: () => this.onFinish(null) },
+      ],
+    });
     const c = this.container;
     c.innerHTML = '';
-    const panel = document.createElement('div');
-    panel.className = 'topn-results';
-    panel.innerHTML = `
-      <h2>Results <span class="results-mode-label">${this._roundTitle(r)} · ${this._scopeLabel(r.scope)}</span></h2>
-      <div class="score-summary">
-        <div class="big-score">${hits}<span class="topn-outof">/${r.n}</span></div>
-        <div class="score-grade">${grade}</div>
-        <div class="score-counted">${endNote} · ${styleLabel}${r.style === 'type' ? '' : ` · ${r.hard ? 'Hard' : 'Easy'}`}</div>
-        ${isNew
-          ? '<div class="high-score-note" style="display:block">New best for this round!</div>'
-          : (prev ? `<div class="high-score-note" style="display:block">Best: ${prev.score}/${r.n}</div>` : '')}
-      </div>
-      <div class="topn-results-subhead">${this._subhead(reveal)}</div>
-      <div class="topn-ladder is-final">${answerRows}${wrongRows}</div>
-      <div class="results-actions">
-        <button id="topn-again" class="btn btn-accent">Play Again</button>
-        ${hits >= r.n ? '' : `<button id="topn-reveal" class="btn btn-tool">${reveal ? '🙈 Hide answers' : '👀 Reveal answers'}</button>`}
-        <button id="topn-change" class="btn btn-tool">Change round</button>
-        <button id="topn-menu" class="btn btn-tool">Menu</button>
-      </div>
-    `;
     c.appendChild(panel);
 
     panel.addEventListener('click', (ev) => {
       const row = ev.target.closest('.topn-result-row[data-code]');
       if (row) openCountryPanel(row.dataset.code);
     });
-    panel.querySelector('#topn-again').addEventListener('click', () => this.start(r.dataset.id, r.scope, r.higherFirst));
-    panel.querySelector('#topn-reveal')?.addEventListener('click', () => {
-      playScoreReveal();
-      this._setReveal(!this._revealed);
-    });
-    panel.querySelector('#topn-change').addEventListener('click', () => this.showPicker());
-    panel.querySelector('#topn-menu').addEventListener('click', () => this.onFinish(null));
   }
 }

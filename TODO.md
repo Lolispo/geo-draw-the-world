@@ -467,16 +467,6 @@ nothing about a set's contents. Needs a sourced list with aliases (e.g. "Inner M
 
 ---
 
-## 86. One shared game header and results screen (owner-approved, 2026-11-28)
-
-Every game builds its own top bar (back, title, progress, score) and results screen (big
-score, New best, Play again / Change / Menu): `quiz-game.js`, `draw-game.js`,
-`names-game.js`, `top-n-game.js`, `rank-line-game.js`. Extract `gameHeader()` and
-`resultsPanel()`. Spacing and button wording will even out across games, so show the owner
-before/after per game before shipping.
-
----
-
 ## 85. Quiz: draw and place questions (batch 2 of the game-modes work)
 
 Owner asked for every game as a quiz question; batch 1 (mix, flag-missing, order, insert,
@@ -544,6 +534,7 @@ Completed items, removed from the queue on 2026-09-06. One line each so the
 `TODOS #N` references throughout `js/`, `scripts/` and `docs/` still resolve;
 full write-ups are in git history.
 
+- **#86** One shared game header and results panel: the way out is top left and says where it goes, "New best!" / "Best: N" everywhere, results buttons pinned on a phone (Quiz, Top 10, Rank; Names header only) — 2026-11-29
 - **#38** Replaced by the Name Them All game (type every country or capital for a letter); the letter filter on other games was dropped — 2026-11-27
 - **#22** Random Geography Quiz + Daily Quiz, fifteen generated question types — 2026-11-27
 - **#82** The country panel: a number you can read, and a width you choose — 2026-11-06

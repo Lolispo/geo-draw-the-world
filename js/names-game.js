@@ -3,6 +3,7 @@
 import { loadEntities, loadAttributes, loadAliases, getAliases } from './datasets.js';
 import { getIncludeTerritories } from './settings.js';
 import { territoriesToggle } from './territories-toggle.js';
+import { gameHeader } from './game-chrome.js';
 import { getHighScore, saveScore } from './high-scores.js';
 import { playClick, playPlace, playSkip, playScoreReveal } from './sounds.js';
 import {
@@ -67,19 +68,6 @@ export class NamesGame {
     this._wait = null;
   }
 
-  _header(title, backLabel, onBack) {
-    const head = document.createElement('div');
-    head.className = 'names-head';
-    const back = document.createElement('button');
-    back.className = 'btn btn-tool';
-    back.textContent = backLabel;
-    back.addEventListener('click', () => { playClick(); onBack(); });
-    const h = document.createElement('h2');
-    h.textContent = title;
-    head.append(back, h);
-    return head;
-  }
-
   showPicker(setId = this.setId) {
     this._stop();
     this.setId = setById(setId) ? setId : 'countries';
@@ -92,7 +80,7 @@ export class NamesGame {
     c.innerHTML = '';
     const wrap = document.createElement('div');
     wrap.className = 'names-picker';
-    wrap.appendChild(this._header('Name Them All', '← Back', () => this.onFinish(null)));
+    wrap.appendChild(gameHeader({ back: { label: 'Menu', onClick: () => this.onFinish(null) }, title: 'Name Them All' }));
 
     const intro = document.createElement('p');
     intro.className = 'names-intro';
@@ -184,7 +172,7 @@ export class NamesGame {
     const wrap = document.createElement('div');
     wrap.className = 'names-round';
 
-    wrap.appendChild(this._header(`${r.set.label} · ${r.letter}`, '← Letters', () => this.showPicker(r.set.id)));
+    wrap.appendChild(gameHeader({ back: { label: 'Letters', onClick: () => this.showPicker(r.set.id) }, title: `${r.set.label} · ${r.letter}` }));
 
     const bar = document.createElement('div');
     bar.className = 'names-bar';
