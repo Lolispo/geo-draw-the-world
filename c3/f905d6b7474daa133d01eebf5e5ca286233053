@@ -1,0 +1,25 @@
+css/style.css
+  s_07315656c0d787::t_0b7449111cc9a0 2052
+CLAUDE.md
+  s_07315656c0d787::t_0b7449111cc9a0 27,31-33
+js/data-explorer.js
+  s_07315656c0d787::t_57474202b4153b 42,48-54,58-59,132,161-162,387,390-399,414,447,904
+js/main.js
+  s_07315656c0d787::t_57474202b4153b 92-94,151,153
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c3f905d6b7474daa133d01eebf5e5ca286233053",
+  "prompts": {},
+  "sessions": {
+    "s_07315656c0d787": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "57389ae5-34cb-49d5-a4b3-4911004d656a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Petter Andersson <12279747+Lolispo@users.noreply.github.com>"
+    }
+  }
+}
