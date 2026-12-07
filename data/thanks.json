@@ -1,0 +1,626 @@
+{
+ "thanks": {
+  "aa": {
+   "text": "Gadda ge"
+  },
+  "ab": {
+   "text": "Иҭабуп",
+   "roman": "itabupʼ"
+  },
+  "ace": {
+   "text": "Teurimong geunaseh"
+  },
+  "ada": {
+   "text": "Mo tsumi"
+  },
+  "aeb": {
+   "text": "عَيشِك",
+   "roman": "ʕayšek"
+  },
+  "af": {
+   "text": "Dankie"
+  },
+  "ak": {
+   "text": "Me da wo ase"
+  },
+  "aln": {
+   "text": "Tu rrit nera"
+  },
+  "am": {
+   "text": "አመሰግናለሁ",
+   "roman": "ʾämäsägnalähu",
+   "note": "Wiktionary lists a variant spelling first"
+  },
+  "ar": {
+   "text": "شكرا",
+   "roman": "šukran"
+  },
+  "as": {
+   "text": "ধনাবাদ",
+   "roman": "dhonabad"
+  },
+  "ast": {
+   "text": "Gracies"
+  },
+  "az": {
+   "text": "Təşəkkür"
+  },
+  "az_Arab": {
+   "text": "Təşəkkür"
+  },
+  "az_Cyrl": {
+   "text": "Təşəkkür"
+  },
+  "ba": {
+   "text": "Рәхмәт",
+   "roman": "räxmät"
+  },
+  "ban": {
+   "text": "Suksma"
+  },
+  "be": {
+   "text": "Дзякуй",
+   "roman": "dzjákuj"
+  },
+  "bg": {
+   "text": "Благодаря",
+   "roman": "blagodarjá"
+  },
+  "bn": {
+   "text": "ধন্যবাদ",
+   "roman": "dhonnobad"
+  },
+  "bs": {
+   "text": "Hvala"
+  },
+  "ca": {
+   "text": "Gràcies"
+  },
+  "ceb": {
+   "text": "Salamat"
+  },
+  "chk": {
+   "text": "Kinisou"
+  },
+  "ckb": {
+   "text": "سوپاس",
+   "roman": "supas"
+  },
+  "cs": {
+   "text": "Děkuji"
+  },
+  "cv": {
+   "text": "Тав",
+   "roman": "tav"
+  },
+  "cy": {
+   "text": "Diolch"
+  },
+  "da": {
+   "text": "Tak"
+  },
+  "de": {
+   "text": "Danke"
+  },
+  "dv": {
+   "text": "ޝުކުރިއްޔާ",
+   "roman": "šukuriyyā"
+  },
+  "dz": {
+   "text": "བཀའ་དྲིན་ཆེ",
+   "roman": "bka' drin che"
+  },
+  "el": {
+   "text": "Ευχαριστώ",
+   "roman": "efcharistó"
+  },
+  "es": {
+   "text": "Gracias"
+  },
+  "et": {
+   "text": "Aitäh"
+  },
+  "eu": {
+   "text": "Eskerrik asko"
+  },
+  "fa": {
+   "text": "متشکرم",
+   "roman": "motešakeram"
+  },
+  "ff": {
+   "text": "A jaraama"
+  },
+  "fi": {
+   "text": "Kiitos"
+  },
+  "fj": {
+   "text": "Vinaka"
+  },
+  "fo": {
+   "text": "Takk"
+  },
+  "fr": {
+   "text": "Merci"
+  },
+  "fy": {
+   "text": "Tankewol"
+  },
+  "ga": {
+   "text": "Go raibh maith agaibh"
+  },
+  "gaa": {
+   "text": "Shidaa"
+  },
+  "gil": {
+   "text": "Ko rabwa"
+  },
+  "gl": {
+   "text": "Grazas"
+  },
+  "gu": {
+   "text": "આભાર",
+   "roman": "ābhār"
+  },
+  "gv": {
+   "text": "Gura mie eu"
+  },
+  "ha": {
+   "text": "Na gode"
+  },
+  "ha_Arab": {
+   "text": "Na gode"
+  },
+  "hak": {
+   "text": "恁仔細",
+   "roman": "án-chṳ́-se"
+  },
+  "he": {
+   "text": "תודה",
+   "roman": "todá",
+   "note": "missing from the kaikki extract"
+  },
+  "hi": {
+   "text": "धन्यवाद",
+   "roman": "dhanyavād"
+  },
+  "hil": {
+   "text": "Salamat"
+  },
+  "hr": {
+   "text": "Hvala"
+  },
+  "hsn": {
+   "text": "多謝",
+   "roman": "do¹ sie⁴"
+  },
+  "ht": {
+   "text": "Mèsi"
+  },
+  "hu": {
+   "text": "Köszönöm"
+  },
+  "hy": {
+   "text": "շնորհակալություն",
+   "roman": "šnorhakalutʻyun"
+  },
+  "iba": {
+   "text": "Terima kasih"
+  },
+  "id": {
+   "text": "Terima kasih"
+  },
+  "ig": {
+   "text": "Daalụ"
+  },
+  "ilo": {
+   "text": "Agyamanak"
+  },
+  "is": {
+   "text": "Takk"
+  },
+  "it": {
+   "text": "Grazie"
+  },
+  "ja": {
+   "text": "ありがとうございます",
+   "roman": "arigatō gozaimasu"
+  },
+  "jv": {
+   "text": "Hatur nuwun"
+  },
+  "ka": {
+   "text": "მადლობა",
+   "roman": "madloba"
+  },
+  "kac": {
+   "text": "Chyeju kaba sai yaw"
+  },
+  "kg": {
+   "text": "Ntondele"
+  },
+  "ki": {
+   "text": "Thengiũ"
+  },
+  "kk": {
+   "text": "Сізге рахмет",
+   "roman": "sizge raxmet"
+  },
+  "kk_Arab": {
+   "text": "Сізге рахмет",
+   "roman": "sizge raxmet"
+  },
+  "kl": {
+   "text": "Qujanaq"
+  },
+  "km": {
+   "text": "អរគុណ",
+   "roman": "ʼɑɑ kun"
+  },
+  "kn": {
+   "text": "ಧನ್ಯವಾದ",
+   "roman": "dhanyavāda"
+  },
+  "ko": {
+   "text": "고맙습니다",
+   "roman": "gomapseumnida"
+  },
+  "ky": {
+   "text": "Рахмат",
+   "roman": "rahmat"
+  },
+  "la": {
+   "text": "Gratiās agō"
+  },
+  "lad": {
+   "text": "Mersi"
+  },
+  "lb": {
+   "text": "Merci"
+  },
+  "lmo": {
+   "text": "Gràzzie"
+  },
+  "ln": {
+   "text": "Melesi"
+  },
+  "lo": {
+   "text": "ຂອບໃຈ",
+   "roman": "khǭp chai"
+  },
+  "lt": {
+   "text": "Ačiū"
+  },
+  "luo": {
+   "text": "Erokamano"
+  },
+  "lv": {
+   "text": "Paldies"
+  },
+  "mfe": {
+   "text": "Mersi"
+  },
+  "mg": {
+   "text": "Misaotra"
+  },
+  "mh": {
+   "text": "Kom̧m̧ool"
+  },
+  "mi": {
+   "text": "Kia ora"
+  },
+  "mk": {
+   "text": "Благодарам",
+   "roman": "blagodaram"
+  },
+  "ml": {
+   "text": "നന്ദി",
+   "roman": "nandi"
+  },
+  "mn": {
+   "text": "Баярлалаа",
+   "roman": "bajarlalaa"
+  },
+  "mr": {
+   "text": "धन्यवाद",
+   "roman": "dhanyavād"
+  },
+  "ms": {
+   "text": "Terima kasih"
+  },
+  "ms_Arab": {
+   "text": "Terima kasih"
+  },
+  "mt": {
+   "text": "Grazzi"
+  },
+  "my": {
+   "text": "ကျေးဇူးတင်ပါတယ်",
+   "roman": "kye:ju:tangpatai"
+  },
+  "naq": {
+   "text": "Gangans"
+  },
+  "nb": {
+   "text": "Takk"
+  },
+  "nds": {
+   "text": "Ik danke"
+  },
+  "ne": {
+   "text": "धन्यवाद",
+   "roman": "dhanyavād"
+  },
+  "niu": {
+   "text": "Fakaaue"
+  },
+  "nl": {
+   "text": "Dank je"
+  },
+  "nn": {
+   "text": "Takk"
+  },
+  "no": {
+   "text": "Takk"
+  },
+  "ny": {
+   "text": "Zikomo"
+  },
+  "oc": {
+   "text": "Mercé"
+  },
+  "om": {
+   "text": "Maharaba"
+  },
+  "or": {
+   "text": "ଧନ୍ୟବାଦ",
+   "roman": "dhanyabāda"
+  },
+  "os": {
+   "text": "Бузныг",
+   "roman": "buznyg"
+  },
+  "pa": {
+   "text": "ਸ਼ੁਕਰਿਆ",
+   "roman": "śukriā"
+  },
+  "pa_Arab": {
+   "text": "ਸ਼ੁਕਰਿਆ",
+   "roman": "śukriā"
+  },
+  "pam": {
+   "text": "Salamat"
+  },
+  "pau": {
+   "text": "Sulang"
+  },
+  "pcd": {
+   "text": "Merchi"
+  },
+  "pl": {
+   "text": "Dziękuję"
+  },
+  "pon": {
+   "text": "Kalahngan"
+  },
+  "ps": {
+   "text": "تشکر",
+   "roman": "tašakór"
+  },
+  "pt": {
+   "text": "Obrigado"
+  },
+  "qu": {
+   "text": "Agradiseyki"
+  },
+  "quc": {
+   "text": "Maltiox"
+  },
+  "rcf": {
+   "text": "Mèrsi"
+  },
+  "rn": {
+   "text": "Murakoze",
+   "note": "missing from the kaikki extract"
+  },
+  "ro": {
+   "text": "Mulțumesc"
+  },
+  "ru": {
+   "text": "Спасибо",
+   "roman": "spasíbo"
+  },
+  "rue": {
+   "text": "Дя́кую",
+   "roman": "djákuju"
+  },
+  "rw": {
+   "text": "Urakoze"
+  },
+  "sd": {
+   "text": "مَهِرْبانِي",
+   "roman": "mahirbānī"
+  },
+  "si": {
+   "text": "ඉස්තුති",
+   "roman": "istuti"
+  },
+  "sk": {
+   "text": "Ďakujem"
+  },
+  "sl": {
+   "text": "Hvala"
+  },
+  "sm": {
+   "text": "Fa'afetai"
+  },
+  "sn": {
+   "text": "Ndatenda",
+   "note": "missing from the kaikki extract"
+  },
+  "so": {
+   "text": "Mahadsanid"
+  },
+  "sq": {
+   "text": "Faleminderit"
+  },
+  "sr": {
+   "text": "Хвала",
+   "roman": "hvala",
+   "note": "Wiktionary files Serbian under Serbo-Croatian, with no romanisation on the Cyrillic form"
+  },
+  "sr_Latn": {
+   "text": "Hvala"
+  },
+  "st": {
+   "text": "Kea leboha"
+  },
+  "su": {
+   "text": "Nuhun"
+  },
+  "sv": {
+   "text": "Tack"
+  },
+  "sw": {
+   "text": "Asante"
+  },
+  "syl": {
+   "text": "ꠗꠁꠘ꠆ꠘꠛꠣꠖ",
+   "roman": "dóinnobad"
+  },
+  "ta": {
+   "text": "நன்றி",
+   "roman": "naṉṟi"
+  },
+  "te": {
+   "text": "ధన్యవాదాలు",
+   "roman": "dhanyavādālu"
+  },
+  "tg": {
+   "text": "Ташаккур",
+   "roman": "tašakkur"
+  },
+  "th": {
+   "text": "ขอบคุณ",
+   "roman": "kɔ̀ɔp-kun"
+  },
+  "ti": {
+   "text": "የቐንየለይ",
+   "roman": "yäx̣änyäläy"
+  },
+  "tk": {
+   "text": "Sag boluň"
+  },
+  "tkl": {
+   "text": "Fakafetai"
+  },
+  "tn": {
+   "text": "Ke a leboga"
+  },
+  "to": {
+   "text": "Mālō"
+  },
+  "tpi": {
+   "text": "Tenkyu"
+  },
+  "tr": {
+   "text": "Teşekkür ederim"
+  },
+  "tsg": {
+   "text": "Magsukul"
+  },
+  "tt": {
+   "text": "Рәхмәт",
+   "roman": "räxmät"
+  },
+  "tts": {
+   "text": "ขอบใจ",
+   "roman": "kɔ̀ɔp jai"
+  },
+  "ty": {
+   "text": "Māuruuru"
+  },
+  "ug_Cyrl": {
+   "text": "رەھمەت",
+   "roman": "rehmet"
+  },
+  "uk": {
+   "text": "Дякую",
+   "roman": "djákuju"
+  },
+  "uli": {
+   "text": "Hosa hachigchig"
+  },
+  "ur": {
+   "text": "شکریہ",
+   "roman": "śukriya"
+  },
+  "uz": {
+   "text": "Rahmat"
+  },
+  "uz_Arab": {
+   "text": "Rahmat"
+  },
+  "uz_Cyrl": {
+   "text": "Rahmat"
+  },
+  "vec": {
+   "text": "Grassie"
+  },
+  "vi": {
+   "text": "Cảm ơn",
+   "note": "Wiktionary lists the variant Cám ơn first"
+  },
+  "vro": {
+   "text": "Aiteh"
+  },
+  "wa": {
+   "text": "Merci"
+  },
+  "wo": {
+   "text": "Jéréjëf"
+  },
+  "wuu": {
+   "text": "謝謝"
+  },
+  "xh": {
+   "text": "Enkosi"
+  },
+  "xmf": {
+   "text": "მარდი",
+   "roman": "mardi"
+  },
+  "yi": {
+   "text": "אַ דאַנק"
+  },
+  "yo": {
+   "text": "Ẹ ṣé"
+  },
+  "yue": {
+   "text": "多謝",
+   "roman": "do¹ ze⁶"
+  },
+  "yue_Hans": {
+   "text": "多謝",
+   "roman": "do¹ ze⁶"
+  },
+  "zdj": {
+   "text": "Marahaɓa"
+  },
+  "zh": {
+   "text": "谢谢",
+   "roman": "xièxie",
+   "note": "kaikki lists only dialect forms for Chinese"
+  },
+  "zh_Hant": {
+   "text": "謝謝",
+   "roman": "xièxie",
+   "note": "kaikki lists only dialect forms for Chinese"
+  },
+  "zu": {
+   "text": "Ngiyabonga"
+  },
+  "zza": {
+   "text": "Teşekur kenam"
+  }
+ }
+}

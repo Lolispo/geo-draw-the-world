@@ -97,6 +97,12 @@ registerScoreMode({
 // ---------- Quiz-screen packs and the flag games ----------
 
 registerScoreMode({
+  group: GROUPS.QUIZ,
+  match: (key) => (key === PACKS.native.id ? { label: PACKS.native.title } : null),
+  format: (rec) => `${rec.score} pts`,
+});
+
+registerScoreMode({
   group: GROUPS.FLAGS,
   match: (key) => (key === PACKS['flag-pie'].id ? { label: PACKS['flag-pie'].title } : null),
   format: (rec) => `${rec.score} pts`,

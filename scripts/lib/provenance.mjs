@@ -67,10 +67,48 @@ export const SOURCES = {
     label: 'Wikidata',
     url: 'https://www.wikidata.org',
     endpoint: 'https://query.wikidata.org/sparql',
+    // The same data through QLever, for queries the Wikidata service times out on
+    // (ranking every person by sitelinks).
+    qlever: 'https://qlever.dev/api/wikidata',
     license: 'CC0 1.0',
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-    provides: 'coat-of-arms filenames, and how many languages write about a heritage site',
-    writes: ['data/emblems.json'],
+    provides: 'coat-of-arms filenames, how many languages write about a heritage site, and each country\'s famous person and native city and person names',
+    writes: ['data/emblems.json', 'data/native.json'],
+  },
+
+  'cldr': {
+    label: 'Unicode CLDR',
+    url: 'https://cldr.unicode.org',
+    // The npm packages of CLDR's JSON, pinned to one release so a rebuild is repeatable.
+    endpoint: 'https://cdn.jsdelivr.net/npm',
+    version: '46.0.0',
+    license: 'Unicode License v3',
+    licenseUrl: 'https://www.unicode.org/license.txt',
+    provides: 'which languages each country speaks and by what share, and each language\'s own name',
+    writes: ['data/native.json', 'data/languages.json'],
+  },
+
+  'wiktionary': {
+    label: 'Wiktionary, via kaikki.org',
+    url: 'https://en.wiktionary.org/wiki/thank_you',
+    // kaikki.org's machine-readable extract of the English Wiktionary entry, which
+    // carries its translation table as data.
+    endpoint: 'https://kaikki.org/dictionary/English/meaning/t/th/thank%20you.jsonl',
+    // Share-alike, like the heritage list, which is why "thank you" lives in its own file.
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    provides: '"thank you" in each language In Their Own Words shows',
+    writes: ['data/thanks.json'],
+  },
+
+  'geonames': {
+    label: 'GeoNames',
+    url: 'https://www.geonames.org',
+    endpoint: 'https://download.geonames.org/export/dump/cities15000.zip',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    provides: 'city populations, to find each country\'s largest city',
+    writes: ['data/native.json'],
   },
 
   'geoboundaries': {

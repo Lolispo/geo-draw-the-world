@@ -89,8 +89,9 @@ class Game {
       document.getElementById('explore-container'),
       () => this.showScreen(STATES.MENU),
       (datasetId) => this.startRankLine(datasetId),
-      ({ view, metric, continent, gaps, sort, focus }) => this._route(
-        ['explore', view === 'rank' ? null : view], { metric, continent, gaps, sort, focus },
+      ({ about, view, metric, continent, gaps, sort, focus, lang }) => this._route(
+        about ? ['about', view === 'sources' ? null : view] : ['explore', view === 'rank' ? null : view],
+        { metric, continent, gaps, sort, focus, lang },
       )
     );
     this.scoresScreen = new ScoresScreen(
@@ -147,12 +148,14 @@ class Game {
       case 'flag-ring': this.startFlagRing(params); return;
       case 'scores': this.openScores(); return;
       case 'explore':
+      case 'about':
         this.startExplore(params.get('metric') || 'gdp-nominal', {
-          view: sub || 'rank',
+          view: sub || (head === 'about' ? 'sources' : 'rank'),
           continent: params.get('continent') || null,
           focus: params.get('focus') || null,
           gaps: params.get('gaps') === '1',
           sort: params.get('sort') || null,
+          lang: params.get('lang') || null,
         });
         return;
       case 'country':
@@ -177,6 +180,7 @@ class Game {
       ...this.drawGame.highScoreButtons(),
       { id: 'btn-activity-flags', key: 'flag-quiz-10' },
       { id: 'btn-activity-flag-pie', key: 'flag-pie' },
+      { id: 'btn-activity-native', key: 'native' },
       { id: 'btn-activity-flag-picker', key: 'flag-picker-10' },
     ];
     for (const { id, key } of buttons) {
@@ -203,6 +207,7 @@ class Game {
     document.getElementById('btn-activity-top-n').addEventListener('click', () => this.startTopN());
     document.getElementById('btn-activity-shape').addEventListener('click', () => this.startPack('shape'));
     document.getElementById('btn-activity-names').addEventListener('click', () => this.startNames());
+    document.getElementById('btn-activity-native').addEventListener('click', () => this.startPack('native'));
     // Windows' emoji font has no 🪜 and draws flag emoji as letters.
     if (/win/i.test(navigator.userAgentData?.platform || navigator.platform || '')) {
       document.getElementById('top-n-icon').textContent = '🌍🔝';
@@ -339,10 +344,10 @@ class Game {
     this.scoresScreen.start();
   }
 
-  async startExplore(datasetId = 'gdp-nominal', { view = 'rank', continent = null, gaps = false, sort = null, focus = null } = {}) {
+  async startExplore(datasetId = 'gdp-nominal', { view = 'rank', continent = null, gaps = false, sort = null, focus = null, lang = null } = {}) {
     await this.dataExplorer.loadData();
     this.showScreen(STATES.EXPLORE);
-    this.dataExplorer.start(datasetId, { view, continent, gaps, sort, focus });
+    this.dataExplorer.start(datasetId, { view, continent, gaps, sort, focus, lang });
   }
 
 }

@@ -1,0 +1,368 @@
+{
+  "language": {
+    "mv": {
+      "lang": "dv",
+      "name": "ދިވެހިރާއްޖެ",
+      "note": "CLDR has no Dhivehi locale"
+    }
+  },
+  "countryItems": {
+    "Q55": "nl"
+  },
+  "cities": {
+    "pk": {
+      "qid": "Q8660",
+      "note": "Karachi: GeoNames city-proper puts Lahore first; every census has Karachi larger"
+    },
+    "sa": {
+      "qid": "Q3692",
+      "note": "Riyadh, not Jeddah"
+    },
+    "bo": {
+      "qid": "Q170688",
+      "note": "Santa Cruz de la Sierra, not La Paz"
+    },
+    "ml": {
+      "qid": "Q3703",
+      "note": "Bamako: its GeoNames id points at a ministry building"
+    },
+    "gh": {
+      "qid": "Q3761",
+      "note": "Accra, not Kumasi"
+    },
+    "kw": {
+      "qid": "Q35178",
+      "note": "Kuwait City, not Al Ahmadi"
+    },
+    "bh": {
+      "qid": "Q3882",
+      "note": "Manama, not Muharraq"
+    },
+    "es": {
+      "qid": "Q2807",
+      "note": "Madrid the city, not the municipality item"
+    },
+    "ch": {
+      "qid": "Q72",
+      "note": "Zürich: the name match landed on a district"
+    },
+    "kp": {
+      "qid": "Q18808",
+      "note": "Pyongyang: no GeoNames match"
+    },
+    "mc": {
+      "qid": "Q45240",
+      "note": "Monte Carlo: no GeoNames match"
+    },
+    "tj": {
+      "qid": "Q9365",
+      "note": "Dushanbe: no GeoNames match"
+    },
+    "mv": {
+      "qid": "Q9347",
+      "note": "Malé: no GeoNames match"
+    }
+  },
+  "people": {},
+  "exclude": {
+    "Q352": {
+      "name": "Adolf Hitler",
+      "reason": "dictator"
+    },
+    "Q855": {
+      "name": "Joseph Stalin",
+      "reason": "dictator"
+    },
+    "Q1394": {
+      "name": "Vladimir Lenin",
+      "reason": "dictator"
+    },
+    "Q7747": {
+      "name": "Vladimir Putin",
+      "reason": "dictator"
+    },
+    "Q2866": {
+      "name": "Alexander Lukashenka",
+      "reason": "dictator"
+    },
+    "Q5816": {
+      "name": "Mao Zedong",
+      "reason": "dictator"
+    },
+    "Q39464": {
+      "name": "Pol Pot",
+      "reason": "dictator"
+    },
+    "Q53783": {
+      "name": "Enver Hoxha",
+      "reason": "dictator"
+    },
+    "Q1316": {
+      "name": "Saddam Hussein",
+      "reason": "dictator"
+    },
+    "Q19878": {
+      "name": "Muammar Gaddafi",
+      "reason": "dictator"
+    },
+    "Q48231": {
+      "name": "Idi Amin",
+      "reason": "dictator"
+    },
+    "Q162708": {
+      "name": "Jean-Bedel Bokassa",
+      "reason": "dictator"
+    },
+    "Q152474": {
+      "name": "Rafael Trujillo",
+      "reason": "dictator"
+    },
+    "Q152534": {
+      "name": "Alfredo Stroessner",
+      "reason": "dictator"
+    },
+    "Q57265": {
+      "name": "Omar al-Bashir",
+      "reason": "dictator"
+    },
+    "Q44329": {
+      "name": "Bashar al-Assad",
+      "reason": "dictator"
+    },
+    "Q57385": {
+      "name": "Teodoro Obiang",
+      "reason": "dictator"
+    },
+    "Q211936": {
+      "name": "Francisco Macías Nguema",
+      "reason": "dictator"
+    },
+    "Q57356": {
+      "name": "Yahya Jammeh",
+      "reason": "dictator"
+    },
+    "Q1463": {
+      "name": "Ferdinand Marcos",
+      "reason": "dictator"
+    },
+    "Q10707": {
+      "name": "Robert Mugabe",
+      "reason": "dictator"
+    },
+    "Q11256": {
+      "name": "Fidel Castro",
+      "reason": "dictator"
+    },
+    "Q46809": {
+      "name": "Raúl Castro",
+      "reason": "dictator"
+    },
+    "Q57348": {
+      "name": "Isaias Afwerki",
+      "reason": "dictator"
+    },
+    "Q155402": {
+      "name": "Ahmed Sékou Touré",
+      "reason": "dictator"
+    },
+    "Q57402": {
+      "name": "Daniel Ortega",
+      "reason": "dictator"
+    },
+    "Q368": {
+      "name": "Augusto Pinochet",
+      "reason": "dictator"
+    },
+    "Q80504": {
+      "name": "Nicolae Ceaușescu",
+      "reason": "dictator"
+    },
+    "Q164535": {
+      "name": "Mobutu Sese Seko",
+      "reason": "dictator"
+    },
+    "Q310886": {
+      "name": "Hissène Habré",
+      "reason": "dictator"
+    },
+    "Q209828": {
+      "name": "Siad Barre",
+      "reason": "dictator"
+    },
+    "Q82918": {
+      "name": "Saparmurat Niyazov",
+      "reason": "dictator"
+    },
+    "Q57530": {
+      "name": "Gurbanguly Berdimuhamedow",
+      "reason": "dictator"
+    },
+    "Q202553": {
+      "name": "Than Shwe",
+      "reason": "dictator"
+    },
+    "Q57336": {
+      "name": "Ali Khamenei",
+      "reason": "dictator"
+    },
+    "Q47139": {
+      "name": "Slobodan Milošević",
+      "reason": "atrocities"
+    },
+    "Q93167": {
+      "name": "Ratko Mladić",
+      "reason": "atrocities"
+    },
+    "Q49090": {
+      "name": "Charles Taylor",
+      "reason": "atrocities"
+    },
+    "Q187447": {
+      "name": "Pablo Escobar",
+      "reason": "atrocities"
+    },
+    "Q1317": {
+      "name": "Osama bin Laden",
+      "reason": "terrorism"
+    },
+    "Q181049": {
+      "name": "Abu Musab al-Zarqawi",
+      "reason": "terrorism"
+    },
+    "Q17612464": {
+      "name": "Jihadi John",
+      "reason": "terrorism"
+    },
+    "Q152378": {
+      "name": "Ismail Haniyeh",
+      "reason": "terrorism"
+    },
+    "Q181182": {
+      "name": "Hasan Nasrallah",
+      "reason": "terrorism"
+    },
+    "Q9458": {
+      "name": "Muhammad",
+      "reason": "religious figure"
+    },
+    "Q302": {
+      "name": "Jesus",
+      "reason": "religious figure"
+    },
+    "Q9441": {
+      "name": "The Buddha",
+      "reason": "religious figure"
+    },
+    "Q33923": {
+      "name": "Saint Peter",
+      "reason": "religious figure"
+    },
+    "Q9200": {
+      "name": "Paul the Apostle",
+      "reason": "religious figure"
+    },
+    "Q31966": {
+      "name": "Mark the Evangelist",
+      "reason": "religious figure"
+    },
+    "Q185856": {
+      "name": "Barnabas",
+      "reason": "religious figure"
+    },
+    "Q8467": {
+      "name": "Umar ibn al-Khattab",
+      "reason": "religious figure"
+    },
+    "Q39619": {
+      "name": "Ali ibn Abi Talib",
+      "reason": "religious figure"
+    },
+    "Q298678": {
+      "name": "Muhammad Ahmad (the Mahdi)",
+      "reason": "religious figure"
+    },
+    "Q383541": {
+      "name": "Basshunter",
+      "reason": "inflated fame"
+    },
+    "Q4688112": {
+      "name": "Sung Jae-gi",
+      "reason": "inflated fame"
+    },
+    "Q7282241": {
+      "name": "Rafael Orozco Maestre",
+      "reason": "inflated fame"
+    },
+    "Q56226": {
+      "name": "Kim Jong-un",
+      "reason": "dictator"
+    },
+    "Q41117": {
+      "name": "Kim Il-sung",
+      "reason": "dictator"
+    },
+    "Q4330912": {
+      "name": "Kim Yo-jong",
+      "reason": "dictator"
+    },
+    "Q118725": {
+      "name": "Hafez al-Assad",
+      "reason": "dictator"
+    },
+    "Q192667": {
+      "name": "Manuel Noriega",
+      "reason": "dictator"
+    },
+    "Q57667": {
+      "name": "Desi Bouterse",
+      "reason": "dictator"
+    },
+    "Q334923": {
+      "name": "Abu Bakr",
+      "reason": "religious figure"
+    },
+    "Q457786": {
+      "name": "Rodrigo Duterte",
+      "reason": "atrocities"
+    }
+  },
+  "thanks": {
+    "zh": {
+      "text": "谢谢",
+      "note": "kaikki lists only dialect forms for Chinese",
+      "roman": "xièxie"
+    },
+    "zh_Hant": {
+      "text": "謝謝",
+      "note": "kaikki lists only dialect forms for Chinese",
+      "roman": "xièxie"
+    },
+    "he": {
+      "text": "תודה",
+      "note": "missing from the kaikki extract",
+      "roman": "todá"
+    },
+    "sn": {
+      "text": "Ndatenda",
+      "note": "missing from the kaikki extract"
+    },
+    "rn": {
+      "text": "Murakoze",
+      "note": "missing from the kaikki extract"
+    },
+    "am": {
+      "text": "አመሰግናለሁ",
+      "note": "Wiktionary lists a variant spelling first",
+      "roman": "ʾämäsägnalähu"
+    },
+    "vi": {
+      "text": "Cảm ơn",
+      "note": "Wiktionary lists the variant Cám ơn first"
+    },
+    "sr": {
+      "text": "Хвала",
+      "roman": "hvala",
+      "note": "Wiktionary files Serbian under Serbo-Croatian, with no romanisation on the Cyrillic form"
+    }
+  }
+}

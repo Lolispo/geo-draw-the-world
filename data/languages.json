@@ -1,0 +1,7254 @@
+{
+ "cldr": "46.0.0",
+ "languages": {
+  "aa": {
+   "en": "Afar",
+   "script": "Latn",
+   "speakers": 2305972,
+   "countries": [
+    {
+     "code": "dj",
+     "pct": 42
+    },
+    {
+     "code": "er",
+     "pct": 3.6
+    },
+    {
+     "code": "et",
+     "pct": 1.4
+    }
+   ]
+  },
+  "ab": {
+   "en": "Abkhazian",
+   "own": "Аԥсшәа",
+   "script": "Cyrl",
+   "speakers": 107821,
+   "countries": [
+    {
+     "code": "ge",
+     "pct": 2.2,
+     "official": "official regional"
+    }
+   ]
+  },
+  "abr": {
+   "en": "abr",
+   "script": "Latn",
+   "speakers": 1729455,
+   "countries": [
+    {
+     "code": "gh",
+     "pct": 5
+    }
+   ]
+  },
+  "ace": {
+   "en": "Acehnese",
+   "script": "Latn",
+   "speakers": 3941868,
+   "countries": [
+    {
+     "code": "id",
+     "pct": 1.4
+    }
+   ]
+  },
+  "ach": {
+   "en": "Acoli",
+   "script": "Latn",
+   "speakers": 1823471,
+   "countries": [
+    {
+     "code": "ug",
+     "pct": 3.7
+    }
+   ]
+  },
+  "ada": {
+   "en": "Adangme",
+   "script": "Latn",
+   "speakers": 1037673,
+   "countries": [
+    {
+     "code": "gh",
+     "pct": 3
+    }
+   ]
+  },
+  "aeb": {
+   "en": "Tunisian Arabic",
+   "script": "Arab",
+   "speakers": 10843920,
+   "countries": [
+    {
+     "code": "tn",
+     "pct": 90
+    }
+   ]
+  },
+  "af": {
+   "en": "Afrikaans",
+   "own": "Afrikaans",
+   "script": "Latn",
+   "speakers": 9960283,
+   "countries": [
+    {
+     "code": "na",
+     "pct": 75
+    },
+    {
+     "code": "za",
+     "pct": 13,
+     "official": "official regional"
+    }
+   ]
+  },
+  "ak": {
+   "en": "Akan",
+   "own": "Akan",
+   "script": "Latn",
+   "speakers": 13489749,
+   "countries": [
+    {
+     "code": "gh",
+     "pct": 39,
+     "official": "official regional"
+    }
+   ]
+  },
+  "aln": {
+   "en": "Gheg Albanian",
+   "script": "Latn",
+   "speakers": 1463047,
+   "countries": [
+    {
+     "code": "xk",
+     "pct": 74
+    }
+   ]
+  },
+  "am": {
+   "en": "Amharic",
+   "own": "አማርኛ",
+   "script": "Ethi",
+   "speakers": 39121500,
+   "countries": [
+    {
+     "code": "et",
+     "pct": 33,
+     "official": "official"
+    }
+   ]
+  },
+  "apc": {
+   "en": "apc",
+   "own": "العامية",
+   "script": "Arab",
+   "speakers": 43682528,
+   "countries": [
+    {
+     "code": "lb",
+     "pct": 100
+    },
+    {
+     "code": "ps",
+     "pct": 87,
+     "territory": true
+    },
+    {
+     "code": "sy",
+     "pct": 85
+    },
+    {
+     "code": "jo",
+     "pct": 66
+    },
+    {
+     "code": "il",
+     "pct": 17
+    },
+    {
+     "code": "tr",
+     "pct": 5.2
+    }
+   ]
+  },
+  "ar": {
+   "en": "Arabic",
+   "own": "العربية",
+   "script": "Arab",
+   "speakers": 377234543,
+   "countries": [
+    {
+     "code": "eh",
+     "pct": 100,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "jo",
+     "pct": 100,
+     "official": "official"
+    },
+    {
+     "code": "kw",
+     "pct": 100,
+     "official": "official"
+    },
+    {
+     "code": "ps",
+     "pct": 100,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "sa",
+     "pct": 100,
+     "official": "official"
+    },
+    {
+     "code": "eg",
+     "pct": 94,
+     "official": "official"
+    },
+    {
+     "code": "tn",
+     "pct": 90,
+     "official": "official"
+    },
+    {
+     "code": "qa",
+     "pct": 89,
+     "official": "official"
+    },
+    {
+     "code": "bh",
+     "pct": 87,
+     "official": "official"
+    },
+    {
+     "code": "lb",
+     "pct": 86,
+     "official": "official"
+    },
+    {
+     "code": "mr",
+     "pct": 85,
+     "official": "official"
+    },
+    {
+     "code": "om",
+     "pct": 81,
+     "official": "official"
+    },
+    {
+     "code": "sy",
+     "pct": 80,
+     "official": "official"
+    },
+    {
+     "code": "ae",
+     "pct": 78,
+     "official": "official"
+    },
+    {
+     "code": "dz",
+     "pct": 74,
+     "official": "official"
+    },
+    {
+     "code": "ly",
+     "pct": 74,
+     "official": "official"
+    },
+    {
+     "code": "ye",
+     "pct": 74,
+     "official": "official"
+    },
+    {
+     "code": "iq",
+     "pct": 68,
+     "official": "official"
+    },
+    {
+     "code": "km",
+     "pct": 66,
+     "official": "official"
+    },
+    {
+     "code": "ma",
+     "pct": 62,
+     "official": "official"
+    },
+    {
+     "code": "sd",
+     "pct": 61,
+     "official": "official"
+    },
+    {
+     "code": "so",
+     "pct": 34,
+     "official": "official"
+    },
+    {
+     "code": "ss",
+     "pct": 27
+    },
+    {
+     "code": "il",
+     "pct": 20,
+     "official": "official"
+    },
+    {
+     "code": "td",
+     "pct": 17,
+     "official": "official"
+    },
+    {
+     "code": "dj",
+     "pct": 7.3,
+     "official": "official"
+    },
+    {
+     "code": "er",
+     "pct": 4.9,
+     "official": "official"
+    },
+    {
+     "code": "ir",
+     "pct": 2
+    },
+    {
+     "code": "ca",
+     "pct": 1.5
+    }
+   ]
+  },
+  "arn": {
+   "en": "Mapuche",
+   "own": "Mapudungun",
+   "script": "Latn",
+   "speakers": 279971,
+   "countries": [
+    {
+     "code": "cl",
+     "pct": 1.5
+    }
+   ]
+  },
+  "arq": {
+   "en": "Algerian Arabic",
+   "script": "Arab",
+   "speakers": 39028675,
+   "countries": [
+    {
+     "code": "dz",
+     "pct": 83
+    }
+   ]
+  },
+  "ars": {
+   "en": "Najdi Arabic",
+   "script": "Arab",
+   "speakers": 1096332,
+   "countries": [
+    {
+     "code": "sa",
+     "pct": 3
+    }
+   ]
+  },
+  "ary": {
+   "en": "Moroccan Arabic",
+   "script": "Arab",
+   "speakers": 32527212,
+   "countries": [
+    {
+     "code": "ma",
+     "pct": 87
+    }
+   ]
+  },
+  "arz": {
+   "en": "Egyptian Arabic",
+   "script": "Arab",
+   "speakers": 71198080,
+   "countries": [
+    {
+     "code": "eg",
+     "pct": 64
+    }
+   ]
+  },
+  "as": {
+   "en": "Assamese",
+   "own": "অসমীয়া",
+   "script": "Beng",
+   "speakers": 18318690,
+   "countries": [
+    {
+     "code": "in",
+     "pct": 1.3,
+     "official": "official regional"
+    }
+   ]
+  },
+  "asa": {
+   "en": "Asu",
+   "own": "Kipare",
+   "script": "Latn",
+   "speakers": 809545,
+   "countries": [
+    {
+     "code": "tz",
+     "pct": 1.2
+    }
+   ]
+  },
+  "ast": {
+   "en": "Asturian",
+   "own": "asturianu",
+   "script": "Latn",
+   "speakers": 614645,
+   "countries": [
+    {
+     "code": "es",
+     "pct": 1.3,
+     "official": "official regional"
+    }
+   ]
+  },
+  "awa": {
+   "en": "Awadhi",
+   "script": "Deva",
+   "speakers": 27458163,
+   "countries": [
+    {
+     "code": "np",
+     "pct": 2.2
+    },
+    {
+     "code": "in",
+     "pct": 1.9
+    }
+   ]
+  },
+  "ay": {
+   "en": "Aymara",
+   "script": "Latn",
+   "speakers": 2984003,
+   "countries": [
+    {
+     "code": "bo",
+     "pct": 20,
+     "official": "official"
+    },
+    {
+     "code": "pe",
+     "pct": 1.6
+    }
+   ]
+  },
+  "az": {
+   "en": "Azerbaijani",
+   "own": "azərbaycan",
+   "script": "Latn",
+   "speakers": 9478678,
+   "countries": [
+    {
+     "code": "az",
+     "pct": 89,
+     "official": "official"
+    }
+   ]
+  },
+  "az_Arab": {
+   "en": "Azerbaijani",
+   "own": "تۆرکجه",
+   "script": "Arab",
+   "speakers": 21970357,
+   "countries": [
+    {
+     "code": "ir",
+     "pct": 24
+    },
+    {
+     "code": "iq",
+     "pct": 1.8,
+     "official": "official regional"
+    }
+   ]
+  },
+  "az_Cyrl": {
+   "en": "Azerbaijani",
+   "own": "азәрбајҹан",
+   "script": "Cyrl",
+   "speakers": 1054370,
+   "countries": [
+    {
+     "code": "az",
+     "pct": 9.9,
+     "official": "official"
+    }
+   ]
+  },
+  "ba": {
+   "en": "Bashkir",
+   "own": "башҡорт теле",
+   "script": "Cyrl",
+   "speakers": 1830673,
+   "countries": [
+    {
+     "code": "ru",
+     "pct": 1.3,
+     "official": "official regional"
+    }
+   ]
+  },
+  "bal": {
+   "en": "Baluchi",
+   "own": "بلۆچی",
+   "script": "Arab",
+   "speakers": 8751140,
+   "countries": [
+    {
+     "code": "om",
+     "pct": 4.9
+    },
+    {
+     "code": "pk",
+     "pct": 2.6
+    },
+    {
+     "code": "ae",
+     "pct": 2.3
+    },
+    {
+     "code": "ir",
+     "pct": 2
+    }
+   ]
+  },
+  "ban": {
+   "en": "Balinese",
+   "script": "Latn",
+   "speakers": 5068116,
+   "countries": [
+    {
+     "code": "id",
+     "pct": 1.8
+    }
+   ]
+  },
+  "bap": {
+   "en": "bap",
+   "script": "Deva",
+   "speakers": 466836,
+   "countries": [
+    {
+     "code": "np",
+     "pct": 1.5
+    }
+   ]
+  },
+  "bar": {
+   "en": "Bavarian",
+   "script": "Latn",
+   "speakers": 22819828,
+   "countries": [
+    {
+     "code": "at",
+     "pct": 95
+    },
+    {
+     "code": "de",
+     "pct": 17
+    }
+   ]
+  },
+  "bas": {
+   "en": "Basaa",
+   "own": "Ɓàsàa",
+   "script": "Latn",
+   "speakers": 371593,
+   "countries": [
+    {
+     "code": "cm",
+     "pct": 1.2
+    }
+   ]
+  },
+  "bax": {
+   "en": "Bamun",
+   "script": "Bamu",
+   "speakers": 371593,
+   "countries": [
+    {
+     "code": "cm",
+     "pct": 1.2
+    }
+   ]
+  },
+  "bbj": {
+   "en": "Ghomala",
+   "script": "Latn",
+   "speakers": 433525,
+   "countries": [
+    {
+     "code": "cm",
+     "pct": 1.4
+    }
+   ]
+  },
+  "bci": {
+   "en": "bci",
+   "script": "Latn",
+   "speakers": 3297998,
+   "countries": [
+    {
+     "code": "ci",
+     "pct": 11
+    }
+   ]
+  },
+  "be": {
+   "en": "Belarusian",
+   "own": "беларуская",
+   "script": "Cyrl",
+   "speakers": 9501450,
+   "countries": [
+    {
+     "code": "by",
+     "pct": 100,
+     "official": "official"
+    }
+   ]
+  },
+  "bej": {
+   "en": "Beja",
+   "script": "Arab",
+   "speakers": 2725234,
+   "countries": [
+    {
+     "code": "sd",
+     "pct": 5.4
+    }
+   ]
+  },
+  "bem": {
+   "en": "Bemba",
+   "own": "Ichibemba",
+   "script": "Latn",
+   "speakers": 6447721,
+   "countries": [
+    {
+     "code": "zm",
+     "pct": 31
+    }
+   ]
+  },
+  "bew": {
+   "en": "Betawi",
+   "script": "Latn",
+   "speakers": 5912802,
+   "countries": [
+    {
+     "code": "id",
+     "pct": 2.1
+    }
+   ]
+  },
+  "bez": {
+   "en": "Bena",
+   "own": "Hibena",
+   "script": "Latn",
+   "speakers": 1146856,
+   "countries": [
+    {
+     "code": "tz",
+     "pct": 1.7
+    }
+   ]
+  },
+  "bg": {
+   "en": "Bulgarian",
+   "own": "български",
+   "script": "Cyrl",
+   "speakers": 7121016,
+   "countries": [
+    {
+     "code": "bg",
+     "pct": 100,
+     "official": "official"
+    },
+    {
+     "code": "md",
+     "pct": 9.4
+    }
+   ]
+  },
+  "bgc": {
+   "en": "Haryanvi",
+   "own": "हरियाणवी",
+   "script": "Deva",
+   "speakers": 16909560,
+   "countries": [
+    {
+     "code": "in",
+     "pct": 1.2
+    }
+   ]
+  },
+  "bho": {
+   "en": "Bhojpuri",
+   "own": "भोजपुरी",
+   "script": "Deva",
+   "speakers": 34880148,
+   "countries": [
+    {
+     "code": "mu",
+     "pct": 27
+    },
+    {
+     "code": "np",
+     "pct": 6.8
+    },
+    {
+     "code": "in",
+     "pct": 2.3
+    }
+   ]
+  },
+  "bi": {
+   "en": "Bislama",
+   "script": "Latn",
+   "speakers": 286206,
+   "countries": [
+    {
+     "code": "vu",
+     "pct": 90,
+     "official": "official"
+    }
+   ]
+  },
+  "bik": {
+   "en": "Bikol",
+   "script": "Latn",
+   "speakers": 3548310,
+   "countries": [
+    {
+     "code": "ph",
+     "pct": 3
+    }
+   ]
+  },
+  "bjn": {
+   "en": "Banjar",
+   "script": "Latn",
+   "speakers": 4223430,
+   "countries": [
+    {
+     "code": "id",
+     "pct": 1.5
+    }
+   ]
+  },
+  "bkm": {
+   "en": "Kom",
+   "script": "Latn",
+   "speakers": 402559,
+   "countries": [
+    {
+     "code": "cm",
+     "pct": 1.3
+    }
+   ]
+  },
+  "bm": {
+   "en": "Bambara",
+   "own": "bamanakan",
+   "script": "Latn",
+   "speakers": 10115676,
+   "countries": [
+    {
+     "code": "ml",
+     "pct": 46
+    }
+   ]
+  },
+  "bm_Nkoo": {
+   "en": "Bambara",
+   "script": "Nkoo",
+   "speakers": 439812,
+   "countries": [
+    {
+     "code": "ml",
+     "pct": 2
+    }
+   ]
+  },
+  "bn": {
+   "en": "Bangla",
+   "own": "বাংলা",
+   "script": "Beng",
+   "speakers": 279462590,
+   "countries": [
+    {
+     "code": "bd",
+     "pct": 98,
+     "official": "official"
+    },
+    {
+     "code": "in",
+     "pct": 8.1,
+     "official": "official regional"
+    }
+   ]
+  },
+  "bqi": {
+   "en": "Bakhtiari",
+   "script": "Arab",
+   "speakers": 1237417,
+   "countries": [
+    {
+     "code": "ir",
+     "pct": 1.4
+    }
+   ]
+  },
+  "brh": {
+   "en": "Brahui",
+   "script": "Arab",
+   "speakers": 3280732,
+   "countries": [
+    {
+     "code": "pk",
+     "pct": 1.3
+    }
+   ]
+  },
+  "bs": {
+   "en": "Bosnian",
+   "own": "bosanski",
+   "script": "Latn",
+   "speakers": 3760683,
+   "countries": [
+    {
+     "code": "ba",
+     "pct": 99,
+     "official": "official"
+    }
+   ]
+  },
+  "bs_Cyrl": {
+   "en": "Bosnian",
+   "own": "босански",
+   "script": "Cyrl",
+   "speakers": 3760683,
+   "countries": [
+    {
+     "code": "ba",
+     "pct": 99,
+     "official": "official"
+    }
+   ]
+  },
+  "buc": {
+   "en": "buc",
+   "script": "Latn",
+   "speakers": 44620,
+   "countries": [
+    {
+     "code": "yt",
+     "pct": 23,
+     "territory": true
+    }
+   ]
+  },
+  "bug": {
+   "en": "Buginese",
+   "script": "Latn",
+   "speakers": 4504992,
+   "countries": [
+    {
+     "code": "id",
+     "pct": 1.6
+    }
+   ]
+  },
+  "bum": {
+   "en": "Bulu",
+   "script": "Latn",
+   "speakers": 1424441,
+   "countries": [
+    {
+     "code": "cm",
+     "pct": 4.6
+    }
+   ]
+  },
+  "bvb": {
+   "en": "bvb",
+   "script": "Latn",
+   "speakers": 141871,
+   "countries": [
+    {
+     "code": "gq",
+     "pct": 7.9
+    }
+   ]
+  },
+  "byn": {
+   "en": "Blin",
+   "script": "Ethi",
+   "speakers": 82471,
+   "countries": [
+    {
+     "code": "er",
+     "pct": 1.3
+    }
+   ]
+  },
+  "byv": {
+   "en": "Medumba",
+   "script": "Latn",
+   "speakers": 340627,
+   "countries": [
+    {
+     "code": "cm",
+     "pct": 1.1
+    }
+   ]
+  },
+  "ca": {
+   "en": "Catalan",
+   "own": "català",
+   "script": "Latn",
+   "speakers": 8081207,
+   "countries": [
+    {
+     "code": "ad",
+     "pct": 51,
+     "official": "official"
+    },
+    {
+     "code": "es",
+     "pct": 17,
+     "official": "official regional"
+    }
+   ]
+  },
+  "ceb": {
+   "en": "Cebuano",
+   "own": "Cebuano",
+   "script": "Latn",
+   "speakers": 28386480,
+   "countries": [
+    {
+     "code": "ph",
+     "pct": 24,
+     "official": "official regional"
+    }
+   ]
+  },
+  "cgg": {
+   "en": "Chiga",
+   "own": "Rukiga",
+   "script": "Latn",
+   "speakers": 2661282,
+   "countries": [
+    {
+     "code": "ug",
+     "pct": 5.4
+    }
+   ]
+  },
+  "ch": {
+   "en": "Chamorro",
+   "script": "Latn",
+   "speakers": 46498,
+   "countries": [
+    {
+     "code": "gu",
+     "pct": 22,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "mp",
+     "pct": 18,
+     "territory": true
+    }
+   ]
+  },
+  "chk": {
+   "en": "Chuukese",
+   "script": "Latn",
+   "speakers": 29881,
+   "countries": [
+    {
+     "code": "fm",
+     "pct": 30
+    }
+   ]
+  },
+  "cja": {
+   "en": "cja",
+   "script": "Arab",
+   "speakers": 273019,
+   "countries": [
+    {
+     "code": "kh",
+     "pct": 1.6
+    }
+   ]
+  },
+  "ckb": {
+   "en": "Central Kurdish",
+   "own": "کوردیی ناوەندی",
+   "script": "Arab",
+   "speakers": 11863769,
+   "countries": [
+    {
+     "code": "iq",
+     "pct": 20,
+     "official": "official regional"
+    },
+    {
+     "code": "ir",
+     "pct": 3.9
+    }
+   ]
+  },
+  "crs": {
+   "en": "Seselwa Creole French",
+   "script": "Latn",
+   "speakers": 96223,
+   "countries": [
+    {
+     "code": "sc",
+     "pct": 98
+    }
+   ]
+  },
+  "cs": {
+   "en": "Czech",
+   "own": "čeština",
+   "script": "Latn",
+   "speakers": 13236058,
+   "countries": [
+    {
+     "code": "cz",
+     "pct": 98,
+     "official": "official"
+    },
+    {
+     "code": "sk",
+     "pct": 47
+    }
+   ]
+  },
+  "cv": {
+   "en": "Chuvash",
+   "own": "чӑваш",
+   "script": "Cyrl",
+   "speakers": 1830673,
+   "countries": [
+    {
+     "code": "ru",
+     "pct": 1.3
+    }
+   ]
+  },
+  "cy": {
+   "en": "Welsh",
+   "own": "Cymraeg",
+   "script": "Latn",
+   "speakers": 889968,
+   "countries": [
+    {
+     "code": "gb",
+     "pct": 1.3,
+     "official": "official regional"
+    }
+   ]
+  },
+  "da": {
+   "en": "Danish",
+   "own": "dansk",
+   "script": "Latn",
+   "speakers": 7245487,
+   "countries": [
+    {
+     "code": "dk",
+     "pct": 93,
+     "official": "official"
+    },
+    {
+     "code": "gl",
+     "pct": 14,
+     "territory": true
+    },
+    {
+     "code": "de",
+     "pct": 2
+    }
+   ]
+  },
+  "de": {
+   "en": "German",
+   "own": "Deutsch",
+   "script": "Latn",
+   "speakers": 137622835,
+   "countries": [
+    {
+     "code": "li",
+     "pct": 100,
+     "official": "official"
+    },
+    {
+     "code": "at",
+     "pct": 97,
+     "official": "official"
+    },
+    {
+     "code": "de",
+     "pct": 91,
+     "official": "official"
+    },
+    {
+     "code": "ch",
+     "pct": 73,
+     "official": "official"
+    },
+    {
+     "code": "nl",
+     "pct": 71
+    },
+    {
+     "code": "lu",
+     "pct": 63,
+     "official": "official"
+    },
+    {
+     "code": "dk",
+     "pct": 47,
+     "official": "official regional"
+    },
+    {
+     "code": "si",
+     "pct": 42
+    },
+    {
+     "code": "be",
+     "pct": 22,
+     "official": "official"
+    },
+    {
+     "code": "sk",
+     "pct": 22
+    },
+    {
+     "code": "pl",
+     "pct": 19,
+     "official": "official regional"
+    },
+    {
+     "code": "fi",
+     "pct": 18
+    },
+    {
+     "code": "hu",
+     "pct": 18
+    },
+    {
+     "code": "cz",
+     "pct": 15
+    },
+    {
+     "code": "lt",
+     "pct": 14
+    },
+    {
+     "code": "gb",
+     "pct": 9
+    },
+    {
+     "code": "bg",
+     "pct": 8
+    },
+    {
+     "code": "kz",
+     "pct": 6.4
+    },
+    {
+     "code": "fr",
+     "pct": 5
+    },
+    {
+     "code": "gr",
+     "pct": 5
+    },
+    {
+     "code": "py",
+     "pct": 2.9
+    },
+    {
+     "code": "it",
+     "pct": 1.6
+    }
+   ]
+  },
+  "dje": {
+   "en": "Zarma",
+   "own": "Zarmaciine",
+   "script": "Latn",
+   "speakers": 4478276,
+   "countries": [
+    {
+     "code": "ne",
+     "pct": 17
+    }
+   ]
+  },
+  "dnj": {
+   "en": "dnj",
+   "script": "Latn",
+   "speakers": 1199272,
+   "countries": [
+    {
+     "code": "ci",
+     "pct": 4
+    }
+   ]
+  },
+  "dtm": {
+   "en": "dtm",
+   "script": "Latn",
+   "speakers": 241897,
+   "countries": [
+    {
+     "code": "ml",
+     "pct": 1.1
+    }
+   ]
+  },
+  "dty": {
+   "en": "dty",
+   "script": "Deva",
+   "speakers": 778060,
+   "countries": [
+    {
+     "code": "np",
+     "pct": 2.5
+    }
+   ]
+  },
+  "dv": {
+   "en": "Divehi",
+   "script": "Thaa",
+   "speakers": 381081,
+   "countries": [
+    {
+     "code": "mv",
+     "pct": 98,
+     "official": "official"
+    }
+   ]
+  },
+  "dyo": {
+   "en": "Jola-Fonyi",
+   "own": "joola",
+   "script": "Latn",
+   "speakers": 490035,
+   "countries": [
+    {
+     "code": "sn",
+     "pct": 2.6,
+     "official": "official regional"
+    }
+   ]
+  },
+  "dyu": {
+   "en": "Dyula",
+   "script": "Latn",
+   "speakers": 7373504,
+   "countries": [
+    {
+     "code": "bf",
+     "pct": 32
+    }
+   ]
+  },
+  "dz": {
+   "en": "Dzongkha",
+   "own": "རྫོང་ཁ",
+   "script": "Tibt",
+   "speakers": 415737,
+   "countries": [
+    {
+     "code": "bt",
+     "pct": 47,
+     "official": "official"
+    }
+   ]
+  },
+  "ebu": {
+   "en": "Embu",
+   "own": "Kĩembu",
+   "script": "Latn",
+   "speakers": 873696,
+   "countries": [
+    {
+     "code": "ke",
+     "pct": 1.5
+    }
+   ]
+  },
+  "ee": {
+   "en": "Ewe",
+   "own": "eʋegbe",
+   "script": "Latn",
+   "speakers": 5320859,
+   "countries": [
+    {
+     "code": "tg",
+     "pct": 17
+    },
+    {
+     "code": "gh",
+     "pct": 11,
+     "official": "official regional"
+    }
+   ]
+  },
+  "efi": {
+   "en": "Efik",
+   "script": "Latn",
+   "speakers": 3314458,
+   "countries": [
+    {
+     "code": "ng",
+     "pct": 1.4
+    }
+   ]
+  },
+  "el": {
+   "en": "Greek",
+   "own": "Ελληνικά",
+   "script": "Grek",
+   "speakers": 11670027,
+   "countries": [
+    {
+     "code": "gr",
+     "pct": 99,
+     "official": "official"
+    },
+    {
+     "code": "cy",
+     "pct": 95,
+     "official": "official"
+    },
+    {
+     "code": "al",
+     "pct": 1.9
+    }
+   ]
+  },
+  "en": {
+   "en": "English",
+   "own": "English",
+   "script": "Latn",
+   "speakers": 1728777808,
+   "countries": [
+    {
+     "code": "bb",
+     "pct": 100,
+     "official": "official"
+    },
+    {
+     "code": "bs",
+     "pct": 100,
+     "official": "official"
+    },
+    {
+     "code": "bz",
+     "pct": 100,
+     "official": "official"
+    },
+    {
+     "code": "ck",
+     "pct": 100,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "gg",
+     "pct": 100,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "gy",
+     "pct": 100,
+     "official": "official"
+    },
+    {
+     "code": "im",
+     "pct": 100,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "io",
+     "pct": 100,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "ki",
+     "pct": 100,
+     "official": "official"
+    },
+    {
+     "code": "sb",
+     "pct": 100,
+     "official": "official"
+    },
+    {
+     "code": "gb",
+     "pct": 98,
+     "official": "official"
+    },
+    {
+     "code": "ie",
+     "pct": 98,
+     "official": "official"
+    },
+    {
+     "code": "jm",
+     "pct": 98,
+     "official": "official"
+    },
+    {
+     "code": "kn",
+     "pct": 98,
+     "official": "official"
+    },
+    {
+     "code": "ky",
+     "pct": 98,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "nz",
+     "pct": 98,
+     "official": "de facto official"
+    },
+    {
+     "code": "tc",
+     "pct": 98,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "vg",
+     "pct": 98,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "as",
+     "pct": 97,
+     "official": "de facto official",
+     "territory": true
+    },
+    {
+     "code": "mp",
+     "pct": 97,
+     "official": "de facto official",
+     "territory": true
+    },
+    {
+     "code": "au",
+     "pct": 96,
+     "official": "de facto official"
+    },
+    {
+     "code": "gd",
+     "pct": 96,
+     "official": "official"
+    },
+    {
+     "code": "nf",
+     "pct": 96,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "us",
+     "pct": 96,
+     "official": "de facto official"
+    },
+    {
+     "code": "vc",
+     "pct": 96,
+     "official": "official"
+    },
+    {
+     "code": "ai",
+     "pct": 95,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "je",
+     "pct": 95,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "nr",
+     "pct": 95,
+     "official": "official"
+    },
+    {
+     "code": "dm",
+     "pct": 94,
+     "official": "official"
+    },
+    {
+     "code": "fj",
+     "pct": 94,
+     "official": "official"
+    },
+    {
+     "code": "mh",
+     "pct": 93,
+     "official": "official"
+    },
+    {
+     "code": "sg",
+     "pct": 93,
+     "official": "official"
+    },
+    {
+     "code": "bm",
+     "pct": 92,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "pn",
+     "pct": 92,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "gu",
+     "pct": 91,
+     "official": "de facto official",
+     "territory": true
+    },
+    {
+     "code": "lc",
+     "pct": 90,
+     "official": "official"
+    },
+    {
+     "code": "nl",
+     "pct": 90
+    },
+    {
+     "code": "mt",
+     "pct": 88,
+     "official": "official"
+    },
+    {
+     "code": "tt",
+     "pct": 88,
+     "official": "official"
+    },
+    {
+     "code": "ag",
+     "pct": 86,
+     "official": "official"
+    },
+    {
+     "code": "ca",
+     "pct": 86,
+     "official": "official"
+    },
+    {
+     "code": "dk",
+     "pct": 86
+    },
+    {
+     "code": "se",
+     "pct": 86
+    },
+    {
+     "code": "il",
+     "pct": 85
+    },
+    {
+     "code": "cx",
+     "pct": 83,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "lr",
+     "pct": 83,
+     "official": "official"
+    },
+    {
+     "code": "vu",
+     "pct": 83,
+     "official": "official"
+    },
+    {
+     "code": "bw",
+     "pct": 81,
+     "official": "official"
+    },
+    {
+     "code": "gi",
+     "pct": 80,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "sz",
+     "pct": 80,
+     "official": "official"
+    },
+    {
+     "code": "tk",
+     "pct": 78,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "fk",
+     "pct": 77,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "mv",
+     "pct": 75
+    },
+    {
+     "code": "vi",
+     "pct": 75,
+     "official": "de facto official",
+     "territory": true
+    },
+    {
+     "code": "at",
+     "pct": 73
+    },
+    {
+     "code": "cy",
+     "pct": 73
+    },
+    {
+     "code": "mu",
+     "pct": 72,
+     "official": "official"
+    },
+    {
+     "code": "fi",
+     "pct": 70
+    },
+    {
+     "code": "tz",
+     "pct": 69,
+     "official": "official"
+    },
+    {
+     "code": "sh",
+     "pct": 68,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "sx",
+     "pct": 68,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "de",
+     "pct": 64
+    },
+    {
+     "code": "ms",
+     "pct": 64,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "ph",
+     "pct": 64,
+     "official": "official"
+    },
+    {
+     "code": "mw",
+     "pct": 63,
+     "official": "official"
+    },
+    {
+     "code": "ch",
+     "pct": 61
+    },
+    {
+     "code": "sd",
+     "pct": 61,
+     "official": "official"
+    },
+    {
+     "code": "be",
+     "pct": 59
+    },
+    {
+     "code": "er",
+     "pct": 59,
+     "official": "official"
+    },
+    {
+     "code": "si",
+     "pct": 59
+    },
+    {
+     "code": "fm",
+     "pct": 57,
+     "official": "official"
+    },
+    {
+     "code": "lu",
+     "pct": 56
+    },
+    {
+     "code": "nu",
+     "pct": 56,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "ng",
+     "pct": 53,
+     "official": "official"
+    },
+    {
+     "code": "gr",
+     "pct": 51
+    },
+    {
+     "code": "hk",
+     "pct": 51,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "ae",
+     "pct": 50
+    },
+    {
+     "code": "ee",
+     "pct": 50
+    },
+    {
+     "code": "pg",
+     "pct": 50,
+     "official": "official"
+    },
+    {
+     "code": "pk",
+     "pct": 50,
+     "official": "official"
+    },
+    {
+     "code": "hr",
+     "pct": 49
+    },
+    {
+     "code": "pr",
+     "pct": 49,
+     "official": "de facto official",
+     "territory": true
+    },
+    {
+     "code": "lv",
+     "pct": 46
+    },
+    {
+     "code": "ba",
+     "pct": 45
+    },
+    {
+     "code": "jo",
+     "pct": 45
+    },
+    {
+     "code": "et",
+     "pct": 43
+    },
+    {
+     "code": "zw",
+     "pct": 42,
+     "official": "official"
+    },
+    {
+     "code": "gm",
+     "pct": 40,
+     "official": "official"
+    },
+    {
+     "code": "lb",
+     "pct": 40
+    },
+    {
+     "code": "fr",
+     "pct": 39
+    },
+    {
+     "code": "cm",
+     "pct": 38,
+     "official": "official"
+    },
+    {
+     "code": "lt",
+     "pct": 38
+    },
+    {
+     "code": "sc",
+     "pct": 38,
+     "official": "official"
+    },
+    {
+     "code": "eg",
+     "pct": 35
+    },
+    {
+     "code": "iq",
+     "pct": 35
+    },
+    {
+     "code": "sl",
+     "pct": 35,
+     "official": "official"
+    },
+    {
+     "code": "it",
+     "pct": 34
+    },
+    {
+     "code": "pl",
+     "pct": 33
+    },
+    {
+     "code": "ro",
+     "pct": 31
+    },
+    {
+     "code": "za",
+     "pct": 31,
+     "official": "official"
+    },
+    {
+     "code": "to",
+     "pct": 28,
+     "official": "official"
+    },
+    {
+     "code": "cz",
+     "pct": 27
+    },
+    {
+     "code": "ls",
+     "pct": 27,
+     "official": "official"
+    },
+    {
+     "code": "pt",
+     "pct": 27
+    },
+    {
+     "code": "ss",
+     "pct": 27,
+     "official": "official"
+    },
+    {
+     "code": "th",
+     "pct": 27
+    },
+    {
+     "code": "sk",
+     "pct": 26
+    },
+    {
+     "code": "bg",
+     "pct": 25
+    },
+    {
+     "code": "es",
+     "pct": 24
+    },
+    {
+     "code": "gh",
+     "pct": 21,
+     "official": "official"
+    },
+    {
+     "code": "my",
+     "pct": 21
+    },
+    {
+     "code": "hu",
+     "pct": 20
+    },
+    {
+     "code": "in",
+     "pct": 19,
+     "official": "official"
+    },
+    {
+     "code": "ke",
+     "pct": 19,
+     "official": "official"
+    },
+    {
+     "code": "bd",
+     "pct": 18
+    },
+    {
+     "code": "mg",
+     "pct": 18,
+     "official": "official"
+    },
+    {
+     "code": "cc",
+     "pct": 17,
+     "official": "de facto official",
+     "territory": true
+    },
+    {
+     "code": "tr",
+     "pct": 17
+    },
+    {
+     "code": "zm",
+     "pct": 16,
+     "official": "official"
+    },
+    {
+     "code": "kz",
+     "pct": 15
+    },
+    {
+     "code": "rw",
+     "pct": 15,
+     "official": "official"
+    },
+    {
+     "code": "ma",
+     "pct": 14
+    },
+    {
+     "code": "pa",
+     "pct": 14
+    },
+    {
+     "code": "mx",
+     "pct": 13
+    },
+    {
+     "code": "bt",
+     "pct": 11
+    },
+    {
+     "code": "lk",
+     "pct": 10
+    },
+    {
+     "code": "cl",
+     "pct": 9.5
+    },
+    {
+     "code": "tv",
+     "pct": 9.1,
+     "official": "official"
+    },
+    {
+     "code": "ye",
+     "pct": 9
+    },
+    {
+     "code": "pw",
+     "pct": 8.6,
+     "official": "official"
+    },
+    {
+     "code": "br",
+     "pct": 8
+    },
+    {
+     "code": "ar",
+     "pct": 7
+    },
+    {
+     "code": "dz",
+     "pct": 7
+    },
+    {
+     "code": "na",
+     "pct": 7,
+     "official": "official"
+    },
+    {
+     "code": "ug",
+     "pct": 3.9,
+     "official": "official"
+    },
+    {
+     "code": "pm",
+     "pct": 3.7,
+     "territory": true
+    },
+    {
+     "code": "np",
+     "pct": 3
+    },
+    {
+     "code": "aw",
+     "pct": 2.4,
+     "territory": true
+    },
+    {
+     "code": "mo",
+     "pct": 2.3,
+     "territory": true
+    },
+    {
+     "code": "ws",
+     "pct": 2.1,
+     "official": "official"
+    },
+    {
+     "code": "bn",
+     "pct": 1.6
+    }
+   ]
+  },
+  "es": {
+   "en": "Spanish",
+   "own": "español",
+   "script": "Latn",
+   "speakers": 504229142,
+   "countries": [
+    {
+     "code": "ar",
+     "pct": 100,
+     "official": "official"
+    },
+    {
+     "code": "cu",
+     "pct": 100,
+     "official": "official"
+    },
+    {
+     "code": "es",
+     "pct": 99,
+     "official": "official"
+    },
+    {
+     "code": "cl",
+     "pct": 98,
+     "official": "official"
+    },
+    {
+     "code": "ec",
+     "pct": 96,
+     "official": "official"
+    },
+    {
+     "code": "cr",
+     "pct": 95,
+     "official": "official"
+    },
+    {
+     "code": "co",
+     "pct": 93,
+     "official": "official"
+    },
+    {
+     "code": "gt",
+     "pct": 93,
+     "official": "official"
+    },
+    {
+     "code": "sv",
+     "pct": 89,
+     "official": "official"
+    },
+    {
+     "code": "uy",
+     "pct": 88,
+     "official": "official"
+    },
+    {
+     "code": "gq",
+     "pct": 87,
+     "official": "official"
+    },
+    {
+     "code": "pr",
+     "pct": 87,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "mx",
+     "pct": 83,
+     "official": "de facto official"
+    },
+    {
+     "code": "ve",
+     "pct": 82,
+     "official": "official"
+    },
+    {
+     "code": "do",
+     "pct": 78,
+     "official": "official"
+    },
+    {
+     "code": "hn",
+     "pct": 78,
+     "official": "official"
+    },
+    {
+     "code": "ni",
+     "pct": 78,
+     "official": "official"
+    },
+    {
+     "code": "pe",
+     "pct": 73,
+     "official": "official"
+    },
+    {
+     "code": "pa",
+     "pct": 69,
+     "official": "official"
+    },
+    {
+     "code": "bo",
+     "pct": 61,
+     "official": "official"
+    },
+    {
+     "code": "gi",
+     "pct": 50,
+     "territory": true
+    },
+    {
+     "code": "ad",
+     "pct": 43
+    },
+    {
+     "code": "ph",
+     "pct": 31
+    },
+    {
+     "code": "bz",
+     "pct": 28
+    },
+    {
+     "code": "fr",
+     "pct": 13
+    },
+    {
+     "code": "sx",
+     "pct": 11,
+     "territory": true
+    },
+    {
+     "code": "pt",
+     "pct": 10
+    },
+    {
+     "code": "ro",
+     "pct": 10
+    },
+    {
+     "code": "us",
+     "pct": 9.6,
+     "official": "official regional"
+    },
+    {
+     "code": "gb",
+     "pct": 8
+    },
+    {
+     "code": "de",
+     "pct": 6
+    },
+    {
+     "code": "cw",
+     "pct": 3.7,
+     "territory": true
+    },
+    {
+     "code": "py",
+     "pct": 3.2,
+     "official": "official"
+    },
+    {
+     "code": "ca",
+     "pct": 1.6
+    }
+   ]
+  },
+  "et": {
+   "en": "Estonian",
+   "own": "eesti",
+   "script": "Latn",
+   "speakers": 847591,
+   "countries": [
+    {
+     "code": "ee",
+     "pct": 71,
+     "official": "official"
+    }
+   ]
+  },
+  "eu": {
+   "en": "Basque",
+   "own": "euskara",
+   "script": "Latn",
+   "speakers": 945608,
+   "countries": [
+    {
+     "code": "es",
+     "pct": 2,
+     "official": "official regional"
+    }
+   ]
+  },
+  "ewo": {
+   "en": "Ewondo",
+   "own": "ewondo",
+   "script": "Latn",
+   "speakers": 959949,
+   "countries": [
+    {
+     "code": "cm",
+     "pct": 3.1
+    }
+   ]
+  },
+  "fa": {
+   "en": "Persian",
+   "own": "فارسی",
+   "script": "Arab",
+   "speakers": 86822317,
+   "countries": [
+    {
+     "code": "ir",
+     "pct": 75,
+     "official": "official"
+    },
+    {
+     "code": "af",
+     "pct": 50,
+     "official": "official"
+    },
+    {
+     "code": "qa",
+     "pct": 11
+    },
+    {
+     "code": "ae",
+     "pct": 1.9
+    }
+   ]
+  },
+  "fan": {
+   "en": "Fang",
+   "script": "Latn",
+   "speakers": 915873,
+   "countries": [
+    {
+     "code": "gq",
+     "pct": 51
+    }
+   ]
+  },
+  "fbl": {
+   "en": "fbl",
+   "script": "Latn",
+   "speakers": 2720371,
+   "countries": [
+    {
+     "code": "ph",
+     "pct": 2.3
+    }
+   ]
+  },
+  "ff": {
+   "en": "Fula",
+   "own": "Pulaar",
+   "script": "Latn",
+   "speakers": 8955865,
+   "countries": [
+    {
+     "code": "gn",
+     "pct": 26
+    },
+    {
+     "code": "sn",
+     "pct": 21,
+     "official": "official regional"
+    },
+    {
+     "code": "mr",
+     "pct": 5.7
+    },
+    {
+     "code": "cm",
+     "pct": 3.6
+    }
+   ]
+  },
+  "ffm": {
+   "en": "ffm",
+   "script": "Latn",
+   "speakers": 1693276,
+   "countries": [
+    {
+     "code": "ml",
+     "pct": 7.7
+    }
+   ]
+  },
+  "fi": {
+   "en": "Finnish",
+   "own": "suomi",
+   "script": "Latn",
+   "speakers": 5772497,
+   "countries": [
+    {
+     "code": "fi",
+     "pct": 94,
+     "official": "official"
+    },
+    {
+     "code": "ee",
+     "pct": 21
+    },
+    {
+     "code": "se",
+     "pct": 2.2,
+     "official": "official regional"
+    }
+   ]
+  },
+  "fil": {
+   "en": "Filipino",
+   "own": "Filipino",
+   "script": "Latn",
+   "speakers": 71548122,
+   "countries": [
+    {
+     "code": "ph",
+     "pct": 60,
+     "official": "official"
+    },
+    {
+     "code": "ca",
+     "pct": 1.5
+    }
+   ]
+  },
+  "fj": {
+   "en": "Fijian",
+   "script": "Latn",
+   "speakers": 371128,
+   "countries": [
+    {
+     "code": "fj",
+     "pct": 39,
+     "official": "official"
+    }
+   ]
+  },
+  "fo": {
+   "en": "Faroese",
+   "own": "føroyskt",
+   "script": "Latn",
+   "speakers": 50286,
+   "countries": [
+    {
+     "code": "fo",
+     "pct": 95,
+     "official": "official",
+     "territory": true
+    }
+   ]
+  },
+  "fon": {
+   "en": "Fon",
+   "script": "Latn",
+   "speakers": 3674275,
+   "countries": [
+    {
+     "code": "bj",
+     "pct": 25
+    }
+   ]
+  },
+  "fr": {
+   "en": "French",
+   "own": "français",
+   "script": "Latn",
+   "speakers": 293573766,
+   "countries": [
+    {
+     "code": "mf",
+     "pct": 100,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "pm",
+     "pct": 100,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "tf",
+     "pct": 100,
+     "territory": true
+    },
+    {
+     "code": "fr",
+     "pct": 99,
+     "official": "official"
+    },
+    {
+     "code": "mc",
+     "pct": 99,
+     "official": "official"
+    },
+    {
+     "code": "mq",
+     "pct": 98,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "bl",
+     "pct": 97,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "nc",
+     "pct": 96,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "gp",
+     "pct": 90,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "re",
+     "pct": 89,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "lu",
+     "pct": 87,
+     "official": "official"
+    },
+    {
+     "code": "cg",
+     "pct": 84,
+     "official": "official"
+    },
+    {
+     "code": "gf",
+     "pct": 77,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "tn",
+     "pct": 74,
+     "official": "official"
+    },
+    {
+     "code": "mg",
+     "pct": 69,
+     "official": "official"
+    },
+    {
+     "code": "cm",
+     "pct": 68,
+     "official": "official"
+    },
+    {
+     "code": "ga",
+     "pct": 63,
+     "official": "official"
+    },
+    {
+     "code": "pf",
+     "pct": 61,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "tg",
+     "pct": 61,
+     "official": "official"
+    },
+    {
+     "code": "sc",
+     "pct": 60,
+     "official": "official"
+    },
+    {
+     "code": "bi",
+     "pct": 59,
+     "official": "official"
+    },
+    {
+     "code": "yt",
+     "pct": 57,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "km",
+     "pct": 56,
+     "official": "official"
+    },
+    {
+     "code": "vu",
+     "pct": 50,
+     "official": "official"
+    },
+    {
+     "code": "cf",
+     "pct": 49,
+     "official": "official"
+    },
+    {
+     "code": "ci",
+     "pct": 49,
+     "official": "official"
+    },
+    {
+     "code": "wf",
+     "pct": 48,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "ml",
+     "pct": 46,
+     "official": "official"
+    },
+    {
+     "code": "sn",
+     "pct": 39,
+     "official": "official"
+    },
+    {
+     "code": "be",
+     "pct": 38,
+     "official": "official"
+    },
+    {
+     "code": "bj",
+     "pct": 35,
+     "official": "official"
+    },
+    {
+     "code": "ca",
+     "pct": 30,
+     "official": "official"
+    },
+    {
+     "code": "gn",
+     "pct": 29,
+     "official": "official"
+    },
+    {
+     "code": "ne",
+     "pct": 29,
+     "official": "official"
+    },
+    {
+     "code": "nl",
+     "pct": 29
+    },
+    {
+     "code": "td",
+     "pct": 26,
+     "official": "official"
+    },
+    {
+     "code": "gb",
+     "pct": 23
+    },
+    {
+     "code": "bf",
+     "pct": 22,
+     "official": "official"
+    },
+    {
+     "code": "ch",
+     "pct": 21,
+     "official": "official"
+    },
+    {
+     "code": "dz",
+     "pct": 20,
+     "official": "official"
+    },
+    {
+     "code": "ma",
+     "pct": 20,
+     "official": "de facto official"
+    },
+    {
+     "code": "de",
+     "pct": 18
+    },
+    {
+     "code": "ie",
+     "pct": 17
+    },
+    {
+     "code": "mr",
+     "pct": 17
+    },
+    {
+     "code": "ro",
+     "pct": 17
+    },
+    {
+     "code": "pt",
+     "pct": 15
+    },
+    {
+     "code": "at",
+     "pct": 11
+    },
+    {
+     "code": "mt",
+     "pct": 11
+    },
+    {
+     "code": "gr",
+     "pct": 9
+    },
+    {
+     "code": "gq",
+     "pct": 8.8,
+     "official": "official"
+    },
+    {
+     "code": "cy",
+     "pct": 7
+    },
+    {
+     "code": "ad",
+     "pct": 6.8
+    },
+    {
+     "code": "it",
+     "pct": 6.3,
+     "official": "official regional"
+    },
+    {
+     "code": "sy",
+     "pct": 5.9,
+     "official": "official"
+    },
+    {
+     "code": "ht",
+     "pct": 4.7,
+     "official": "official"
+    },
+    {
+     "code": "cd",
+     "pct": 3.8,
+     "official": "official"
+    },
+    {
+     "code": "hu",
+     "pct": 3
+    },
+    {
+     "code": "mu",
+     "pct": 3,
+     "official": "official"
+    },
+    {
+     "code": "dj",
+     "pct": 2.1,
+     "official": "official"
+    }
+   ]
+  },
+  "fud": {
+   "en": "fud",
+   "script": "Latn",
+   "speakers": 4789,
+   "countries": [
+    {
+     "code": "wf",
+     "pct": 30,
+     "territory": true
+    }
+   ]
+  },
+  "fuq": {
+   "en": "fuq",
+   "script": "Latn",
+   "speakers": 1843996,
+   "countries": [
+    {
+     "code": "ne",
+     "pct": 7
+    }
+   ]
+  },
+  "fuv": {
+   "en": "fuv",
+   "script": "Latn",
+   "speakers": 15862049,
+   "countries": [
+    {
+     "code": "ng",
+     "pct": 6.7
+    }
+   ]
+  },
+  "fvr": {
+   "en": "fvr",
+   "script": "Latn",
+   "speakers": 1362617,
+   "countries": [
+    {
+     "code": "sd",
+     "pct": 2.7
+    }
+   ]
+  },
+  "fy": {
+   "en": "Western Frisian",
+   "own": "Frysk",
+   "script": "Latn",
+   "speakers": 764213,
+   "countries": [
+    {
+     "code": "nl",
+     "pct": 4.3,
+     "official": "official regional"
+    }
+   ]
+  },
+  "ga": {
+   "en": "Irish",
+   "own": "Gaeilge",
+   "script": "Latn",
+   "speakers": 1151361,
+   "countries": [
+    {
+     "code": "ie",
+     "pct": 22,
+     "official": "official"
+    }
+   ]
+  },
+  "gaa": {
+   "en": "Ga",
+   "own": "Gã",
+   "script": "Latn",
+   "speakers": 968495,
+   "countries": [
+    {
+     "code": "gh",
+     "pct": 2.8,
+     "official": "official regional"
+    }
+   ]
+  },
+  "gag": {
+   "en": "Gagauz",
+   "script": "Latn",
+   "speakers": 118784,
+   "countries": [
+    {
+     "code": "md",
+     "pct": 3.3
+    }
+   ]
+  },
+  "gan": {
+   "en": "Gan Chinese",
+   "script": "Hans",
+   "speakers": 24072680,
+   "countries": [
+    {
+     "code": "cn",
+     "pct": 1.7
+    }
+   ]
+  },
+  "gcr": {
+   "en": "gcr",
+   "script": "Latn",
+   "speakers": 51872,
+   "countries": [
+    {
+     "code": "gf",
+     "pct": 26,
+     "territory": true
+    }
+   ]
+  },
+  "gil": {
+   "en": "Gilbertese",
+   "script": "Latn",
+   "speakers": 69927,
+   "countries": [
+    {
+     "code": "ki",
+     "pct": 60,
+     "official": "official"
+    }
+   ]
+  },
+  "gl": {
+   "en": "Galician",
+   "own": "galego",
+   "script": "Latn",
+   "speakers": 3309628,
+   "countries": [
+    {
+     "code": "es",
+     "pct": 7,
+     "official": "official regional"
+    }
+   ]
+  },
+  "glk": {
+   "en": "Gilaki",
+   "script": "Arab",
+   "speakers": 4065797,
+   "countries": [
+    {
+     "code": "ir",
+     "pct": 4.6
+    }
+   ]
+  },
+  "gn": {
+   "en": "Guarani",
+   "own": "avañe’ẽ",
+   "script": "Latn",
+   "speakers": 6018040,
+   "countries": [
+    {
+     "code": "py",
+     "pct": 80,
+     "official": "official"
+    }
+   ]
+  },
+  "gos": {
+   "en": "gos",
+   "script": "Latn",
+   "speakers": 639806,
+   "countries": [
+    {
+     "code": "nl",
+     "pct": 3.6
+    }
+   ]
+  },
+  "gsw": {
+   "en": "Swiss German",
+   "own": "Schwiizertüütsch",
+   "script": "Latn",
+   "speakers": 7728341,
+   "countries": [
+    {
+     "code": "li",
+     "pct": 85,
+     "official": "de facto official"
+    },
+    {
+     "code": "ch",
+     "pct": 65,
+     "official": "de facto official"
+    },
+    {
+     "code": "de",
+     "pct": 2.3
+    }
+   ]
+  },
+  "gu": {
+   "en": "Gujarati",
+   "own": "ગુજરાતી",
+   "script": "Gujr",
+   "speakers": 65396164,
+   "countries": [
+    {
+     "code": "in",
+     "pct": 4.5,
+     "official": "official regional"
+    },
+    {
+     "code": "gb",
+     "pct": 2.9
+    }
+   ]
+  },
+  "gur": {
+   "en": "Frafra",
+   "script": "Latn",
+   "speakers": 1210619,
+   "countries": [
+    {
+     "code": "gh",
+     "pct": 3.5
+    }
+   ]
+  },
+  "guz": {
+   "en": "Gusii",
+   "own": "Ekegusii",
+   "script": "Latn",
+   "speakers": 2854074,
+   "countries": [
+    {
+     "code": "ke",
+     "pct": 4.9
+    }
+   ]
+  },
+  "gv": {
+   "en": "Manx",
+   "own": "Gaelg",
+   "script": "Latn",
+   "speakers": 1661,
+   "countries": [
+    {
+     "code": "im",
+     "pct": 1.8,
+     "official": "official",
+     "territory": true
+    }
+   ]
+  },
+  "ha": {
+   "en": "Hausa",
+   "own": "Hausa",
+   "script": "Latn",
+   "speakers": 41577658,
+   "countries": [
+    {
+     "code": "ne",
+     "pct": 41
+    },
+    {
+     "code": "ng",
+     "pct": 13
+    }
+   ]
+  },
+  "ha_Arab": {
+   "en": "Hausa",
+   "script": "Arab",
+   "speakers": 3275881,
+   "countries": [
+    {
+     "code": "sd",
+     "pct": 1.8
+    },
+    {
+     "code": "ng",
+     "pct": 1
+    }
+   ]
+  },
+  "hak": {
+   "en": "Hakka Chinese",
+   "script": "Hans",
+   "speakers": 32568920,
+   "countries": [
+    {
+     "code": "cn",
+     "pct": 2.3
+    }
+   ]
+  },
+  "haz": {
+   "en": "haz",
+   "script": "Arab",
+   "speakers": 2367174,
+   "countries": [
+    {
+     "code": "af",
+     "pct": 5.9
+    }
+   ]
+  },
+  "he": {
+   "en": "Hebrew",
+   "own": "עברית",
+   "script": "Hebr",
+   "speakers": 9402620,
+   "countries": [
+    {
+     "code": "il",
+     "pct": 100,
+     "official": "official"
+    }
+   ]
+  },
+  "hi": {
+   "en": "Hindi",
+   "own": "हिन्दी",
+   "script": "Deva",
+   "speakers": 579370861,
+   "countries": [
+    {
+     "code": "fj",
+     "pct": 44
+    },
+    {
+     "code": "in",
+     "pct": 41,
+     "official": "official"
+    },
+    {
+     "code": "za",
+     "pct": 2
+    }
+   ]
+  },
+  "hif": {
+   "en": "Fiji Hindi",
+   "script": "Deva",
+   "speakers": 390161,
+   "countries": [
+    {
+     "code": "fj",
+     "pct": 41,
+     "official": "official"
+    }
+   ]
+  },
+  "hil": {
+   "en": "Hiligaynon",
+   "script": "Latn",
+   "speakers": 9935268,
+   "countries": [
+    {
+     "code": "ph",
+     "pct": 8.4,
+     "official": "official regional"
+    }
+   ]
+  },
+  "hne": {
+   "en": "hne",
+   "script": "Deva",
+   "speakers": 15500430,
+   "countries": [
+    {
+     "code": "in",
+     "pct": 1.1
+    }
+   ]
+  },
+  "hnj": {
+   "en": "Hmong Njua",
+   "own": "𞄀𞄄𞄰𞄩𞄍𞄜𞄰",
+   "script": "Hmnp",
+   "speakers": 243395,
+   "countries": [
+    {
+     "code": "la",
+     "pct": 3
+    },
+    {
+     "code": "gf",
+     "pct": 2.4,
+     "territory": true
+    }
+   ]
+  },
+  "hno": {
+   "en": "hno",
+   "script": "Arab",
+   "speakers": 4290188,
+   "countries": [
+    {
+     "code": "pk",
+     "pct": 1.7
+    }
+   ]
+  },
+  "ho": {
+   "en": "Hiri Motu",
+   "script": "Latn",
+   "speakers": 210970,
+   "countries": [
+    {
+     "code": "pg",
+     "pct": 2.1,
+     "official": "official"
+    }
+   ]
+  },
+  "hr": {
+   "en": "Croatian",
+   "own": "hrvatski",
+   "script": "Latn",
+   "speakers": 5951788,
+   "countries": [
+    {
+     "code": "hr",
+     "pct": 99,
+     "official": "official"
+    },
+    {
+     "code": "si",
+     "pct": 61
+    },
+    {
+     "code": "ba",
+     "pct": 12,
+     "official": "official"
+    },
+    {
+     "code": "at",
+     "pct": 1.2,
+     "official": "official regional"
+    }
+   ]
+  },
+  "hsn": {
+   "en": "Xiang Chinese",
+   "script": "Hans",
+   "speakers": 41065160,
+   "countries": [
+    {
+     "code": "cn",
+     "pct": 2.9
+    }
+   ]
+  },
+  "ht": {
+   "en": "Haitian Creole",
+   "script": "Latn",
+   "speakers": 9520659,
+   "countries": [
+    {
+     "code": "ht",
+     "pct": 81,
+     "official": "official"
+    }
+   ]
+  },
+  "hu": {
+   "en": "Hungarian",
+   "own": "magyar",
+   "script": "Latn",
+   "speakers": 12078865,
+   "countries": [
+    {
+     "code": "hu",
+     "pct": 100,
+     "official": "official"
+    },
+    {
+     "code": "sk",
+     "pct": 11
+    },
+    {
+     "code": "ro",
+     "pct": 6.6
+    },
+    {
+     "code": "rs",
+     "pct": 4.8,
+     "official": "official regional"
+    },
+    {
+     "code": "il",
+     "pct": 1
+    }
+   ]
+  },
+  "hy": {
+   "en": "Armenian",
+   "own": "հայերեն",
+   "script": "Armn",
+   "speakers": 3968832,
+   "countries": [
+    {
+     "code": "am",
+     "pct": 98,
+     "official": "official"
+    },
+    {
+     "code": "ge",
+     "pct": 7
+    },
+    {
+     "code": "lb",
+     "pct": 5.2
+    },
+    {
+     "code": "sy",
+     "pct": 1.8
+    }
+   ]
+  },
+  "hz": {
+   "en": "Herero",
+   "script": "Latn",
+   "speakers": 255133,
+   "countries": [
+    {
+     "code": "na",
+     "pct": 9.1
+    }
+   ]
+  },
+  "iba": {
+   "en": "Iban",
+   "script": "Latn",
+   "speakers": 864120,
+   "countries": [
+    {
+     "code": "my",
+     "pct": 2.5
+    }
+   ]
+  },
+  "ibb": {
+   "en": "Ibibio",
+   "script": "Latn",
+   "speakers": 3314458,
+   "countries": [
+    {
+     "code": "ng",
+     "pct": 1.4
+    }
+   ]
+  },
+  "id": {
+   "en": "Indonesian",
+   "own": "Indonesia",
+   "script": "Latn",
+   "speakers": 180519583,
+   "countries": [
+    {
+     "code": "id",
+     "pct": 64,
+     "official": "official"
+    },
+    {
+     "code": "nl",
+     "pct": 1.8
+    }
+   ]
+  },
+  "ife": {
+   "en": "ife",
+   "script": "Latn",
+   "speakers": 115934,
+   "countries": [
+    {
+     "code": "tg",
+     "pct": 1.3
+    }
+   ]
+  },
+  "ig": {
+   "en": "Igbo",
+   "own": "Igbo",
+   "script": "Latn",
+   "speakers": 30777110,
+   "countries": [
+    {
+     "code": "ng",
+     "pct": 13
+    }
+   ]
+  },
+  "ilo": {
+   "en": "Iloko",
+   "script": "Latn",
+   "speakers": 11354592,
+   "countries": [
+    {
+     "code": "ph",
+     "pct": 9.6,
+     "official": "official regional"
+    }
+   ]
+  },
+  "is": {
+   "en": "Icelandic",
+   "own": "íslenska",
+   "script": "Latn",
+   "speakers": 364036,
+   "countries": [
+    {
+     "code": "is",
+     "pct": 100,
+     "official": "official"
+    }
+   ]
+  },
+  "it": {
+   "en": "Italian",
+   "own": "italiano",
+   "script": "Latn",
+   "speakers": 67025592,
+   "countries": [
+    {
+     "code": "it",
+     "pct": 95,
+     "official": "official"
+    },
+    {
+     "code": "sm",
+     "pct": 89,
+     "official": "official"
+    },
+    {
+     "code": "va",
+     "pct": 82,
+     "official": "de facto official"
+    },
+    {
+     "code": "mt",
+     "pct": 56
+    },
+    {
+     "code": "at",
+     "pct": 9
+    },
+    {
+     "code": "de",
+     "pct": 7
+    },
+    {
+     "code": "ch",
+     "pct": 4.3,
+     "official": "official"
+    },
+    {
+     "code": "au",
+     "pct": 1.9
+    },
+    {
+     "code": "fr",
+     "pct": 1.7
+    },
+    {
+     "code": "hr",
+     "pct": 1.6,
+     "official": "official regional"
+    }
+   ]
+  },
+  "ja": {
+   "en": "Japanese",
+   "own": "日本語",
+   "script": "Jpan",
+   "speakers": 117041900,
+   "countries": [
+    {
+     "code": "jp",
+     "pct": 95,
+     "official": "official"
+    }
+   ]
+  },
+  "jam": {
+   "en": "Jamaican Creole English",
+   "script": "Latn",
+   "speakers": 2682525,
+   "countries": [
+    {
+     "code": "jm",
+     "pct": 95
+    }
+   ]
+  },
+  "jml": {
+   "en": "jml",
+   "script": "Deva",
+   "speakers": 995917,
+   "countries": [
+    {
+     "code": "np",
+     "pct": 3.2
+    }
+   ]
+  },
+  "jv": {
+   "en": "Javanese",
+   "own": "Jawa",
+   "script": "Latn",
+   "speakers": 96145858,
+   "countries": [
+    {
+     "code": "id",
+     "pct": 34
+    },
+    {
+     "code": "my",
+     "pct": 1.2
+    }
+   ]
+  },
+  "ka": {
+   "en": "Georgian",
+   "own": "ქართული",
+   "script": "Geor",
+   "speakers": 4214826,
+   "countries": [
+    {
+     "code": "ge",
+     "pct": 86,
+     "official": "official"
+    }
+   ]
+  },
+  "kaa": {
+   "en": "Kara-Kalpak",
+   "own": "қарақалпақша",
+   "script": "Cyrl",
+   "speakers": 766933,
+   "countries": [
+    {
+     "code": "uz",
+     "pct": 2.1
+    }
+   ]
+  },
+  "kab": {
+   "en": "Kabyle",
+   "own": "Taqbaylit",
+   "script": "Latn",
+   "speakers": 3667755,
+   "countries": [
+    {
+     "code": "dz",
+     "pct": 7.8
+    }
+   ]
+  },
+  "kac": {
+   "en": "Kachin",
+   "script": "Latn",
+   "speakers": 977961,
+   "countries": [
+    {
+     "code": "mm",
+     "pct": 1.7
+    }
+   ]
+  },
+  "kam": {
+   "en": "Kamba",
+   "own": "Kikamba",
+   "script": "Latn",
+   "speakers": 4426726,
+   "countries": [
+    {
+     "code": "ke",
+     "pct": 7.6
+    }
+   ]
+  },
+  "kao": {
+   "en": "kao",
+   "script": "Latn",
+   "speakers": 219906,
+   "countries": [
+    {
+     "code": "ml",
+     "pct": 1
+    }
+   ]
+  },
+  "kck": {
+   "en": "kck",
+   "script": "Latn",
+   "speakers": 908971,
+   "countries": [
+    {
+     "code": "zw",
+     "pct": 5.3
+    }
+   ]
+  },
+  "kde": {
+   "en": "Makonde",
+   "own": "Chimakonde",
+   "script": "Latn",
+   "speakers": 1686553,
+   "countries": [
+    {
+     "code": "tz",
+     "pct": 2.5
+    }
+   ]
+  },
+  "kea": {
+   "en": "Kabuverdianu",
+   "own": "kabuverdianu",
+   "script": "Latn",
+   "speakers": 556023,
+   "countries": [
+    {
+     "code": "cv",
+     "pct": 91
+    }
+   ]
+  },
+  "kg": {
+   "en": "Kongo",
+   "script": "Latn",
+   "speakers": 1731045,
+   "countries": [
+    {
+     "code": "cd",
+     "pct": 1.5,
+     "official": "official regional"
+    }
+   ]
+  },
+  "khq": {
+   "en": "Koyra Chiini",
+   "own": "Koyra ciini",
+   "script": "Latn",
+   "speakers": 373840,
+   "countries": [
+    {
+     "code": "ml",
+     "pct": 1.7
+    }
+   ]
+  },
+  "ki": {
+   "en": "Kikuyu",
+   "own": "Gikuyu",
+   "script": "Latn",
+   "speakers": 9901888,
+   "countries": [
+    {
+     "code": "ke",
+     "pct": 17
+    }
+   ]
+  },
+  "kj": {
+   "en": "Kuanyama",
+   "script": "Latn",
+   "speakers": 981281,
+   "countries": [
+    {
+     "code": "na",
+     "pct": 35
+    }
+   ]
+  },
+  "kjg": {
+   "en": "kjg",
+   "script": "Laoo",
+   "speakers": 461306,
+   "countries": [
+    {
+     "code": "la",
+     "pct": 5.8
+    }
+   ]
+  },
+  "kk": {
+   "en": "Kazakh",
+   "own": "қазақ тілі",
+   "script": "Cyrl",
+   "speakers": 12966400,
+   "countries": [
+    {
+     "code": "kz",
+     "pct": 64,
+     "official": "official"
+    }
+   ]
+  },
+  "kk_Arab": {
+   "en": "Kazakh",
+   "own": "قازاق ءتىلى (توتە)",
+   "script": "Arab",
+   "speakers": 236281,
+   "countries": [
+    {
+     "code": "mn",
+     "pct": 7.2
+    }
+   ]
+  },
+  "kl": {
+   "en": "Kalaallisut",
+   "own": "kalaallisut",
+   "script": "Latn",
+   "speakers": 48511,
+   "countries": [
+    {
+     "code": "gl",
+     "pct": 84,
+     "official": "official",
+     "territory": true
+    }
+   ]
+  },
+  "kln": {
+   "en": "Kalenjin",
+   "own": "Kalenjin",
+   "script": "Latn",
+   "speakers": 4426726,
+   "countries": [
+    {
+     "code": "ke",
+     "pct": 7.6
+    }
+   ]
+  },
+  "km": {
+   "en": "Khmer",
+   "own": "ខ្មែរ",
+   "script": "Khmr",
+   "speakers": 15186693,
+   "countries": [
+    {
+     "code": "kh",
+     "pct": 89,
+     "official": "official"
+    }
+   ]
+  },
+  "kmb": {
+   "en": "Kimbundu",
+   "script": "Latn",
+   "speakers": 9300525,
+   "countries": [
+    {
+     "code": "ao",
+     "pct": 25
+    }
+   ]
+  },
+  "kn": {
+   "en": "Kannada",
+   "own": "ಕನ್ನಡ",
+   "script": "Knda",
+   "speakers": 52137810,
+   "countries": [
+    {
+     "code": "in",
+     "pct": 3.7,
+     "official": "official regional"
+    }
+   ]
+  },
+  "knf": {
+   "en": "knf",
+   "script": "Latn",
+   "speakers": 55441,
+   "countries": [
+    {
+     "code": "gw",
+     "pct": 2.6
+    }
+   ]
+  },
+  "ko": {
+   "en": "Korean",
+   "own": "한국어",
+   "script": "Kore",
+   "speakers": 75224656,
+   "countries": [
+    {
+     "code": "kr",
+     "pct": 100,
+     "official": "official"
+    },
+    {
+     "code": "kp",
+     "pct": 88,
+     "official": "official"
+    }
+   ]
+  },
+  "kos": {
+   "en": "Kosraean",
+   "script": "Latn",
+   "speakers": 7968,
+   "countries": [
+    {
+     "code": "fm",
+     "pct": 8
+    }
+   ]
+  },
+  "kpe": {
+   "en": "Kpelle",
+   "own": "Kpɛlɛɛ",
+   "script": "Latn",
+   "speakers": 1292691,
+   "countries": [
+    {
+     "code": "lr",
+     "pct": 14
+    },
+    {
+     "code": "gn",
+     "pct": 3.8
+    }
+   ]
+  },
+  "kri": {
+   "en": "Krio",
+   "script": "Latn",
+   "speakers": 8664998,
+   "countries": [
+    {
+     "code": "sl",
+     "pct": 95
+    }
+   ]
+  },
+  "ksb": {
+   "en": "Shambala",
+   "own": "Kishambaa",
+   "script": "Latn",
+   "speakers": 1146856,
+   "countries": [
+    {
+     "code": "tz",
+     "pct": 1.7
+    }
+   ]
+  },
+  "ku": {
+   "en": "Kurdish",
+   "own": "kurdî (kurmancî)",
+   "script": "Latn",
+   "speakers": 6634038,
+   "countries": [
+    {
+     "code": "sy",
+     "pct": 8
+    },
+    {
+     "code": "tr",
+     "pct": 5.5
+    },
+    {
+     "code": "am",
+     "pct": 3.3
+    }
+   ]
+  },
+  "ku_Arab": {
+   "en": "Kurdish",
+   "script": "Arab",
+   "speakers": 91196,
+   "countries": [
+    {
+     "code": "lb",
+     "pct": 1.7
+    }
+   ]
+  },
+  "kxm": {
+   "en": "kxm",
+   "script": "Thai",
+   "speakers": 1188657,
+   "countries": [
+    {
+     "code": "th",
+     "pct": 1.7
+    }
+   ]
+  },
+  "ky": {
+   "en": "Kyrgyz",
+   "own": "кыргызча",
+   "script": "Cyrl",
+   "speakers": 2962608,
+   "countries": [
+    {
+     "code": "kg",
+     "pct": 48,
+     "official": "official"
+    }
+   ]
+  },
+  "la": {
+   "en": "Latin",
+   "script": "Latn",
+   "speakers": 820,
+   "countries": [
+    {
+     "code": "va",
+     "pct": 82
+    }
+   ]
+  },
+  "lad": {
+   "en": "Ladino",
+   "script": "Hebr",
+   "speakers": 122234,
+   "countries": [
+    {
+     "code": "il",
+     "pct": 1.3
+    }
+   ]
+  },
+  "lah": {
+   "en": "Western Panjabi",
+   "script": "Arab",
+   "speakers": 100945600,
+   "countries": [
+    {
+     "code": "pk",
+     "pct": 40
+    }
+   ]
+  },
+  "laj": {
+   "en": "laj",
+   "script": "Latn",
+   "speakers": 1872754,
+   "countries": [
+    {
+     "code": "ug",
+     "pct": 3.8
+    }
+   ]
+  },
+  "lb": {
+   "en": "Luxembourgish",
+   "own": "Lëtzebuergesch",
+   "script": "Latn",
+   "speakers": 449740,
+   "countries": [
+    {
+     "code": "lu",
+     "pct": 67,
+     "official": "official"
+    }
+   ]
+  },
+  "lep": {
+   "en": "lep",
+   "script": "Lepc",
+   "speakers": 34497,
+   "countries": [
+    {
+     "code": "bt",
+     "pct": 3.9
+    }
+   ]
+  },
+  "lg": {
+   "en": "Ganda",
+   "own": "Luganda",
+   "script": "Latn",
+   "speakers": 6406790,
+   "countries": [
+    {
+     "code": "ug",
+     "pct": 13
+    }
+   ]
+  },
+  "li": {
+   "en": "Limburgish",
+   "script": "Latn",
+   "speakers": 977482,
+   "countries": [
+    {
+     "code": "nl",
+     "pct": 5.5
+    }
+   ]
+  },
+  "lif": {
+   "en": "lif",
+   "script": "Deva",
+   "speakers": 342346,
+   "countries": [
+    {
+     "code": "np",
+     "pct": 1.1
+    }
+   ]
+  },
+  "lmo": {
+   "en": "Lombard",
+   "own": "Lombard",
+   "script": "Latn",
+   "speakers": 3838283,
+   "countries": [
+    {
+     "code": "it",
+     "pct": 5.7
+    },
+    {
+     "code": "ch",
+     "pct": 4.1
+    }
+   ]
+  },
+  "ln": {
+   "en": "Lingala",
+   "own": "lingála",
+   "script": "Latn",
+   "speakers": 3723837,
+   "countries": [
+    {
+     "code": "cd",
+     "pct": 3.1,
+     "official": "official regional"
+    },
+    {
+     "code": "cg",
+     "pct": 2.4
+    }
+   ]
+  },
+  "lo": {
+   "en": "Lao",
+   "own": "ລາວ",
+   "script": "Laoo",
+   "speakers": 5487956,
+   "countries": [
+    {
+     "code": "la",
+     "pct": 69,
+     "official": "official"
+    }
+   ]
+  },
+  "loz": {
+   "en": "Lozi",
+   "script": "Latn",
+   "speakers": 1247946,
+   "countries": [
+    {
+     "code": "zm",
+     "pct": 6
+    }
+   ]
+  },
+  "lrc": {
+   "en": "Northern Luri",
+   "own": "لۊری شومالی",
+   "script": "Arab",
+   "speakers": 1856125,
+   "countries": [
+    {
+     "code": "ir",
+     "pct": 2.1
+    }
+   ]
+  },
+  "lt": {
+   "en": "Lithuanian",
+   "own": "lietuvių",
+   "script": "Latn",
+   "speakers": 2260243,
+   "countries": [
+    {
+     "code": "lt",
+     "pct": 86,
+     "official": "official"
+    }
+   ]
+  },
+  "ltg": {
+   "en": "Latgalian",
+   "script": "Latn",
+   "speakers": 160311,
+   "countries": [
+    {
+     "code": "lv",
+     "pct": 8.9
+    }
+   ]
+  },
+  "lu": {
+   "en": "Luba-Katanga",
+   "own": "Tshiluba",
+   "script": "Latn",
+   "speakers": 2654269,
+   "countries": [
+    {
+     "code": "cd",
+     "pct": 2.3
+    }
+   ]
+  },
+  "lua": {
+   "en": "Luba-Lulua",
+   "script": "Latn",
+   "speakers": 11078688,
+   "countries": [
+    {
+     "code": "cd",
+     "pct": 9.6,
+     "official": "official regional"
+    }
+   ]
+  },
+  "luo": {
+   "en": "Luo",
+   "own": "Dholuo",
+   "script": "Latn",
+   "speakers": 5708147,
+   "countries": [
+    {
+     "code": "ke",
+     "pct": 9.8
+    }
+   ]
+  },
+  "luy": {
+   "en": "Luyia",
+   "own": "Luluhia",
+   "script": "Latn",
+   "speakers": 6407104,
+   "countries": [
+    {
+     "code": "ke",
+     "pct": 11
+    }
+   ]
+  },
+  "luz": {
+   "en": "luz",
+   "script": "Arab",
+   "speakers": 1060643,
+   "countries": [
+    {
+     "code": "ir",
+     "pct": 1.2
+    }
+   ]
+  },
+  "lv": {
+   "en": "Latvian",
+   "own": "latviešu",
+   "script": "Latn",
+   "speakers": 1098763,
+   "countries": [
+    {
+     "code": "lv",
+     "pct": 61,
+     "official": "official"
+    }
+   ]
+  },
+  "mad": {
+   "en": "Madurese",
+   "script": "Latn",
+   "speakers": 17738406,
+   "countries": [
+    {
+     "code": "id",
+     "pct": 6.3
+    }
+   ]
+  },
+  "mag": {
+   "en": "Magahi",
+   "script": "Deva",
+   "speakers": 16909560,
+   "countries": [
+    {
+     "code": "in",
+     "pct": 1.2
+    }
+   ]
+  },
+  "mai": {
+   "en": "Maithili",
+   "own": "मैथिली",
+   "script": "Deva",
+   "speakers": 20333024,
+   "countries": [
+    {
+     "code": "np",
+     "pct": 11
+    },
+    {
+     "code": "in",
+     "pct": 1.2,
+     "official": "official regional"
+    }
+   ]
+  },
+  "man": {
+   "en": "Mandingo",
+   "script": "Latn",
+   "speakers": 731766,
+   "countries": [
+    {
+     "code": "gm",
+     "pct": 29
+    }
+   ]
+  },
+  "man_Nkoo": {
+   "en": "Mandingo",
+   "script": "Nkoo",
+   "speakers": 3216826,
+   "countries": [
+    {
+     "code": "gn",
+     "pct": 23
+    }
+   ]
+  },
+  "mas": {
+   "en": "Masai",
+   "own": "Maa",
+   "script": "Latn",
+   "speakers": 1943874,
+   "countries": [
+    {
+     "code": "ke",
+     "pct": 1.6
+    },
+    {
+     "code": "tz",
+     "pct": 1.5
+    }
+   ]
+  },
+  "mdh": {
+   "en": "mdh",
+   "script": "Latn",
+   "speakers": 1419324,
+   "countries": [
+    {
+     "code": "ph",
+     "pct": 1.2,
+     "official": "official regional"
+    }
+   ]
+  },
+  "men": {
+   "en": "Mende",
+   "script": "Latn",
+   "speakers": 2462684,
+   "countries": [
+    {
+     "code": "sl",
+     "pct": 27
+    }
+   ]
+  },
+  "mer": {
+   "en": "Meru",
+   "own": "Kĩmĩrũ",
+   "script": "Latn",
+   "speakers": 2329856,
+   "countries": [
+    {
+     "code": "ke",
+     "pct": 4
+    }
+   ]
+  },
+  "mfa": {
+   "en": "mfa",
+   "script": "Arab",
+   "speakers": 3496050,
+   "countries": [
+    {
+     "code": "th",
+     "pct": 5
+    }
+   ]
+  },
+  "mfe": {
+   "en": "Morisyen",
+   "own": "kreol morisien",
+   "script": "Latn",
+   "speakers": 1179450,
+   "countries": [
+    {
+     "code": "mu",
+     "pct": 90
+    }
+   ]
+  },
+  "mg": {
+   "en": "Malagasy",
+   "own": "Malagasy",
+   "script": "Latn",
+   "speakers": 26507430,
+   "countries": [
+    {
+     "code": "mg",
+     "pct": 90,
+     "official": "official"
+    }
+   ]
+  },
+  "mgh": {
+   "en": "Makhuwa-Meetto",
+   "own": "Makua",
+   "script": "Latn",
+   "speakers": 1500795,
+   "countries": [
+    {
+     "code": "mz",
+     "pct": 4.5
+    }
+   ]
+  },
+  "mgp": {
+   "en": "mgp",
+   "script": "Deva",
+   "speakers": 342346,
+   "countries": [
+    {
+     "code": "np",
+     "pct": 1.1
+    }
+   ]
+  },
+  "mgy": {
+   "en": "mgy",
+   "script": "Latn",
+   "speakers": 944469,
+   "countries": [
+    {
+     "code": "tz",
+     "pct": 1.4
+    }
+   ]
+  },
+  "mh": {
+   "en": "Marshallese",
+   "script": "Latn",
+   "speakers": 59868,
+   "countries": [
+    {
+     "code": "mh",
+     "pct": 73,
+     "official": "official"
+    }
+   ]
+  },
+  "mi": {
+   "en": "Māori",
+   "own": "Māori",
+   "script": "Latn",
+   "speakers": 144514,
+   "countries": [
+    {
+     "code": "nz",
+     "pct": 2.8,
+     "official": "official"
+    }
+   ]
+  },
+  "min": {
+   "en": "Minangkabau",
+   "script": "Latn",
+   "speakers": 8446860,
+   "countries": [
+    {
+     "code": "id",
+     "pct": 3
+    }
+   ]
+  },
+  "mk": {
+   "en": "Macedonian",
+   "own": "македонски",
+   "script": "Cyrl",
+   "speakers": 1598243,
+   "countries": [
+    {
+     "code": "mk",
+     "pct": 67,
+     "official": "official"
+    },
+    {
+     "code": "gr",
+     "pct": 1.6
+    }
+   ]
+  },
+  "ml": {
+   "en": "Malayalam",
+   "own": "മലയാളം",
+   "script": "Mlym",
+   "speakers": 45846121,
+   "countries": [
+    {
+     "code": "ae",
+     "pct": 7
+    },
+    {
+     "code": "bh",
+     "pct": 3.3
+    },
+    {
+     "code": "in",
+     "pct": 3.2,
+     "official": "official regional"
+    }
+   ]
+  },
+  "mn": {
+   "en": "Mongolian",
+   "own": "монгол",
+   "script": "Cyrl",
+   "speakers": 3051962,
+   "countries": [
+    {
+     "code": "mn",
+     "pct": 93,
+     "official": "official"
+    }
+   ]
+  },
+  "mnw": {
+   "en": "mnw",
+   "script": "Mymr",
+   "speakers": 862907,
+   "countries": [
+    {
+     "code": "mm",
+     "pct": 1.5
+    }
+   ]
+  },
+  "mos": {
+   "en": "Mossi",
+   "script": "Latn",
+   "speakers": 9216880,
+   "countries": [
+    {
+     "code": "bf",
+     "pct": 40
+    }
+   ]
+  },
+  "mr": {
+   "en": "Marathi",
+   "own": "मराठी",
+   "script": "Deva",
+   "speakers": 98639100,
+   "countries": [
+    {
+     "code": "in",
+     "pct": 7,
+     "official": "official regional"
+    }
+   ]
+  },
+  "ms": {
+   "en": "Malay",
+   "own": "Melayu",
+   "script": "Latn",
+   "speakers": 36798159,
+   "countries": [
+    {
+     "code": "bn",
+     "pct": 93,
+     "official": "official"
+    },
+    {
+     "code": "my",
+     "pct": 75,
+     "official": "official"
+    },
+    {
+     "code": "sg",
+     "pct": 14,
+     "official": "official"
+    },
+    {
+     "code": "id",
+     "pct": 3.4
+    }
+   ]
+  },
+  "ms_Arab": {
+   "en": "Malay",
+   "script": "Arab",
+   "speakers": 3403837,
+   "countries": [
+    {
+     "code": "cc",
+     "pct": 84,
+     "territory": true
+    },
+    {
+     "code": "bn",
+     "pct": 5,
+     "official": "official"
+    },
+    {
+     "code": "id",
+     "pct": 1.2
+    }
+   ]
+  },
+  "mt": {
+   "en": "Maltese",
+   "own": "Malti",
+   "script": "Latn",
+   "speakers": 469730,
+   "countries": [
+    {
+     "code": "mt",
+     "pct": 100,
+     "official": "official"
+    }
+   ]
+  },
+  "mua": {
+   "en": "Mundang",
+   "own": "MUNDAŊ",
+   "script": "Latn",
+   "speakers": 309661,
+   "countries": [
+    {
+     "code": "cm",
+     "pct": 1
+    }
+   ]
+  },
+  "mwk": {
+   "en": "mwk",
+   "script": "Latn",
+   "speakers": 1099530,
+   "countries": [
+    {
+     "code": "ml",
+     "pct": 5
+    }
+   ]
+  },
+  "mwr": {
+   "en": "Marwari",
+   "script": "Deva",
+   "speakers": 16909560,
+   "countries": [
+    {
+     "code": "in",
+     "pct": 1.2
+    }
+   ]
+  },
+  "mxc": {
+   "en": "mxc",
+   "script": "Latn",
+   "speakers": 1114776,
+   "countries": [
+    {
+     "code": "zw",
+     "pct": 6.5
+    }
+   ]
+  },
+  "my": {
+   "en": "Burmese",
+   "own": "မြန်မာ",
+   "script": "Mymr",
+   "speakers": 36817344,
+   "countries": [
+    {
+     "code": "mm",
+     "pct": 64,
+     "official": "official"
+    }
+   ]
+  },
+  "myx": {
+   "en": "myx",
+   "script": "Latn",
+   "speakers": 1429207,
+   "countries": [
+    {
+     "code": "ug",
+     "pct": 2.9
+    }
+   ]
+  },
+  "mzn": {
+   "en": "Mazanderani",
+   "own": "مازرونی",
+   "script": "Arab",
+   "speakers": 4419345,
+   "countries": [
+    {
+     "code": "ir",
+     "pct": 5
+    }
+   ]
+  },
+  "na": {
+   "en": "Nauru",
+   "script": "Latn",
+   "speakers": 6924,
+   "countries": [
+    {
+     "code": "nr",
+     "pct": 70,
+     "official": "official"
+    }
+   ]
+  },
+  "nan": {
+   "en": "Min Nan Chinese",
+   "script": "Hans",
+   "speakers": 26904760,
+   "countries": [
+    {
+     "code": "cn",
+     "pct": 1.9
+    }
+   ]
+  },
+  "naq": {
+   "en": "Nama",
+   "own": "Khoekhoegowab",
+   "script": "Latn",
+   "speakers": 308403,
+   "countries": [
+    {
+     "code": "na",
+     "pct": 11
+    }
+   ]
+  },
+  "nb": {
+   "en": "Norwegian Bokmål",
+   "own": "norsk bokmål",
+   "script": "Latn",
+   "speakers": 5511222,
+   "countries": [
+    {
+     "code": "no",
+     "pct": 100,
+     "official": "official"
+    },
+    {
+     "code": "sj",
+     "pct": 51,
+     "official": "official",
+     "territory": true
+    }
+   ]
+  },
+  "nd": {
+   "en": "North Ndebele",
+   "own": "isiNdebele",
+   "script": "Latn",
+   "speakers": 2058048,
+   "countries": [
+    {
+     "code": "zw",
+     "pct": 12,
+     "official": "official"
+    }
+   ]
+  },
+  "ndc": {
+   "en": "ndc",
+   "script": "Latn",
+   "speakers": 4347923,
+   "countries": [
+    {
+     "code": "mz",
+     "pct": 9.9
+    },
+    {
+     "code": "zw",
+     "pct": 6.1
+    }
+   ]
+  },
+  "nds": {
+   "en": "Low German",
+   "own": "Neddersass’sch",
+   "script": "Latn",
+   "speakers": 12049256,
+   "countries": [
+    {
+     "code": "de",
+     "pct": 12
+    },
+    {
+     "code": "nl",
+     "pct": 11
+    }
+   ]
+  },
+  "ne": {
+   "en": "Nepali",
+   "own": "नेपाली",
+   "script": "Deva",
+   "speakers": 13844229,
+   "countries": [
+    {
+     "code": "np",
+     "pct": 44,
+     "official": "official"
+    },
+    {
+     "code": "bt",
+     "pct": 17
+    }
+   ]
+  },
+  "new": {
+   "en": "Newari",
+   "script": "Deva",
+   "speakers": 1027039,
+   "countries": [
+    {
+     "code": "np",
+     "pct": 3.3
+    }
+   ]
+  },
+  "ng": {
+   "en": "Ndonga",
+   "script": "Latn",
+   "speakers": 588769,
+   "countries": [
+    {
+     "code": "na",
+     "pct": 21
+    }
+   ]
+  },
+  "ngl": {
+   "en": "ngl",
+   "script": "Latn",
+   "speakers": 2267868,
+   "countries": [
+    {
+     "code": "mz",
+     "pct": 6.8
+    }
+   ]
+  },
+  "niu": {
+   "en": "Niuean",
+   "script": "Latn",
+   "speakers": 1120,
+   "countries": [
+    {
+     "code": "nu",
+     "pct": 56,
+     "official": "official",
+     "territory": true
+    }
+   ]
+  },
+  "nl": {
+   "en": "Dutch",
+   "own": "Nederlands",
+   "script": "Latn",
+   "speakers": 32649627,
+   "countries": [
+    {
+     "code": "nl",
+     "pct": 100,
+     "official": "official"
+    },
+    {
+     "code": "aw",
+     "pct": 97,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "sr",
+     "pct": 90,
+     "official": "official"
+    },
+    {
+     "code": "be",
+     "pct": 55,
+     "official": "official"
+    },
+    {
+     "code": "de",
+     "pct": 9
+    },
+    {
+     "code": "bq",
+     "pct": 8,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "cw",
+     "pct": 8,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "sx",
+     "pct": 3.4,
+     "official": "official",
+     "territory": true
+    }
+   ]
+  },
+  "nn": {
+   "en": "Norwegian Nynorsk",
+   "own": "norsk nynorsk",
+   "script": "Latn",
+   "speakers": 1377433,
+   "countries": [
+    {
+     "code": "no",
+     "pct": 25,
+     "official": "official"
+    }
+   ]
+  },
+  "nnh": {
+   "en": "Ngiemboon",
+   "own": "Shwóŋò ngiembɔɔn",
+   "script": "Latn",
+   "speakers": 433525,
+   "countries": [
+    {
+     "code": "cm",
+     "pct": 1.4
+    }
+   ]
+  },
+  "no": {
+   "en": "Norwegian",
+   "own": "norsk",
+   "script": "Latn",
+   "speakers": 5509730,
+   "countries": [
+    {
+     "code": "no",
+     "pct": 100,
+     "official": "official"
+    }
+   ]
+  },
+  "nod": {
+   "en": "nod",
+   "script": "Lana",
+   "speakers": 6712416,
+   "countries": [
+    {
+     "code": "th",
+     "pct": 9.6
+    }
+   ]
+  },
+  "nqo": {
+   "en": "N’Ko",
+   "own": "ߒߞߏ",
+   "script": "Nkoo",
+   "speakers": 699310,
+   "countries": [
+    {
+     "code": "gn",
+     "pct": 5
+    }
+   ]
+  },
+  "nr": {
+   "en": "South Ndebele",
+   "script": "Latn",
+   "speakers": 967082,
+   "countries": [
+    {
+     "code": "za",
+     "pct": 1.6,
+     "official": "official regional"
+    }
+   ]
+  },
+  "nso": {
+   "en": "Northern Sotho",
+   "own": "Sesotho sa Leboa",
+   "script": "Latn",
+   "speakers": 5681604,
+   "countries": [
+    {
+     "code": "za",
+     "pct": 9.4,
+     "official": "official regional"
+    }
+   ]
+  },
+  "nus": {
+   "en": "Nuer",
+   "own": "Thok Nath",
+   "script": "Latn",
+   "speakers": 711407,
+   "countries": [
+    {
+     "code": "ss",
+     "pct": 5.6
+    }
+   ]
+  },
+  "ny": {
+   "en": "Nyanja",
+   "own": "Nyanja",
+   "script": "Latn",
+   "speakers": 18023728,
+   "countries": [
+    {
+     "code": "mw",
+     "pct": 63,
+     "official": "official"
+    },
+    {
+     "code": "zm",
+     "pct": 15
+    },
+    {
+     "code": "mz",
+     "pct": 2.6
+    },
+    {
+     "code": "zw",
+     "pct": 1.9
+    }
+   ]
+  },
+  "nym": {
+   "en": "Nyamwezi",
+   "script": "Latn",
+   "speakers": 2226249,
+   "countries": [
+    {
+     "code": "tz",
+     "pct": 3.3
+    }
+   ]
+  },
+  "nyn": {
+   "en": "Nyankole",
+   "own": "Runyankore",
+   "script": "Latn",
+   "speakers": 3104829,
+   "countries": [
+    {
+     "code": "ug",
+     "pct": 6.3
+    }
+   ]
+  },
+  "nzi": {
+   "en": "Nzima",
+   "script": "Latn",
+   "speakers": 345891,
+   "countries": [
+    {
+     "code": "gh",
+     "pct": 1
+    }
+   ]
+  },
+  "oc": {
+   "en": "Occitan",
+   "own": "occitan",
+   "script": "Latn",
+   "speakers": 2051238,
+   "countries": [
+    {
+     "code": "fr",
+     "pct": 3
+    }
+   ]
+  },
+  "om": {
+   "en": "Oromo",
+   "own": "Oromoo",
+   "script": "Latn",
+   "speakers": 37936000,
+   "countries": [
+    {
+     "code": "et",
+     "pct": 32
+    }
+   ]
+  },
+  "or": {
+   "en": "Odia",
+   "own": "ଓଡ଼ିଆ",
+   "script": "Orya",
+   "speakers": 45092160,
+   "countries": [
+    {
+     "code": "in",
+     "pct": 3.2,
+     "official": "official regional"
+    }
+   ]
+  },
+  "os": {
+   "en": "Ossetic",
+   "own": "ирон",
+   "script": "Cyrl",
+   "speakers": 107821,
+   "countries": [
+    {
+     "code": "ge",
+     "pct": 2.2,
+     "official": "official regional"
+    }
+   ]
+  },
+  "pa": {
+   "en": "Punjabi",
+   "own": "ਪੰਜਾਬੀ",
+   "script": "Guru",
+   "speakers": 42540884,
+   "countries": [
+    {
+     "code": "gb",
+     "pct": 3.6
+    },
+    {
+     "code": "in",
+     "pct": 2.8,
+     "official": "official regional"
+    },
+    {
+     "code": "ca",
+     "pct": 1.6
+    }
+   ]
+  },
+  "pa_Arab": {
+   "en": "Punjabi",
+   "own": "پنجابی",
+   "script": "Arab",
+   "speakers": 176654800,
+   "countries": [
+    {
+     "code": "pk",
+     "pct": 70
+    }
+   ]
+  },
+  "pag": {
+   "en": "Pangasinan",
+   "script": "Latn",
+   "speakers": 1655878,
+   "countries": [
+    {
+     "code": "ph",
+     "pct": 1.4,
+     "official": "official regional"
+    }
+   ]
+  },
+  "pam": {
+   "en": "Pampanga",
+   "script": "Latn",
+   "speakers": 2720371,
+   "countries": [
+    {
+     "code": "ph",
+     "pct": 2.3
+    }
+   ]
+  },
+  "pap": {
+   "en": "Papiamento",
+   "own": "Papiamentu",
+   "script": "Latn",
+   "speakers": 216653,
+   "countries": [
+    {
+     "code": "bq",
+     "pct": 81,
+     "territory": true
+    },
+    {
+     "code": "cw",
+     "pct": 81,
+     "official": "de facto official",
+     "territory": true
+    },
+    {
+     "code": "aw",
+     "pct": 61,
+     "official": "official",
+     "territory": true
+    }
+   ]
+  },
+  "pau": {
+   "en": "Palauan",
+   "script": "Latn",
+   "speakers": 16179,
+   "countries": [
+    {
+     "code": "pw",
+     "pct": 74,
+     "official": "official"
+    }
+   ]
+  },
+  "pcd": {
+   "en": "Picard",
+   "script": "Latn",
+   "speakers": 752121,
+   "countries": [
+    {
+     "code": "fr",
+     "pct": 1.1
+    }
+   ]
+  },
+  "pcm": {
+   "en": "Nigerian Pidgin",
+   "own": "Naijíriá Píjin",
+   "script": "Latn",
+   "speakers": 49716870,
+   "countries": [
+    {
+     "code": "ng",
+     "pct": 21
+    }
+   ]
+  },
+  "pis": {
+   "en": "Pijin",
+   "own": "Pijin",
+   "script": "Latn",
+   "speakers": 595975,
+   "countries": [
+    {
+     "code": "sb",
+     "pct": 82
+    }
+   ]
+  },
+  "pl": {
+   "en": "Polish",
+   "own": "polski",
+   "script": "Latn",
+   "speakers": 40931735,
+   "countries": [
+    {
+     "code": "pl",
+     "pct": 96,
+     "official": "official"
+    },
+    {
+     "code": "gb",
+     "pct": 4
+    },
+    {
+     "code": "ua",
+     "pct": 2.4
+    },
+    {
+     "code": "il",
+     "pct": 1.5
+    }
+   ]
+  },
+  "pnt": {
+   "en": "Pontic",
+   "script": "Grek",
+   "speakers": 387061,
+   "countries": [
+    {
+     "code": "gr",
+     "pct": 3.7
+    }
+   ]
+  },
+  "pon": {
+   "en": "Pohnpeian",
+   "script": "Latn",
+   "speakers": 22909,
+   "countries": [
+    {
+     "code": "fm",
+     "pct": 23
+    }
+   ]
+  },
+  "prd": {
+   "en": "prd",
+   "script": "Arab",
+   "speakers": 481459,
+   "countries": [
+    {
+     "code": "af",
+     "pct": 1.2
+    }
+   ]
+  },
+  "ps": {
+   "en": "Pashto",
+   "own": "پښتو",
+   "script": "Arab",
+   "speakers": 57921462,
+   "countries": [
+    {
+     "code": "af",
+     "pct": 43,
+     "official": "official"
+    },
+    {
+     "code": "pk",
+     "pct": 16
+    },
+    {
+     "code": "ae",
+     "pct": 2.9
+    }
+   ]
+  },
+  "pt": {
+   "en": "Portuguese",
+   "own": "português",
+   "script": "Latn",
+   "speakers": 248983607,
+   "countries": [
+    {
+     "code": "gw",
+     "pct": 100,
+     "official": "official"
+    },
+    {
+     "code": "pt",
+     "pct": 96,
+     "official": "official"
+    },
+    {
+     "code": "br",
+     "pct": 91,
+     "official": "official"
+    },
+    {
+     "code": "st",
+     "pct": 85,
+     "official": "official"
+    },
+    {
+     "code": "cv",
+     "pct": 76,
+     "official": "official"
+    },
+    {
+     "code": "ao",
+     "pct": 67,
+     "official": "official"
+    },
+    {
+     "code": "tl",
+     "pct": 59,
+     "official": "official"
+    },
+    {
+     "code": "mz",
+     "pct": 27,
+     "official": "official"
+    },
+    {
+     "code": "lu",
+     "pct": 16
+    },
+    {
+     "code": "mo",
+     "pct": 5,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "ch",
+     "pct": 3.4
+    },
+    {
+     "code": "ag",
+     "pct": 1.6
+    },
+    {
+     "code": "fr",
+     "pct": 1.3
+    }
+   ]
+  },
+  "puu": {
+   "en": "puu",
+   "script": "Latn",
+   "speakers": 220960,
+   "countries": [
+    {
+     "code": "ga",
+     "pct": 9
+    }
+   ]
+  },
+  "qu": {
+   "en": "Quechua",
+   "own": "Runasimi",
+   "script": "Latn",
+   "speakers": 11942570,
+   "countries": [
+    {
+     "code": "bo",
+     "pct": 32,
+     "official": "official"
+    },
+    {
+     "code": "ec",
+     "pct": 17,
+     "official": "official"
+    },
+    {
+     "code": "pe",
+     "pct": 15,
+     "official": "official"
+    }
+   ]
+  },
+  "quc": {
+   "en": "Kʼicheʼ",
+   "own": "Kʼicheʼ",
+   "script": "Latn",
+   "speakers": 1277864,
+   "countries": [
+    {
+     "code": "gt",
+     "pct": 7,
+     "official": "official regional"
+    }
+   ]
+  },
+  "qug": {
+   "en": "Chimborazo Highland Quichua",
+   "script": "Latn",
+   "speakers": 1043670,
+   "countries": [
+    {
+     "code": "ec",
+     "pct": 5.7
+    }
+   ]
+  },
+  "rcf": {
+   "en": "rcf",
+   "script": "Latn",
+   "speakers": 559185,
+   "countries": [
+    {
+     "code": "re",
+     "pct": 71,
+     "territory": true
+    }
+   ]
+  },
+  "rhg": {
+   "en": "Rohingya",
+   "own": "𐴌𐴗𐴥𐴝𐴙𐴚𐴒𐴙𐴝",
+   "script": "Rohg",
+   "speakers": 977961,
+   "countries": [
+    {
+     "code": "mm",
+     "pct": 1.7
+    }
+   ]
+  },
+  "rif": {
+   "en": "Riffian",
+   "own": "Tarifit",
+   "script": "Latn",
+   "speakers": 2045261,
+   "countries": [
+    {
+     "code": "ma",
+     "pct": 4.9
+    },
+    {
+     "code": "nl",
+     "pct": 1.2
+    }
+   ]
+  },
+  "rif_Tfng": {
+   "en": "Riffian",
+   "script": "Tfng",
+   "speakers": 1831992,
+   "countries": [
+    {
+     "code": "ma",
+     "pct": 4.9
+    }
+   ]
+  },
+  "rkt": {
+   "en": "rkt",
+   "script": "Beng",
+   "speakers": 10965305,
+   "countries": [
+    {
+     "code": "bd",
+     "pct": 6.5
+    }
+   ]
+  },
+  "rmt": {
+   "en": "rmt",
+   "script": "Arab",
+   "speakers": 1679351,
+   "countries": [
+    {
+     "code": "ir",
+     "pct": 1.9
+    }
+   ]
+  },
+  "rn": {
+   "en": "Rundi",
+   "own": "Ikirundi",
+   "script": "Latn",
+   "speakers": 8561763,
+   "countries": [
+    {
+     "code": "bi",
+     "pct": 63,
+     "official": "official"
+    }
+   ]
+  },
+  "rng": {
+   "en": "rng",
+   "script": "Latn",
+   "speakers": 1133934,
+   "countries": [
+    {
+     "code": "mz",
+     "pct": 3.4
+    }
+   ]
+  },
+  "ro": {
+   "en": "Romanian",
+   "own": "română",
+   "script": "Latn",
+   "speakers": 19088677,
+   "countries": [
+    {
+     "code": "ro",
+     "pct": 90,
+     "official": "official"
+    },
+    {
+     "code": "md",
+     "pct": 63,
+     "official": "official"
+    },
+    {
+     "code": "il",
+     "pct": 3.7
+    },
+    {
+     "code": "rs",
+     "pct": 2.1,
+     "official": "official regional"
+    }
+   ]
+  },
+  "ru": {
+   "en": "Russian",
+   "own": "русский",
+   "script": "Cyrl",
+   "speakers": 192396573,
+   "countries": [
+    {
+     "code": "ru",
+     "pct": 94,
+     "official": "official"
+    },
+    {
+     "code": "lt",
+     "pct": 80
+    },
+    {
+     "code": "kz",
+     "pct": 72,
+     "official": "official"
+    },
+    {
+     "code": "ee",
+     "pct": 56
+    },
+    {
+     "code": "ua",
+     "pct": 46,
+     "official": "de facto official"
+    },
+    {
+     "code": "sj",
+     "pct": 41,
+     "territory": true
+    },
+    {
+     "code": "lv",
+     "pct": 38
+    },
+    {
+     "code": "kg",
+     "pct": 36,
+     "official": "official"
+    },
+    {
+     "code": "bg",
+     "pct": 23
+    },
+    {
+     "code": "pl",
+     "pct": 18
+    },
+    {
+     "code": "uz",
+     "pct": 14
+    },
+    {
+     "code": "by",
+     "pct": 12,
+     "official": "official"
+    },
+    {
+     "code": "tj",
+     "pct": 12
+    },
+    {
+     "code": "tm",
+     "pct": 12
+    },
+    {
+     "code": "il",
+     "pct": 11
+    },
+    {
+     "code": "ge",
+     "pct": 9
+    },
+    {
+     "code": "de",
+     "pct": 6
+    },
+    {
+     "code": "md",
+     "pct": 3
+    }
+   ]
+  },
+  "rue": {
+   "en": "Rusyn",
+   "script": "Cyrl",
+   "speakers": 427942,
+   "countries": [
+    {
+     "code": "ua",
+     "pct": 1.2
+    }
+   ]
+  },
+  "rug": {
+   "en": "Roviana",
+   "script": "Latn",
+   "speakers": 10175,
+   "countries": [
+    {
+     "code": "sb",
+     "pct": 1.4
+    }
+   ]
+  },
+  "rw": {
+   "en": "Kinyarwanda",
+   "own": "Ikinyarwanda",
+   "script": "Latn",
+   "speakers": 11524884,
+   "countries": [
+    {
+     "code": "rw",
+     "pct": 77,
+     "official": "official"
+    },
+    {
+     "code": "ug",
+     "pct": 2.1
+    }
+   ]
+  },
+  "sav": {
+   "en": "sav",
+   "script": "Latn",
+   "speakers": 282713,
+   "countries": [
+    {
+     "code": "sn",
+     "pct": 1.5,
+     "official": "official regional"
+    }
+   ]
+  },
+  "sc": {
+   "en": "Sardinian",
+   "own": "sardu",
+   "script": "Latn",
+   "speakers": 1036403,
+   "countries": [
+    {
+     "code": "it",
+     "pct": 1.7
+    }
+   ]
+  },
+  "sco": {
+   "en": "Scots",
+   "script": "Latn",
+   "speakers": 1711478,
+   "countries": [
+    {
+     "code": "gb",
+     "pct": 2.5
+    }
+   ]
+  },
+  "sd": {
+   "en": "Sindhi",
+   "own": "سنڌي",
+   "script": "Arab",
+   "speakers": 37854600,
+   "countries": [
+    {
+     "code": "pk",
+     "pct": 15
+    }
+   ]
+  },
+  "sdh": {
+   "en": "Southern Kurdish",
+   "own": "کوردی خوارگ",
+   "script": "Arab",
+   "speakers": 3270315,
+   "countries": [
+    {
+     "code": "ir",
+     "pct": 3.7
+    }
+   ]
+  },
+  "sef": {
+   "en": "sef",
+   "script": "Latn",
+   "speakers": 1289217,
+   "countries": [
+    {
+     "code": "ci",
+     "pct": 4.3
+    }
+   ]
+  },
+  "seh": {
+   "en": "Sena",
+   "own": "sena",
+   "script": "Latn",
+   "speakers": 1534146,
+   "countries": [
+    {
+     "code": "mz",
+     "pct": 4.6
+    }
+   ]
+  },
+  "ses": {
+   "en": "Koyraboro Senni",
+   "own": "Koyraboro senni",
+   "script": "Latn",
+   "speakers": 747680,
+   "countries": [
+    {
+     "code": "ml",
+     "pct": 3.4
+    }
+   ]
+  },
+  "sg": {
+   "en": "Sango",
+   "own": "Sängö",
+   "script": "Latn",
+   "speakers": 2768970,
+   "countries": [
+    {
+     "code": "cf",
+     "pct": 49,
+     "official": "official"
+    }
+   ]
+  },
+  "shi": {
+   "en": "Tachelhit",
+   "own": "ⵜⴰⵛⵍⵃⵉⵜ",
+   "script": "Tfng",
+   "speakers": 3252721,
+   "countries": [
+    {
+     "code": "ma",
+     "pct": 8.7
+    }
+   ]
+  },
+  "shi_Latn": {
+   "en": "Tachelhit",
+   "own": "Tashelḥiyt",
+   "script": "Latn",
+   "speakers": 3252721,
+   "countries": [
+    {
+     "code": "ma",
+     "pct": 8.7
+    }
+   ]
+  },
+  "shn": {
+   "en": "Shan",
+   "own": "တႆး",
+   "script": "Mymr",
+   "speakers": 3681734,
+   "countries": [
+    {
+     "code": "mm",
+     "pct": 6.4
+    }
+   ]
+  },
+  "si": {
+   "en": "Sinhala",
+   "own": "සිංහල",
+   "script": "Sinh",
+   "speakers": 14948168,
+   "countries": [
+    {
+     "code": "lk",
+     "pct": 68,
+     "official": "official"
+    }
+   ]
+  },
+  "sid": {
+   "en": "Sidamo",
+   "script": "Latn",
+   "speakers": 4149250,
+   "countries": [
+    {
+     "code": "et",
+     "pct": 3.5
+    }
+   ]
+  },
+  "sk": {
+   "en": "Slovak",
+   "own": "slovenčina",
+   "script": "Latn",
+   "speakers": 6741349,
+   "countries": [
+    {
+     "code": "sk",
+     "pct": 90,
+     "official": "official"
+    },
+    {
+     "code": "cz",
+     "pct": 16
+    }
+   ]
+  },
+  "skr": {
+   "en": "skr",
+   "own": "سرائیکی",
+   "script": "Arab",
+   "speakers": 30283680,
+   "countries": [
+    {
+     "code": "pk",
+     "pct": 12
+    }
+   ]
+  },
+  "sl": {
+   "en": "Slovenian",
+   "own": "slovenščina",
+   "script": "Latn",
+   "speakers": 1825164,
+   "countries": [
+    {
+     "code": "si",
+     "pct": 87,
+     "official": "official"
+    }
+   ]
+  },
+  "sm": {
+   "en": "Samoan",
+   "script": "Latn",
+   "speakers": 252309,
+   "countries": [
+    {
+     "code": "ws",
+     "pct": 100,
+     "official": "official"
+    },
+    {
+     "code": "as",
+     "pct": 99,
+     "official": "official",
+     "territory": true
+    }
+   ]
+  },
+  "sn": {
+   "en": "Shona",
+   "own": "chiShona",
+   "script": "Latn",
+   "speakers": 13891824,
+   "countries": [
+    {
+     "code": "zw",
+     "pct": 81,
+     "official": "official"
+    }
+   ]
+  },
+  "snk": {
+   "en": "Soninke",
+   "script": "Latn",
+   "speakers": 1297445,
+   "countries": [
+    {
+     "code": "ml",
+     "pct": 5.9
+    }
+   ]
+  },
+  "so": {
+   "en": "Somali",
+   "own": "Soomaali",
+   "script": "Latn",
+   "speakers": 18431637,
+   "countries": [
+    {
+     "code": "so",
+     "pct": 78,
+     "official": "official"
+    },
+    {
+     "code": "dj",
+     "pct": 41
+    },
+    {
+     "code": "et",
+     "pct": 6
+    },
+    {
+     "code": "ke",
+     "pct": 1.3
+    }
+   ]
+  },
+  "sou": {
+   "en": "sou",
+   "script": "Thai",
+   "speakers": 5593680,
+   "countries": [
+    {
+     "code": "th",
+     "pct": 8
+    }
+   ]
+  },
+  "sq": {
+   "en": "Albanian",
+   "own": "shqip",
+   "script": "Latn",
+   "speakers": 6771236,
+   "countries": [
+    {
+     "code": "al",
+     "pct": 100,
+     "official": "official"
+    },
+    {
+     "code": "xk",
+     "pct": 92,
+     "official": "official"
+    },
+    {
+     "code": "mk",
+     "pct": 25,
+     "official": "official regional"
+    },
+    {
+     "code": "rs",
+     "pct": 19
+    },
+    {
+     "code": "me",
+     "pct": 7.9
+    }
+   ]
+  },
+  "sr": {
+   "en": "Serbian",
+   "own": "српски",
+   "script": "Cyrl",
+   "speakers": 7094402,
+   "countries": [
+    {
+     "code": "rs",
+     "pct": 99,
+     "official": "official"
+    },
+    {
+     "code": "ba",
+     "pct": 10,
+     "official": "official"
+    },
+    {
+     "code": "me",
+     "pct": 5
+    },
+    {
+     "code": "xk",
+     "pct": 5,
+     "official": "official"
+    }
+   ]
+  },
+  "sr_Latn": {
+   "en": "Serbian",
+   "own": "srpski",
+   "script": "Latn",
+   "speakers": 7664258,
+   "countries": [
+    {
+     "code": "me",
+     "pct": 100,
+     "official": "official"
+    },
+    {
+     "code": "rs",
+     "pct": 99,
+     "official": "official"
+    },
+    {
+     "code": "ba",
+     "pct": 10,
+     "official": "official"
+    },
+    {
+     "code": "xk",
+     "pct": 5,
+     "official": "official"
+    }
+   ]
+  },
+  "srn": {
+   "en": "Sranan Tongo",
+   "script": "Latn",
+   "speakers": 439795,
+   "countries": [
+    {
+     "code": "sr",
+     "pct": 68
+    }
+   ]
+  },
+  "srr": {
+   "en": "Serer",
+   "script": "Latn",
+   "speakers": 2073225,
+   "countries": [
+    {
+     "code": "sn",
+     "pct": 11,
+     "official": "official regional"
+    }
+   ]
+  },
+  "ss": {
+   "en": "Swati",
+   "own": "siSwati",
+   "script": "Latn",
+   "speakers": 2345504,
+   "countries": [
+    {
+     "code": "sz",
+     "pct": 58,
+     "official": "official"
+    },
+    {
+     "code": "za",
+     "pct": 2.7,
+     "official": "official regional"
+    },
+    {
+     "code": "ls",
+     "pct": 2.4
+    }
+   ]
+  },
+  "ssy": {
+   "en": "Saho",
+   "own": "Saho",
+   "script": "Latn",
+   "speakers": 228383,
+   "countries": [
+    {
+     "code": "er",
+     "pct": 3.6
+    }
+   ]
+  },
+  "st": {
+   "en": "Southern Sotho",
+   "own": "Sesotho",
+   "script": "Latn",
+   "speakers": 6957964,
+   "countries": [
+    {
+     "code": "ls",
+     "pct": 98,
+     "official": "official"
+    },
+    {
+     "code": "za",
+     "pct": 7.9,
+     "official": "official regional"
+    }
+   ]
+  },
+  "su": {
+   "en": "Sundanese",
+   "own": "Basa Sunda",
+   "script": "Latn",
+   "speakers": 33787440,
+   "countries": [
+    {
+     "code": "id",
+     "pct": 12
+    }
+   ]
+  },
+  "suk": {
+   "en": "Sukuma",
+   "script": "Latn",
+   "speakers": 5869203,
+   "countries": [
+    {
+     "code": "tz",
+     "pct": 8.7
+    }
+   ]
+  },
+  "sus": {
+   "en": "Susu",
+   "script": "Latn",
+   "speakers": 1538482,
+   "countries": [
+    {
+     "code": "gn",
+     "pct": 11
+    }
+   ]
+  },
+  "sv": {
+   "en": "Swedish",
+   "own": "svenska",
+   "script": "Latn",
+   "speakers": 13338377,
+   "countries": [
+    {
+     "code": "ax",
+     "pct": 99,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "se",
+     "pct": 95,
+     "official": "official"
+    },
+    {
+     "code": "fi",
+     "pct": 44,
+     "official": "official"
+    },
+    {
+     "code": "dk",
+     "pct": 13
+    }
+   ]
+  },
+  "sw": {
+   "en": "Swahili",
+   "own": "Kiswahili",
+   "script": "Latn",
+   "speakers": 194085326,
+   "countries": [
+    {
+     "code": "tz",
+     "pct": 90,
+     "official": "official"
+    },
+    {
+     "code": "ug",
+     "pct": 75,
+     "official": "official"
+    },
+    {
+     "code": "ke",
+     "pct": 66,
+     "official": "official"
+    },
+    {
+     "code": "cd",
+     "pct": 50,
+     "official": "official regional"
+    },
+    {
+     "code": "so",
+     "pct": 2
+    },
+    {
+     "code": "yt",
+     "pct": 1.4,
+     "territory": true
+    }
+   ]
+  },
+  "swb": {
+   "en": "Comorian",
+   "script": "Arab",
+   "speakers": 170720,
+   "countries": [
+    {
+     "code": "yt",
+     "pct": 88,
+     "territory": true
+    }
+   ]
+  },
+  "swg": {
+   "en": "swg",
+   "script": "Latn",
+   "speakers": 841191,
+   "countries": [
+    {
+     "code": "de",
+     "pct": 1
+    }
+   ]
+  },
+  "syl": {
+   "en": "syl",
+   "script": "Beng",
+   "speakers": 8434850,
+   "countries": [
+    {
+     "code": "bd",
+     "pct": 5
+    }
+   ]
+  },
+  "szl": {
+   "en": "Silesian",
+   "own": "ślōnski",
+   "script": "Latn",
+   "speakers": 503702,
+   "countries": [
+    {
+     "code": "pl",
+     "pct": 1.3
+    }
+   ]
+  },
+  "ta": {
+   "en": "Tamil",
+   "own": "தமிழ்",
+   "script": "Taml",
+   "speakers": 90355971,
+   "countries": [
+    {
+     "code": "lk",
+     "pct": 15,
+     "official": "official"
+    },
+    {
+     "code": "re",
+     "pct": 15,
+     "territory": true
+    },
+    {
+     "code": "in",
+     "pct": 5.9,
+     "official": "official regional"
+    },
+    {
+     "code": "my",
+     "pct": 4.2
+    },
+    {
+     "code": "gb",
+     "pct": 3.2
+    },
+    {
+     "code": "mu",
+     "pct": 2.5
+    },
+    {
+     "code": "sg",
+     "pct": 2.1,
+     "official": "official"
+    }
+   ]
+  },
+  "tdg": {
+   "en": "tdg",
+   "script": "Deva",
+   "speakers": 404591,
+   "countries": [
+    {
+     "code": "np",
+     "pct": 1.3
+    }
+   ]
+  },
+  "te": {
+   "en": "Telugu",
+   "own": "తెలుగు",
+   "script": "Telu",
+   "speakers": 101457360,
+   "countries": [
+    {
+     "code": "in",
+     "pct": 7.2,
+     "official": "official regional"
+    }
+   ]
+  },
+  "tem": {
+   "en": "Timne",
+   "script": "Latn",
+   "speakers": 2371473,
+   "countries": [
+    {
+     "code": "sl",
+     "pct": 26
+    }
+   ]
+  },
+  "teo": {
+   "en": "Teso",
+   "own": "Kiteso",
+   "script": "Latn",
+   "speakers": 1922037,
+   "countries": [
+    {
+     "code": "ug",
+     "pct": 3.9
+    }
+   ]
+  },
+  "tet": {
+   "en": "Tetum",
+   "script": "Latn",
+   "speakers": 889077,
+   "countries": [
+    {
+     "code": "tl",
+     "pct": 59,
+     "official": "official"
+    }
+   ]
+  },
+  "tg": {
+   "en": "Tajik",
+   "own": "тоҷикӣ",
+   "script": "Cyrl",
+   "speakers": 10394100,
+   "countries": [
+    {
+     "code": "tj",
+     "pct": 100,
+     "official": "official"
+    }
+   ]
+  },
+  "th": {
+   "en": "Thai",
+   "own": "ไทย",
+   "script": "Thai",
+   "speakers": 55936800,
+   "countries": [
+    {
+     "code": "th",
+     "pct": 80,
+     "official": "official"
+    }
+   ]
+  },
+  "thl": {
+   "en": "thl",
+   "script": "Deva",
+   "speakers": 622448,
+   "countries": [
+    {
+     "code": "np",
+     "pct": 2
+    }
+   ]
+  },
+  "thq": {
+   "en": "thq",
+   "script": "Deva",
+   "speakers": 311224,
+   "countries": [
+    {
+     "code": "np",
+     "pct": 1
+    }
+   ]
+  },
+  "thr": {
+   "en": "thr",
+   "script": "Deva",
+   "speakers": 373469,
+   "countries": [
+    {
+     "code": "np",
+     "pct": 1.2
+    }
+   ]
+  },
+  "ti": {
+   "en": "Tigrinya",
+   "own": "ትግርኛ",
+   "script": "Ethi",
+   "speakers": 10919376,
+   "countries": [
+    {
+     "code": "er",
+     "pct": 60,
+     "official": "de facto official"
+    },
+    {
+     "code": "et",
+     "pct": 6
+    }
+   ]
+  },
+  "tig": {
+   "en": "Tigre",
+   "script": "Ethi",
+   "speakers": 1141913,
+   "countries": [
+    {
+     "code": "er",
+     "pct": 18
+    }
+   ]
+  },
+  "tiv": {
+   "en": "Tiv",
+   "script": "Latn",
+   "speakers": 3787952,
+   "countries": [
+    {
+     "code": "ng",
+     "pct": 1.6
+    }
+   ]
+  },
+  "tk": {
+   "en": "Turkmen",
+   "own": "türkmen dili",
+   "script": "Latn",
+   "speakers": 7177805,
+   "countries": [
+    {
+     "code": "tm",
+     "pct": 70,
+     "official": "official"
+    },
+    {
+     "code": "ir",
+     "pct": 2.8
+    },
+    {
+     "code": "af",
+     "pct": 1.7,
+     "official": "official regional"
+    }
+   ]
+  },
+  "tkl": {
+   "en": "Tokelau",
+   "script": "Latn",
+   "speakers": 1285,
+   "countries": [
+    {
+     "code": "tk",
+     "pct": 78,
+     "official": "official",
+     "territory": true
+    }
+   ]
+  },
+  "tly": {
+   "en": "Talysh",
+   "script": "Latn",
+   "speakers": 1043720,
+   "countries": [
+    {
+     "code": "az",
+     "pct": 9.8
+    }
+   ]
+  },
+  "tmh": {
+   "en": "Tamashek",
+   "script": "Latn",
+   "speakers": 2042371,
+   "countries": [
+    {
+     "code": "ne",
+     "pct": 6
+    },
+    {
+     "code": "ml",
+     "pct": 2.1
+    }
+   ]
+  },
+  "tn": {
+   "en": "Tswana",
+   "own": "Setswana",
+   "script": "Latn",
+   "speakers": 6475709,
+   "countries": [
+    {
+     "code": "bw",
+     "pct": 62,
+     "official": "official"
+    },
+    {
+     "code": "za",
+     "pct": 8.2,
+     "official": "official regional"
+    }
+   ]
+  },
+  "to": {
+   "en": "Tongan",
+   "own": "lea fakatonga",
+   "script": "Latn",
+   "speakers": 99645,
+   "countries": [
+    {
+     "code": "to",
+     "pct": 95,
+     "official": "official"
+    }
+   ]
+  },
+  "tpi": {
+   "en": "Tok Pisin",
+   "own": "Tok Pisin",
+   "script": "Latn",
+   "speakers": 7132802,
+   "countries": [
+    {
+     "code": "pg",
+     "pct": 71,
+     "official": "official"
+    }
+   ]
+  },
+  "tr": {
+   "en": "Turkish",
+   "own": "Türkçe",
+   "script": "Latn",
+   "speakers": 81797476,
+   "countries": [
+    {
+     "code": "tr",
+     "pct": 93,
+     "official": "official"
+    },
+    {
+     "code": "cy",
+     "pct": 23,
+     "official": "official"
+    },
+    {
+     "code": "bg",
+     "pct": 11
+    },
+    {
+     "code": "mk",
+     "pct": 3.5
+    },
+    {
+     "code": "de",
+     "pct": 2.5
+    },
+    {
+     "code": "gr",
+     "pct": 1.2
+    },
+    {
+     "code": "nl",
+     "pct": 1.2
+    }
+   ]
+  },
+  "ts": {
+   "en": "Tsonga",
+   "script": "Latn",
+   "speakers": 5313551,
+   "countries": [
+    {
+     "code": "mz",
+     "pct": 7.9
+    },
+    {
+     "code": "za",
+     "pct": 4.4,
+     "official": "official regional"
+    },
+    {
+     "code": "sz",
+     "pct": 1.7
+    }
+   ]
+  },
+  "tsg": {
+   "en": "tsg",
+   "script": "Latn",
+   "speakers": 1301047,
+   "countries": [
+    {
+     "code": "ph",
+     "pct": 1.1,
+     "official": "official regional"
+    }
+   ]
+  },
+  "tsj": {
+   "en": "tsj",
+   "script": "Tibt",
+   "speakers": 132682,
+   "countries": [
+    {
+     "code": "bt",
+     "pct": 15
+    }
+   ]
+  },
+  "tt": {
+   "en": "Tatar",
+   "own": "татар",
+   "script": "Cyrl",
+   "speakers": 1971494,
+   "countries": [
+    {
+     "code": "ru",
+     "pct": 1.4,
+     "official": "official regional"
+    }
+   ]
+  },
+  "ttj": {
+   "en": "ttj",
+   "script": "Latn",
+   "speakers": 936377,
+   "countries": [
+    {
+     "code": "ug",
+     "pct": 1.9
+    }
+   ]
+  },
+  "tts": {
+   "en": "tts",
+   "script": "Thai",
+   "speakers": 16781040,
+   "countries": [
+    {
+     "code": "th",
+     "pct": 24
+    }
+   ]
+  },
+  "tum": {
+   "en": "Tumbuka",
+   "script": "Latn",
+   "speakers": 1828117,
+   "countries": [
+    {
+     "code": "mw",
+     "pct": 8.4
+    }
+   ]
+  },
+  "tvl": {
+   "en": "Tuvalu",
+   "script": "Latn",
+   "speakers": 9973,
+   "countries": [
+    {
+     "code": "tv",
+     "pct": 85,
+     "official": "official"
+    }
+   ]
+  },
+  "ty": {
+   "en": "Tahitian",
+   "script": "Latn",
+   "speakers": 94097,
+   "countries": [
+    {
+     "code": "pf",
+     "pct": 31,
+     "official": "official",
+     "territory": true
+    }
+   ]
+  },
+  "tzm": {
+   "en": "Central Atlas Tamazight",
+   "own": "Tamaziɣt n laṭlaṣ",
+   "script": "Latn",
+   "speakers": 3663985,
+   "countries": [
+    {
+     "code": "ma",
+     "pct": 9.8,
+     "official": "official"
+    }
+   ]
+  },
+  "ug_Cyrl": {
+   "en": "Uyghur",
+   "script": "Cyrl",
+   "speakers": 405200,
+   "countries": [
+    {
+     "code": "kz",
+     "pct": 2
+    }
+   ]
+  },
+  "uk": {
+   "en": "Ukrainian",
+   "own": "українська",
+   "script": "Cyrl",
+   "speakers": 23789814,
+   "countries": [
+    {
+     "code": "ua",
+     "pct": 65,
+     "official": "official"
+    },
+    {
+     "code": "md",
+     "pct": 14
+    },
+    {
+     "code": "sk",
+     "pct": 1.9
+    }
+   ]
+  },
+  "uli": {
+   "en": "uli",
+   "script": "Latn",
+   "speakers": 2988,
+   "countries": [
+    {
+     "code": "fm",
+     "pct": 3
+    }
+   ]
+  },
+  "umb": {
+   "en": "Umbundu",
+   "script": "Latn",
+   "speakers": 10788609,
+   "countries": [
+    {
+     "code": "ao",
+     "pct": 29
+    }
+   ]
+  },
+  "und": {
+   "en": "Unknown language",
+   "script": "Latn",
+   "speakers": 20,
+   "countries": [
+    {
+     "code": "gs",
+     "pct": 100,
+     "territory": true
+    }
+   ]
+  },
+  "ur": {
+   "en": "Urdu",
+   "own": "اردو",
+   "script": "Arab",
+   "speakers": 312666515,
+   "countries": [
+    {
+     "code": "pk",
+     "pct": 95,
+     "official": "official"
+    },
+    {
+     "code": "mu",
+     "pct": 5.2
+    },
+    {
+     "code": "in",
+     "pct": 5,
+     "official": "official regional"
+    },
+    {
+     "code": "gb",
+     "pct": 3.5
+    }
+   ]
+  },
+  "uz": {
+   "en": "Uzbek",
+   "own": "o‘zbek",
+   "script": "Latn",
+   "speakers": 31559484,
+   "countries": [
+    {
+     "code": "uz",
+     "pct": 85,
+     "official": "official"
+    },
+    {
+     "code": "tm",
+     "pct": 9
+    }
+   ]
+  },
+  "uz_Arab": {
+   "en": "Uzbek",
+   "own": "اوزبیک",
+   "script": "Arab",
+   "speakers": 1885715,
+   "countries": [
+    {
+     "code": "af",
+     "pct": 4.7,
+     "official": "official regional"
+    }
+   ]
+  },
+  "uz_Cyrl": {
+   "en": "Uzbek",
+   "own": "ўзбекча",
+   "script": "Cyrl",
+   "speakers": 5478090,
+   "countries": [
+    {
+     "code": "uz",
+     "pct": 15,
+     "official": "official"
+    }
+   ]
+  },
+  "vai": {
+   "en": "Vai",
+   "own": "ꕙꔤ",
+   "script": "Vaii",
+   "speakers": 141369,
+   "countries": [
+    {
+     "code": "lr",
+     "pct": 2.6
+    }
+   ]
+  },
+  "ve": {
+   "en": "Venda",
+   "script": "Latn",
+   "speakers": 1390180,
+   "countries": [
+    {
+     "code": "za",
+     "pct": 2.3,
+     "official": "official regional"
+    }
+   ]
+  },
+  "vec": {
+   "en": "Venetian",
+   "own": "veneto",
+   "script": "Latn",
+   "speakers": 821914,
+   "countries": [
+    {
+     "code": "si",
+     "pct": 1.4,
+     "official": "official regional"
+    },
+    {
+     "code": "it",
+     "pct": 1.3,
+     "official": "official regional"
+    }
+   ]
+  },
+  "vi": {
+   "en": "Vietnamese",
+   "own": "Tiếng Việt",
+   "script": "Latn",
+   "speakers": 90952740,
+   "countries": [
+    {
+     "code": "vn",
+     "pct": 86,
+     "official": "official"
+    }
+   ]
+  },
+  "vic": {
+   "en": "vic",
+   "script": "Latn",
+   "speakers": 3096,
+   "countries": [
+    {
+     "code": "sx",
+     "pct": 6.7,
+     "territory": true
+    }
+   ]
+  },
+  "vls": {
+   "en": "West Flemish",
+   "script": "Latn",
+   "speakers": 1197760,
+   "countries": [
+    {
+     "code": "be",
+     "pct": 10
+    }
+   ]
+  },
+  "vmf": {
+   "en": "Main-Franconian",
+   "script": "Latn",
+   "speakers": 5047146,
+   "countries": [
+    {
+     "code": "de",
+     "pct": 6
+    }
+   ]
+  },
+  "vmw": {
+   "en": "Makhuwa",
+   "own": "emakhuwa",
+   "script": "Latn",
+   "speakers": 4335630,
+   "countries": [
+    {
+     "code": "mz",
+     "pct": 13
+    }
+   ]
+  },
+  "vro": {
+   "en": "Võro",
+   "script": "Latn",
+   "speakers": 68046,
+   "countries": [
+    {
+     "code": "ee",
+     "pct": 5.7
+    }
+   ]
+  },
+  "wa": {
+   "en": "Walloon",
+   "own": "walon",
+   "script": "Latn",
+   "speakers": 694701,
+   "countries": [
+    {
+     "code": "be",
+     "pct": 5.8
+    }
+   ]
+  },
+  "wae": {
+   "en": "Walser",
+   "own": "Walser",
+   "script": "Latn",
+   "speakers": 1289,
+   "countries": [
+    {
+     "code": "li",
+     "pct": 3.2
+    }
+   ]
+  },
+  "wal": {
+   "en": "Wolaytta",
+   "script": "Ethi",
+   "speakers": 2133900,
+   "countries": [
+    {
+     "code": "et",
+     "pct": 1.8
+    }
+   ]
+  },
+  "war": {
+   "en": "Waray",
+   "script": "Latn",
+   "speakers": 3430033,
+   "countries": [
+    {
+     "code": "ph",
+     "pct": 2.9,
+     "official": "official regional"
+    }
+   ]
+  },
+  "wls": {
+   "en": "wls",
+   "script": "Latn",
+   "speakers": 9419,
+   "countries": [
+    {
+     "code": "wf",
+     "pct": 59,
+     "territory": true
+    }
+   ]
+  },
+  "wni": {
+   "en": "wni",
+   "script": "Arab",
+   "speakers": 306048,
+   "countries": [
+    {
+     "code": "km",
+     "pct": 34,
+     "official": "official"
+    }
+   ]
+  },
+  "wo": {
+   "en": "Wolof",
+   "own": "Wolof",
+   "script": "Latn",
+   "speakers": 13193250,
+   "countries": [
+    {
+     "code": "sn",
+     "pct": 70,
+     "official": "de facto official"
+    }
+   ]
+  },
+  "wuu": {
+   "en": "Wu Chinese",
+   "script": "Hans",
+   "speakers": 84962400,
+   "countries": [
+    {
+     "code": "cn",
+     "pct": 6
+    }
+   ]
+  },
+  "xh": {
+   "en": "Xhosa",
+   "own": "IsiXhosa",
+   "script": "Latn",
+   "speakers": 10879668,
+   "countries": [
+    {
+     "code": "za",
+     "pct": 18,
+     "official": "official regional"
+    }
+   ]
+  },
+  "xmf": {
+   "en": "Mingrelian",
+   "script": "Geor",
+   "speakers": 539106,
+   "countries": [
+    {
+     "code": "ge",
+     "pct": 11
+    }
+   ]
+  },
+  "xog": {
+   "en": "Soga",
+   "own": "Olusoga",
+   "script": "Latn",
+   "speakers": 2611999,
+   "countries": [
+    {
+     "code": "ug",
+     "pct": 5.3
+    }
+   ]
+  },
+  "yao": {
+   "en": "Yao",
+   "script": "Latn",
+   "speakers": 800424,
+   "countries": [
+    {
+     "code": "mz",
+     "pct": 2.4
+    }
+   ]
+  },
+  "yap": {
+   "en": "Yapese",
+   "script": "Latn",
+   "speakers": 6574,
+   "countries": [
+    {
+     "code": "fm",
+     "pct": 6.6
+    }
+   ]
+  },
+  "ybb": {
+   "en": "Yemba",
+   "script": "Latn",
+   "speakers": 495458,
+   "countries": [
+    {
+     "code": "cm",
+     "pct": 1.6
+    }
+   ]
+  },
+  "yi": {
+   "en": "Yiddish",
+   "own": "ייִדיש",
+   "script": "Hebr",
+   "speakers": 745682,
+   "countries": [
+    {
+     "code": "il",
+     "pct": 3
+    },
+    {
+     "code": "ua",
+     "pct": 1.3
+    }
+   ]
+  },
+  "yo": {
+   "en": "Yoruba",
+   "own": "Èdè Yorùbá",
+   "script": "Latn",
+   "speakers": 31761816,
+   "countries": [
+    {
+     "code": "ng",
+     "pct": 13,
+     "official": "official"
+    },
+    {
+     "code": "bj",
+     "pct": 6.7
+    }
+   ]
+  },
+  "yue": {
+   "en": "Cantonese",
+   "own": "粵語",
+   "script": "Hant",
+   "speakers": 80861630,
+   "countries": [
+    {
+     "code": "hk",
+     "pct": 90,
+     "territory": true
+    },
+    {
+     "code": "cn",
+     "pct": 5.2
+    },
+    {
+     "code": "ca",
+     "pct": 1.7
+    }
+   ]
+  },
+  "yue_Hans": {
+   "en": "Cantonese",
+   "own": "粤语",
+   "script": "Hans",
+   "speakers": 73634080,
+   "countries": [
+    {
+     "code": "cn",
+     "pct": 5.2
+    }
+   ]
+  },
+  "zdj": {
+   "en": "zdj",
+   "script": "Arab",
+   "speakers": 333052,
+   "countries": [
+    {
+     "code": "km",
+     "pct": 37,
+     "official": "official"
+    }
+   ]
+  },
+  "zea": {
+   "en": "Zeelandic",
+   "script": "Latn",
+   "speakers": 248814,
+   "countries": [
+    {
+     "code": "nl",
+     "pct": 1.4
+    }
+   ]
+  },
+  "zgh": {
+   "en": "Standard Moroccan Tamazight",
+   "own": "ⵜⴰⵎⴰⵣⵉⵖⵜ",
+   "script": "Tfng",
+   "speakers": 8225272,
+   "countries": [
+    {
+     "code": "ma",
+     "pct": 22
+    }
+   ]
+  },
+  "zh": {
+   "en": "Chinese",
+   "own": "中文",
+   "script": "Hans",
+   "speakers": 1286095292,
+   "countries": [
+    {
+     "code": "cn",
+     "pct": 90,
+     "official": "official"
+    },
+    {
+     "code": "sg",
+     "pct": 77,
+     "official": "official"
+    },
+    {
+     "code": "my",
+     "pct": 17
+    },
+    {
+     "code": "hk",
+     "pct": 5,
+     "territory": true
+    },
+    {
+     "code": "mo",
+     "pct": 5,
+     "territory": true
+    },
+    {
+     "code": "ca",
+     "pct": 1.8
+    },
+    {
+     "code": "mn",
+     "pct": 1.4
+    }
+   ]
+  },
+  "zh_Hant": {
+   "en": "Traditional Chinese",
+   "own": "繁體中文",
+   "script": "Hant",
+   "speakers": 33053956,
+   "countries": [
+    {
+     "code": "mo",
+     "pct": 98,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "hk",
+     "pct": 95,
+     "official": "official",
+     "territory": true
+    },
+    {
+     "code": "tw",
+     "pct": 95,
+     "official": "official"
+    },
+    {
+     "code": "bn",
+     "pct": 11
+    },
+    {
+     "code": "pf",
+     "pct": 7.8,
+     "territory": true
+    },
+    {
+     "code": "gf",
+     "pct": 2.5,
+     "territory": true
+    },
+    {
+     "code": "au",
+     "pct": 2.1
+    },
+    {
+     "code": "th",
+     "pct": 1.8
+    },
+    {
+     "code": "sr",
+     "pct": 1.1
+    },
+    {
+     "code": "vn",
+     "pct": 1.1
+    }
+   ]
+  },
+  "zmi": {
+   "en": "zmi",
+   "script": "Latn",
+   "speakers": 414778,
+   "countries": [
+    {
+     "code": "my",
+     "pct": 1.2
+    }
+   ]
+  },
+  "zu": {
+   "en": "Zulu",
+   "own": "isiZulu",
+   "script": "Latn",
+   "speakers": 14895471,
+   "countries": [
+    {
+     "code": "za",
+     "pct": 24,
+     "official": "official regional"
+    },
+    {
+     "code": "ls",
+     "pct": 14
+    },
+    {
+     "code": "sz",
+     "pct": 6.8
+    }
+   ]
+  },
+  "zza": {
+   "en": "Zaza",
+   "script": "Latn",
+   "speakers": 1177673,
+   "countries": [
+    {
+     "code": "tr",
+     "pct": 1.4
+    }
+   ]
+  }
+ }
+}

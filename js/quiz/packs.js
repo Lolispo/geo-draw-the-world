@@ -53,6 +53,13 @@ export const PACKS = {
     // The clock trims the points, so the results count right answers, not full marks.
     tally: { word: 'right', min: 1, untimed: true },
   },
+  native: {
+    id: 'native',
+    title: 'In Their Own Words',
+    type: 'native',
+    size: 10,
+    mix: { gentle: 15, easy: 40, medium: 30, hard: 15 },
+  },
   'flag-picker': {
     id: 'flag-picker',
     title: 'Flag Color Picker',

@@ -15,6 +15,9 @@ and is called out below.
 | `data/attributes.json`, `data/relations.json` | CIA World Factbook | Public domain |
 | `data/heritage.json` | UNESCO World Heritage Centre | [**CC BY-SA 4.0**](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `data/emblems.json` | Wikidata | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `data/native.json` | Wikidata, Unicode CLDR, GeoNames | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), [Unicode License v3](https://www.unicode.org/license.txt), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `data/languages.json` | Unicode CLDR | [Unicode License v3](https://www.unicode.org/license.txt) |
+| `data/thanks.json` | Wiktionary, via kaikki.org | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) — share-alike, so kept apart from `native.json` |
 | `data/shapes/` | geoBoundaries | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `data/countries-*.json`, `data/entities.json` | Natural Earth | Public domain |
 

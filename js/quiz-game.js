@@ -11,6 +11,7 @@ import { drawSilhouette, drawPixelGrid } from './silhouette.js';
 import { loadShapeMasks } from './shape-match.js';
 import { loadWorldOutlines } from './geo-data.js';
 import { loadEmblems, emblemUrl } from './emblems.js';
+import { loadNative } from './native-data.js';
 import { flagUrl } from './flags.js';
 import { geoSummary } from './quiz/geo.js';
 import { playPlace, playSkip, playScoreReveal } from './sounds.js';
@@ -29,6 +30,8 @@ import {
 const MODE_LABEL = { daily: 'Daily Quiz', easy: 'Random Quiz · Easy', hard: 'Random Quiz · Hard' };
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const wikiLink = (text, href) => `<a class="quiz-result-link" href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
 
 function el(tag, cls, text) {
   const e = document.createElement(tag);
@@ -62,14 +65,15 @@ export class QuizGame {
 
   async loadData() {
     if (this.raw) return;
-    const [datasets, entities, attributes, relations, emblems, outlines, flags, masks] = await Promise.all([
+    const [datasets, entities, attributes, relations, emblems, outlines, flags, masks, native] = await Promise.all([
       loadDatasets(), loadEntities(), loadAttributes(), loadRelations(), loadEmblems(), loadWorldOutlines(),
       loadFlags().catch(() => []),
       loadShapeMasks().catch(() => null),
+      loadNative(),
     ]);
     this.outlines = outlines;
     this.raw = {
-      datasets, entities, attributes, relations: relations.relations || {}, emblems, flags, masks,
+      datasets, entities, attributes, relations: relations.relations || {}, emblems, flags, masks, native,
       geo: geoSummary(outlines),
     };
   }
@@ -295,6 +299,7 @@ export class QuizGame {
       card.append(canvas);
       paintBlanked(canvas, q.flag, q.blank, { name: this.raw.entities[q.flag]?.name, colors: this.raw.flags.find((f) => f.code === q.flag)?.colors });
     }
+    if (q.native) card.append(this._nativeCard(q.native));
 
     if (timer) card.append(this._timerBar(timer));
 
@@ -403,6 +408,28 @@ export class QuizGame {
     });
   }
 
+  // Four clues in the country's own language. The English under each is in place from
+  // the start and shown on answering, so nothing moves.
+  _nativeCard(n) {
+    const box = el('div', 'quiz-native');
+    const row = (label, text, en) => {
+      const r = el('div', 'quiz-native-row');
+      r.append(el('span', 'quiz-native-label', label));
+      const t = el('span', 'quiz-native-text', text);
+      t.lang = n.lang;
+      t.dir = 'auto';
+      r.append(t, el('span', 'quiz-native-en', en));
+      return r;
+    };
+    box.append(
+      row('Country', n.name, n.nameEn),
+      row('Largest city', n.city, n.cityEn),
+      row('Famous person', n.person, n.personEn),
+      row('Thank you', n.thanks, n.thanksRoman ? `${n.thanksRoman} · Thank you` : 'Thank you'),
+    );
+    return box;
+  }
+
   _marksStrip() {
     const strip = el('div', 'quiz-marks');
     this.questions.forEach((q, i) => {
@@ -416,6 +443,8 @@ export class QuizGame {
     const wrap = el('div', `quiz-choices quiz-choices-${q.choices.length}`);
     if (q.outlines) wrap.classList.add('quiz-choices-outlines');
     if (q.flagsShown) wrap.classList.add('quiz-choices-flags');
+    // A country's own name can be long and in any script, so it goes under the label.
+    if (q.native) wrap.classList.add('quiz-choices-stacked');
     this._choiceEls = q.choices.map((ch, i) => {
       const b = el('button', 'btn quiz-choice');
       b.append(el('kbd', 'quiz-key', String(i + 1)));
@@ -442,7 +471,9 @@ export class QuizGame {
       // filling it in changes nothing about the option's size.
       if (q.figures) {
         // A non-breaking space gives the empty slot its line height.
-        const fig = el('span', 'quiz-choice-figure is-pending', '\u00a0');
+        // A stacked figure holds its own (hidden) text, since the scripts differ in height.
+        const fig = el('span', 'quiz-choice-figure is-pending', q.native ? q.figures[i] : '\u00a0');
+        if (q.figureLangs) { fig.lang = q.figureLangs[i]; fig.dir = 'auto'; }
         fig.style.minWidth = `calc(${Math.max(...q.figures.map((f) => f.length))}ch + 18px)`;
         b.append(fig);
       }
@@ -577,6 +608,7 @@ export class QuizGame {
       });
       this.container.querySelectorAll('.quiz-combo-figure').forEach((f) => f.classList.remove('is-pending'));
       this.container.querySelector('.quiz-pixel')?.classList.add('is-revealed');
+      this.container.querySelector('.quiz-native')?.classList.add('is-revealed');
       if (q.map) this._drawMap(q, given);
       // Every figure lives in its option or in the question; this line is the verdict.
       const right = scoreAnswer(q, given) > 0;
@@ -696,6 +728,25 @@ export class QuizGame {
       const row = el('div', `quiz-result-row ${this.points[i] >= 50 ? 'good' : 'bad'}`);
       row.style.animationDelay = `${i * 0.05}s`;
       const yours = this._youSaid(q, this.answers[i]);
+      if (q.native) {
+        // Ten rows of "Which country is this?" say nothing; name what each one was, with
+        // the way in to read more about it.
+        const n = q.native;
+        const code = q.codes[q.answer];
+        row.innerHTML = `
+          <div class="quiz-result-top"><span class="quiz-result-q">${wikiLink(q.reveal, `https://en.wikipedia.org/wiki/${encodeURIComponent(q.reveal.replace(/ /g, '_'))}`)}
+            <span class="quiz-result-native" lang="${esc(n.lang)}" dir="auto">${esc(n.name)}</span></span><span class="quiz-result-pts">+${this.points[i]}</span></div>
+          <div class="quiz-result-detail">${[
+            [wikiLink(n.cityEn, `https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/${n.cityQid}`), n.cityEn, n.city],
+            [wikiLink(n.personEn, `https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/${n.personQid}`), n.personEn, n.person],
+            ['Thank you', '', n.thanks, n.thanksRoman],
+          ].map(([en, plain, nat, roman]) => `<span class="quiz-result-pair">${en}${nat === plain ? ''
+            : ` <bdi class="quiz-result-native" lang="${esc(n.lang)}">${esc(nat)}</bdi>`}${roman ? ` <i class="quiz-result-roman">${esc(roman)}</i>` : ''}</span>`).join(' · ')}</div>
+          ${this.answers[i] === q.answer ? '' : `<div class="quiz-result-detail">${esc(yours)}</div>`}`;
+        row.dataset.code = code;
+        list.append(row);
+        return;
+      }
       row.innerHTML = `
         <div class="quiz-result-top"><span class="quiz-result-q">${esc(q.prompt)}</span><span class="quiz-result-pts">+${this.points[i]}</span></div>
         <div class="quiz-result-detail">${esc(yours)} · ${esc(q.reveal)}</div>`;

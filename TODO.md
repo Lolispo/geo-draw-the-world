@@ -458,6 +458,43 @@ does, a throttled tile is visibly distinct from a photo-less one.
 
 ---
 
+## 89. Guess the Language: a phrase, how to say it, which language (owner idea, 2026-12-06)
+
+Owner: *"there is a "guess the language" game hidden here … you see thank you in that
+language with phonetic and you should answer what language is spoken. could be fun as
+well to learn some languages. maybe we need more thank yous in that case."*
+
+What exists already: `data/thanks.json` has "thank you" in 184 languages, 62 with a
+romanisation, and `data/languages.json` (Explore → Languages, `#/explore/languages?lang=fa`)
+has each language's own name, script and where it is spoken. Open questions for the owner
+before building: which phrases beyond "thank you" (hello, goodbye, yes/no, numbers; all in
+Wiktionary's translation tables, so the same kaikki extract builds them), whether options are
+languages or the countries that speak them, and how decoys are chosen (same script and same
+region, as In Their Own Words does). A new quiz pack, so `PACK_ONLY` until it is in the daily.
+
+## 90. Daily quiz: include the newer packs (owner ask, 2026-12-06)
+
+Owner: *"our daily quizzes should have the possibilities of these game modes later as
+well."* In Their Own Words is `PACK_ONLY` (`js/quiz/round.js`) so the scheduled dailies did
+not change under people; adding it, and #89 once built, to the daily mix needs a start date
+so past dailies keep their questions — check how GAME_TYPES dates new types in.
+
+## 88. Menu: a rotating game of the day, the rest grouped (owner ask, 2026-12-05)
+
+The hub has outgrown its grid: eleven game cards, and the latest one (In Their Own Words)
+left Flag Pie alone on the last row. Owner's direction: *"game of the day? a game that
+rotates? and we focus on more games to showcase the rest. each type of game can go in
+different categories"*.
+
+Sketch to walk with the owner as questions before building: one featured card that
+rotates daily (deterministic by date, like the daily quiz seed), then "More games"
+grouped by kind — map and shape games, flag games, ranking games, word/language games —
+each group its own card or section. Every game keeps its route (`#/flags`, `#/native`…),
+so deep links and high-score badges still work. Needs a before/after of the menu on
+phone and desktop as the review item.
+
+---
+
 ## 87. Name Them All: US states and Chinese provinces (owner ask, 2026-11-27)
 
 Two more sets after countries and capitals. A set is plain data run through `fromList()`

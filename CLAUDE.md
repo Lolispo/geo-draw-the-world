@@ -24,10 +24,13 @@ him. What is specific to this repo:
 #/names[/<countries|capitals>[/<letter>]]  Name Them All (letter picker, or that letter's board)
 #/flags  #/flag-picker                    the two flag games
 #/flag-pie[?seed=N]                       Flag Pie (a quiz pack, js/quiz/packs.js)
+#/native[?seed=N]                         In Their Own Words (a quiz pack; audit at #/about/native)
 #/shape[/easy|medium|hard[/known|any]]   Guess the Shape (chooser; outline/24/12, then countries — mixed is the default)
 #/flag-ring?region=Europe&territories=1&collide=1&watch=se,cn   Flag Ring screensaver
 #/flag-ring?region=teams[&collide=1]       Flag Ring team draw (teams set up in its panel)
-#/explore[/map|/shapes|/heritage|/coverage|/sources]?metric=<id>&continent=<name>
+#/explore[/map|/shapes|/heritage|/languages]?metric=<id>&continent=<name>&lang=<code>
+#/about[/coverage|/native|/quiz]            About the data: Sources (default), Coverage, Own words, Quiz audit
+                                          (#/explore/<one of these> still works and rewrites to #/about)
 #/scores                                  Your Scores
 #/country/<code>                          menu with that country's panel open
 ```

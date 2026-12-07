@@ -93,7 +93,7 @@
       "files": [
         {
           "path": "data/attributes.json",
-          "retrieved": "2026-10-11T14:49:52+02:00",
+          "retrieved": "2026-11-28T15:34:02+01:00",
           "covers": 250
         },
         {
@@ -102,7 +102,7 @@
           "covers": 234
         }
       ],
-      "retrieved": "2026-10-24T15:17:27+02:00",
+      "retrieved": "2026-11-28T15:34:02+01:00",
       "covers": 250,
       "datasets": [
         {
@@ -134,16 +134,77 @@
       "endpoint": "https://query.wikidata.org/sparql",
       "license": "CC0 1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "provides": "coat-of-arms filenames, and how many languages write about a heritage site",
+      "provides": "coat-of-arms filenames, how many languages write about a heritage site, and each country's famous person and native city and person names",
       "files": [
         {
           "path": "data/emblems.json",
           "retrieved": "2026-10-18T15:08:00+02:00",
           "covers": 239
+        },
+        {
+          "path": "data/native.json",
+          "retrieved": "2026-12-05T22:08:46+01:00",
+          "covers": 198
         }
       ],
-      "retrieved": "2026-10-18T15:08:00+02:00",
+      "retrieved": "2026-12-05T22:08:46+01:00",
       "covers": 239
+    },
+    "cldr": {
+      "label": "Unicode CLDR",
+      "url": "https://cldr.unicode.org",
+      "endpoint": "https://cdn.jsdelivr.net/npm",
+      "license": "Unicode License v3",
+      "licenseUrl": "https://www.unicode.org/license.txt",
+      "provides": "which languages each country speaks and by what share, and each language's own name",
+      "files": [
+        {
+          "path": "data/native.json",
+          "retrieved": "2026-12-05T22:08:46+01:00",
+          "covers": 198
+        },
+        {
+          "path": "data/languages.json",
+          "retrieved": null,
+          "covers": null
+        }
+      ],
+      "retrieved": "2026-12-05T22:08:46+01:00",
+      "covers": 198
+    },
+    "wiktionary": {
+      "label": "Wiktionary, via kaikki.org",
+      "url": "https://en.wiktionary.org/wiki/thank_you",
+      "endpoint": "https://kaikki.org/dictionary/English/meaning/t/th/thank%20you.jsonl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "provides": "\"thank you\" in each language In Their Own Words shows",
+      "files": [
+        {
+          "path": "data/thanks.json",
+          "retrieved": "2026-12-05T22:08:46+01:00",
+          "covers": null
+        }
+      ],
+      "retrieved": "2026-12-05T22:08:46+01:00",
+      "covers": null
+    },
+    "geonames": {
+      "label": "GeoNames",
+      "url": "https://www.geonames.org",
+      "endpoint": "https://download.geonames.org/export/dump/cities15000.zip",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "provides": "city populations, to find each country's largest city",
+      "files": [
+        {
+          "path": "data/native.json",
+          "retrieved": "2026-12-05T22:08:46+01:00",
+          "covers": 198
+        }
+      ],
+      "retrieved": "2026-12-05T22:08:46+01:00",
+      "covers": 198
     },
     "geoboundaries": {
       "label": "geoBoundaries",

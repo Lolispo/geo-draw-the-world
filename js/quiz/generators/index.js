@@ -19,6 +19,7 @@ import * as flagMissing from './flag-missing.js';
 import * as insert from './insert.js';
 import * as topPick from './top-pick.js';
 import * as flagPie from './flag-pie.js';
+import * as native from './native.js';
 
 export const GENERATORS = {
   bigger: bigger.generate,
@@ -42,4 +43,5 @@ export const GENERATORS = {
   insert: insert.generate,
   'top-pick': topPick.generate,
   'flag-pie': flagPie.generate,
+  native: native.generate,
 };

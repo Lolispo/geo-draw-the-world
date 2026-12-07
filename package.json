@@ -25,6 +25,7 @@
     "build:entities": "node scripts/build-entities.mjs",
     "build:emblems": "node scripts/build-emblems.mjs",
     "build:heritage": "node scripts/build-heritage.mjs",
+    "build:native": "node scripts/build-native.mjs && node scripts/build-languages.mjs && node scripts/build-thanks.mjs",
     "build:relations": "node scripts/build-relations.mjs",
     "build:sources": "node scripts/build-sources.mjs",
     "build:flag-shares": "node scripts/build-flag-shares.mjs",

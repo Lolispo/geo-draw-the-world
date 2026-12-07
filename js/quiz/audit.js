@@ -11,6 +11,7 @@ import { independentFrom } from './independence.js';
 import { MAJORITY, MINORITY } from './generators/religion.js';
 import { bandForDegrees } from './generators/north.js';
 import { pieDistance, pieBand, pieTrusted, NEAR_IDENTICAL } from './generators/flag-pie.js';
+import { OPTIONS, MAX_SAME_LANGUAGE, askable } from './generators/native.js';
 import { colourFamilies } from './flag-colours.js';
 import { nearWhite, nearBlack } from './flag-match.js';
 import { deltaE } from '../color.js';
@@ -212,6 +213,19 @@ export function checkQuestion(q, qd) {
       if (pieBand(qd.famRank(q.flag), Math.min(...ds)) !== q.band) return 'band mismatch';
       return null;
     }
+    case 'native': {
+      const nat = qd.raw.native || {};
+      const card = nat[ans];
+      if (!card) return 'answer has no native data';
+      if (codes.length !== OPTIONS || new Set(codes).size !== OPTIONS) return `${codes.length} options, or a repeat`;
+      if (codes.some((c) => !nat[c])) return 'an option has no language';
+      const same = codes.filter((c) => nat[c].lang === card.lang).length;
+      if (same > MAX_SAME_LANGUAGE) return `${same} options share the card's language`;
+      if (q.native.city !== card.city.native || q.native.person !== card.person.native) return 'card differs from data';
+      if (!askable(qd, ans)) return 'its own name gives the answer away, or it has no "thank you"';
+      if (bandForFam(qd.famRank(ans)) !== q.band) return 'familiarity band mismatch';
+      return null;
+    }
     default:
       return `unknown type ${q.type}`;
   }
@@ -224,7 +238,7 @@ export function measureLabel(type, m) {
   if (type === 'north') return `${m}° apart`;
   if (type === 'trade') return `leads by ${m} pts`;
   if (type.startsWith('shape ·')) return `fame #${m}`;
-  if (['slider', 'shape', 'outline', 'religion', 'flag', 'where', 'emblem', 'continent', 'mix', 'flag-missing', 'flag-pie'].includes(type)) return `fame #${m}`;
+  if (['slider', 'shape', 'outline', 'religion', 'flag', 'where', 'emblem', 'continent', 'mix', 'flag-missing', 'flag-pie', 'native'].includes(type)) return `fame #${m}`;
   return `${m.toFixed(2)}× apart`;
 }
 

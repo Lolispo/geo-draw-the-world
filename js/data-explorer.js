@@ -18,6 +18,8 @@ import { getExploreTerritories, setExploreTerritories } from './settings.js';
 import { auditRows, measureLabel, pixelAudit } from './quiz/audit.js';
 import { loadShapeMasks } from './shape-match.js';
 import { geoSummary } from './quiz/geo.js';
+import { loadNative, loadLanguages } from './native-data.js';
+import { nameGivesAway } from './quiz/generators/native.js';
 
 
 // Big enough to tell Chile from Italy, small enough that 250 of them scroll. The grid
@@ -37,15 +39,24 @@ function seededRank(code, seed) {
 // Picking a view is picking one of several, so it is a dropdown like every other
 // choice in the bar (owner, 2026-10-11). The grid is a view in its own right rather
 // than a toggle inside Shapes: both decide presentation, so both belong in one place.
-const VIEWS = [
+const EXPLORE_VIEWS = [
   { id: 'rank', label: '📊 Rankings' },
   { id: 'map', label: '🗺️ Map' },
   { id: 'shapes', label: '🧩 Shapes' },
   { id: 'heritage', label: '🏛️ Heritage' },
-  { id: 'coverage', label: '📋 Coverage' },
+  { id: 'languages', label: '🗣️ Languages' },
+];
+// About the game rather than the world: where the data comes from, what is missing, and
+// the audits of what the games ask. Same component, its own page (#/about), so the
+// explorer's list stays things an everyday reader came for (owner, 2026-12-06).
+const ABOUT_VIEWS = [
   { id: 'sources', label: '🔗 Sources' },
+  { id: 'coverage', label: '📋 Coverage' },
+  { id: 'native', label: '📜 Own words' },
   { id: 'quiz', label: '❓ Quiz audit' },
 ];
+const VIEWS = [...EXPLORE_VIEWS, ...ABOUT_VIEWS];
+const isAbout = (view) => ABOUT_VIEWS.some((v) => v.id === view);
 
 // One order list for every view that has rows. The table view used to own "by
 // continent" and "random" for no reason anyone could name (owner, 2026-10-11), and
@@ -108,7 +119,8 @@ export class DataExplorer {
     this._loaded = true;
   }
 
-  start(datasetId = 'gdp-nominal', { view = 'rank', continent = null, gaps = false, sort = null, focus = null } = {}) {
+  start(datasetId = 'gdp-nominal', { view = 'rank', continent = null, gaps = false, sort = null, focus = null, lang = null } = {}) {
+    this.lang = lang;
     this._focus = focus;     // one-shot: frame this country when the map first draws
     this.gapsOnly = !!gaps;
     this.covSort = sort ? { key: sort.replace(/^-/, ''), dir: sort.startsWith('-') ? -1 : 1 } : null;
@@ -117,6 +129,7 @@ export class DataExplorer {
     this.continent = getContinents().includes(continent) ? continent : null;
     this.higherFirst = getDataset(this.datasetId).higherFirst;
     this.view = VIEWS.some((v) => v.id === view) ? view : 'rank';
+    this.about = isAbout(this.view);
     this.order = this.view === 'shapes' ? 'name' : (this.higherFirst ? 'hi' : 'lo');
     this._render();
   }
@@ -132,23 +145,25 @@ export class DataExplorer {
     c.innerHTML = '';
     // A wall of photographs wants the screen, and so does a five-column table of
     // sources with URLs in it.
-    c.classList.toggle('is-wide', this.view === 'heritage' || this.view === 'sources' || this.view === 'quiz');
+    c.classList.toggle('is-wide', this.view === 'heritage' || this.view === 'sources' || this.view === 'quiz' || this.view === 'native' || this.view === 'languages');
     c.appendChild(this._renderHeader());
     c.appendChild(this._renderControls());
     this._listEl = document.createElement('div');
     this._listEl.className = 'explore-list'
       + (this.view === 'coverage' ? ' is-coverage' : '')
-      + (this.view === 'sources' || this.view === 'quiz' ? ' is-sources' : '')
+      + (this.view === 'sources' || this.view === 'quiz' || this.view === 'native' ? ' is-sources' : '')
       + (this.view === 'map' ? ' is-map' : '');
     c.appendChild(this._listEl);
     this.onState?.({
       // focus rides along, or the URL rewrite below would drop it before the map has
       // framed the country the reader asked for (TODOS #69).
       focus: this._focus,
-      view: this.view, metric: this.datasetId, continent: this.continent,
+      about: this.about,
+      view: this.view, metric: this.about ? null : this.datasetId, continent: this.continent,
       gaps: this.view === 'coverage' && this.gapsOnly ? '1' : null,
       sort: this.view === 'coverage' && this.covSort
         ? (this.covSort.dir < 0 ? '-' : '') + this.covSort.key : null,
+      lang: this.view === 'languages' ? this.lang : null,
     });
     this._renderBody();
   }
@@ -157,6 +172,8 @@ export class DataExplorer {
     if (this.view !== 'map') this._mapView = null;   // leaving the map forgets its zoom
     if (this.view === 'sources') this._renderSources();
     else if (this.view === 'quiz') this._renderQuizAudit();
+    else if (this.view === 'native') this._renderNative();
+    else if (this.view === 'languages') this._renderLanguages();
     else if (this.view === 'coverage') this._renderCoverage();
     else if (this.view === 'heritage') this._renderHeritage();
     else if (this.view === 'shapes') this._renderShapes();
@@ -367,9 +384,19 @@ export class DataExplorer {
     backBtn.addEventListener('click', () => this.onFinish(null));
 
     const title = document.createElement('h2');
-    title.textContent = 'Data Explorer';
+    title.textContent = this.about ? 'About the data' : 'Data Explorer';
 
     header.append(backBtn, title);
+    // The way between the two pages: quiet, at the far end of the header.
+    const other = document.createElement('button');
+    other.className = 'btn btn-tool explore-switch';
+    other.textContent = this.about ? '🌍 Data Explorer' : 'ℹ️ About the data';
+    other.addEventListener('click', () => {
+      this.view = this.about ? 'rank' : 'sources';
+      this.about = !this.about;
+      this._render();
+    });
+    header.append(other);
     return header;
   }
 
@@ -384,7 +411,7 @@ export class DataExplorer {
     const shapeView = this.view === 'shapes';
     const hasRows = rankView || shapeView;
 
-    bar.appendChild(this._select(VIEWS, this.view, (v) => {
+    bar.appendChild(this._select(this.about ? ABOUT_VIEWS : EXPLORE_VIEWS, this.view, (v) => {
       this.view = v;
       // A view with no metric has nothing to call High or Low.
       if (v === 'shapes' && (this.order === 'hi' || this.order === 'lo')) this.order = this.order;
@@ -417,7 +444,7 @@ export class DataExplorer {
 
     // A list of third parties has no continent and no territories; nor does the quiz
     // audit, which checks the playing pool with territories off.
-    const pooled = this.view !== 'sources' && this.view !== 'quiz';
+    const pooled = this.view !== 'sources' && this.view !== 'quiz' && this.view !== 'native';
     if (pooled) {
       bar.appendChild(this._select(
         [{ id: '', label: 'All continents' }, ...getContinents().map((c) => ({ id: c, label: c }))],
@@ -827,17 +854,222 @@ export class DataExplorer {
     list.appendChild(wall);
   }
 
+  // One language at a time: where it is spoken and by what share, how it says thank
+  // you, and the In Their Own Words cards written in it.
+  async _renderLanguages() {
+    const list = this._listEl;
+    const [{ languages, thanks }, native] = await Promise.all([loadLanguages(), loadNative()]);
+    if (this._listEl !== list) return;
+    const territories = getExploreTerritories();
+    const shown = (c) => (territories || !c.territory)
+      && (!this.continent || getEntity(c.code)?.continent === this.continent);
+    const codes = Object.keys(languages).filter((l) => languages[l].countries.some(shown))
+      .sort((a, b) => languages[b].speakers - languages[a].speakers);
+    if (!codes.length) { list.textContent = 'No language data.'; return; }
+    if (!codes.includes(this.lang)) this.lang = codes[0];
+
+    const blurb = document.createElement('div');
+    blurb.className = 'explore-blurb';
+    blurb.textContent = `${codes.length} languages, each spoken by at least 1% of some country (Unicode CLDR). `
+      + 'Shares overlap, because most people speak more than one; speakers is share × population, summed. '
+      + '"Thank you" from Wiktionary, with how to say it where the script is not Latin.';
+    list.appendChild(blurb);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'lang-view';
+    const side = document.createElement('div');
+    side.className = 'lang-side';
+    const search = document.createElement('input');
+    search.type = 'search';
+    search.placeholder = 'Find a language…';
+    search.className = 'lang-search';
+    const items = document.createElement('div');
+    items.className = 'lang-items';
+    const fmt = (n) => (n >= 1e9 ? `${(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `${Math.round(n / 1e6)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}k` : `${n}`);
+    const buttons = codes.map((l) => {
+      const L = languages[l];
+      const b = document.createElement('button');
+      b.className = 'lang-item' + (l === this.lang ? ' is-active' : '');
+      b.dataset.lang = l;
+      b.dataset.search = `${L.en} ${L.own || ''} ${l}`.toLowerCase();
+      b.innerHTML = '<span class="lang-item-name"></span><span class="lang-item-own"></span><span class="lang-item-n"></span>';
+      b.children[0].textContent = L.en;
+      b.children[1].textContent = L.own && L.own.toLowerCase() !== L.en.toLowerCase() ? L.own : '';
+      b.children[1].lang = l.replace(/_/g, '-');
+      b.children[2].textContent = fmt(L.speakers);
+      b.addEventListener('click', () => {
+        this.lang = l;
+        buttons.forEach((x) => x.classList.toggle('is-active', x === b));
+        this._langDetail(detail, l, languages[l], thanks[l], native, shown);
+        this.onState?.({ about: false, view: this.view, metric: this.datasetId, continent: this.continent, lang: l });
+      });
+      items.appendChild(b);
+      return b;
+    });
+    search.addEventListener('input', () => {
+      const q = search.value.trim().toLowerCase();
+      for (const b of buttons) b.hidden = !!q && !b.dataset.search.includes(q);
+    });
+    side.append(search, items);
+    const detail = document.createElement('div');
+    detail.className = 'lang-detail';
+    wrap.append(side, detail);
+    list.appendChild(wrap);
+    this._langDetail(detail, this.lang, languages[this.lang], thanks[this.lang], native, shown);
+    buttons.find((b) => b.dataset.lang === this.lang)?.scrollIntoView({ block: 'nearest' });
+  }
+
+  _langDetail(detail, code, L, thank, native, shown) {
+    const tag = code.replace(/_/g, '-');
+    const el = (t, cls, text) => { const e = document.createElement(t); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    detail.innerHTML = '';
+    const head = el('div', 'lang-head');
+    const own = el('div', 'lang-own', L.own || L.en);
+    own.lang = tag; own.dir = 'auto';
+    head.append(own);
+    if (L.own && L.own !== L.en) head.append(el('div', 'lang-en', L.en));
+    const countries = L.countries.filter(shown);
+    head.append(el('div', 'lang-meta', [`about ${L.speakers >= 1e6 ? `${Math.round(L.speakers / 1e6)} million` : `${Math.round(L.speakers / 1e3)} thousand`} speakers`,
+      `${countries.length} ${countries.length === 1 ? 'country' : 'countries'}`, L.script ? `script: ${L.script}` : null].filter(Boolean).join(' · ')));
+    detail.append(head);
+
+    const phrase = el('div', 'lang-phrase');
+    phrase.append(el('div', 'lang-phrase-label', 'Thank you'));
+    if (thank) {
+      const t = el('div', 'lang-phrase-text', thank.text);
+      t.lang = tag; t.dir = 'auto';
+      phrase.append(t);
+      if (thank.roman) phrase.append(el('div', 'lang-phrase-roman', thank.roman));
+    } else phrase.append(el('div', 'lang-phrase-roman', code === 'en' ? 'Thank you' : 'Not in Wiktionary\'s list yet'));
+    detail.append(phrase);
+
+    detail.append(el('h3', 'lang-h', 'Spoken in'));
+    const table = el('div', 'lang-countries');
+    for (const c of countries) {
+      const row = el('button', 'lang-country');
+      const img = el('img', 'lang-flag');
+      img.src = flagUrl(c.code, 'w40'); img.alt = ''; img.loading = 'lazy';
+      const bar = el('span', 'lang-bar');
+      const fill = el('span', 'lang-bar-fill');
+      fill.style.width = `${Math.min(100, c.pct)}%`;
+      bar.append(fill);
+      row.append(img, el('span', 'lang-country-name', getEntity(c.code)?.name || c.code), bar,
+        el('span', 'lang-pct', `${c.pct}%`), el('span', 'lang-official', c.official || ''));
+      row.addEventListener('click', () => openCountryPanel(c.code));
+      table.append(row);
+    }
+    detail.append(table);
+
+    const cards = Object.entries(native).filter(([c, n]) => n.lang === code && shown({ code: c, territory: getEntity(c)?.type !== 'sovereign' }));
+    if (cards.length) {
+      detail.append(el('h3', 'lang-h', `In Their Own Words cards in ${L.en}`));
+      const grid = el('div', 'lang-cards');
+      for (const [c, n] of cards) {
+        const card = el('button', 'lang-card');
+        const line = (nat, en) => {
+          const d = el('div', 'lang-card-line');
+          const a = el('span', 'lang-card-native', nat); a.lang = tag; a.dir = 'auto';
+          d.append(a);
+          if (en && en !== nat) d.append(el('span', 'lang-card-en', en));
+          return d;
+        };
+        card.append(line(n.name.native, getEntity(c)?.name), line(n.city.native, n.city.en), line(n.person.native, n.person.en));
+        card.addEventListener('click', () => openCountryPanel(c));
+        grid.append(card);
+      }
+      detail.append(grid);
+    }
+  }
+
+  // In Their Own Words, country by country: the three clues as the card shows them, and
+  // who the person pick beat. The picks are automatic, so this is where a bad one gets
+  // spotted; the fix goes in data/native-overrides.json.
+  async _renderNative() {
+    const list = this._listEl;
+    const native = await loadNative();
+    if (this._listEl !== list) return;
+    const pooled = (code) => inCountryPool(code, { territories: getExploreTerritories() })
+      && (!this.continent || getEntity(code)?.continent === this.continent);
+    const codes = Object.keys(native).filter(pooled)
+      .sort((a, b) => (getEntity(a)?.name || a).localeCompare(getEntity(b)?.name || b));
+    const missing = getEntitiesList().filter((e) => e.type === 'sovereign' && !native[e.code] && pooled(e.code));
+    const overridden = codes.filter((c) => native[c].person.override || native[c].city.override).length;
+
+    const blurb = document.createElement('div');
+    blurb.className = 'explore-blurb';
+    blurb.textContent = `${codes.length} countries · each in its most-spoken official language · `
+      + 'the person is whoever born there has the most Wikipedia language editions, '
+      + 'minus the exclusion list'
+      + (overridden ? ` · ${overridden} picked by hand` : '')
+      + (missing.length ? ` · left out: ${missing.map((e) => e.name).join(', ')}` : '');
+    list.appendChild(blurb);
+    const legend = document.createElement('div');
+    legend.className = 'explore-blurb cov-legend';
+    legend.textContent = 'To change a pick, add the country to data/native-overrides.json '
+      + '(people, cities or exclude) and run npm run build:native. '
+      + '"Next down" is who would be picked instead; struck-through ones are excluded.';
+    list.appendChild(legend);
+
+    const table = document.createElement('table');
+    table.className = 'coverage-table sources-table native-table';
+    const htr = table.createTHead().insertRow();
+    for (const h of ['Country', 'Own name · thank you', 'Largest city', 'Famous person', 'Next down']) {
+      const th = document.createElement('th');
+      th.textContent = h;
+      htr.appendChild(th);
+    }
+    const tbody = table.createTBody();
+    const two = (cell, nat, en, lang, note) => {
+      const a = document.createElement('div');
+      a.className = 'native-cell-native';
+      a.textContent = nat;
+      if (lang) { a.lang = lang; a.dir = 'auto'; }
+      const b = document.createElement('div');
+      b.className = 'native-cell-en';
+      b.textContent = [en !== nat ? en : null, note].filter(Boolean).join(' · ');
+      cell.append(a, b);
+    };
+    for (const code of codes) {
+      const n = native[code];
+      const lang = n.lang.replace(/_/g, '-');
+      const tr = tbody.insertRow();
+      tr.className = 'native-row';
+      tr.addEventListener('click', () => openCountryPanel(code));
+      two(tr.insertCell(), getEntity(code)?.name || code, n.lang, null, null);
+      two(tr.insertCell(), n.name.native, null, lang,
+        [n.thanks ? `“${n.thanks}”` : null,
+          nameGivesAway(n.name.native, getEntity(code)?.name || '') ? 'never asked: same as English' : null].filter(Boolean).join(' · '));
+      two(tr.insertCell(), n.city.native, n.city.en, lang,
+        [n.city.pop ? `${(n.city.pop / 1e6).toFixed(n.city.pop < 1e6 ? 2 : 1)}M` : null,
+          n.city.override ? `by hand: ${n.city.override}` : null, n.city.fallback ? 'not in its own script' : null].filter(Boolean).join(' · '));
+      two(tr.insertCell(), n.person.native, n.person.en, lang,
+        [n.person.fame ? `${n.person.fame} languages` : null,
+          n.person.override ? `by hand${typeof n.person.override === 'string' ? `: ${n.person.override}` : ''}` : null,
+          n.person.fallback ? 'not in its own script' : null].filter(Boolean).join(' · '));
+      const next = tr.insertCell();
+      next.className = 'native-next';
+      for (const c of n.candidates.filter((x) => x.qid !== n.person.qid)) {
+        const s = document.createElement('span');
+        s.className = 'native-cand' + (c.excluded ? ' is-excluded' : '');
+        s.textContent = `${c.en || c.qid} ${c.fame}`;
+        s.title = c.excluded ? `${c.qid} · excluded: ${c.excluded}` : c.qid;
+        next.appendChild(s);
+      }
+    }
+    list.appendChild(table);
+  }
+
   // Generated quiz questions, re-checked against their rules from the raw data
   // (js/quiz/audit.js). Rows that break a rule sort first; zero of them is the normal
   // state, so the count in the blurb is the thing to read.
   async _renderQuizAudit() {
     const list = this._listEl;
-    const [{ relations }, emblems, outlines, masks] = await Promise.all([
-      loadRelations(), loadEmblems(), loadWorldOutlines(), loadShapeMasks().catch(() => null),
+    const [{ relations }, emblems, outlines, masks, native] = await Promise.all([
+      loadRelations(), loadEmblems(), loadWorldOutlines(), loadShapeMasks().catch(() => null), loadNative(),
     ]);
     const { datasets, entities, attributes, flags } = getRawData();
     if (this._listEl !== list) return;   // re-rendered while those loaded
-    const raw = { datasets, entities, attributes, relations: relations || {}, emblems, flags, masks, geo: geoSummary(outlines) };
+    const raw = { datasets, entities, attributes, relations: relations || {}, emblems, flags, masks, native, geo: geoSummary(outlines) };
     const rows = auditRows(raw, { seeds: 12 });
     const bad = rows.filter((r) => r.violation).length;
 

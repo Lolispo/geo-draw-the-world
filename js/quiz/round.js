@@ -15,6 +15,9 @@ export const GAMES_FROM = '2026-11-28';
 // A game type added after GAMES_FROM joins the daily from its own date, for the same
 // reason: adding it must not change a daily that is already scheduled.
 export const GAME_TYPE_FROM = { 'flag-pie': '2026-11-29' };
+// Menu games only: never drawn into the daily or the random quiz. Joining those changes
+// every daily already scheduled, so a type leaves this list for GAME_TYPES with a date.
+export const PACK_ONLY = ['native'];
 export const gameTypesOn = (day) => GAME_TYPES.filter((t) => !GAME_TYPE_FROM[t] || (day != null && day >= GAME_TYPE_FROM[t]));
 const family = (t) => FAMILY[t] || t;
 const MIX = {
@@ -48,7 +51,7 @@ export function buildRound({ seed, mode, day }, raw, { territories = false } = {
   const gamesOn = !daily || (day != null && day >= GAMES_FROM);
   const gameSlot = gamesOn ? Math.floor(rng() * slots.length) : -1;
   const allTypes = Object.keys(GENERATORS);
-  const plainTypes = allTypes.filter((t) => !GAME_TYPES.includes(t));
+  const plainTypes = allTypes.filter((t) => !GAME_TYPES.includes(t) && !PACK_ONLY.includes(t));
 
   const tryBand = (band, types) => {
     // Easy is well-known countries throughout; the daily only in its gentle/easy slots.

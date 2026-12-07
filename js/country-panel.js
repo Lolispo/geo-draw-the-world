@@ -14,6 +14,7 @@ import { loadSources, sourceLineFor } from './sources.js';
 import { drawSilhouette } from './silhouette.js';
 import { spread, percentile, trackPos, tone, band } from './metric-context.js';
 import { getPanelWidth, setPanelWidth, PANEL_WIDTH_MIN, PANEL_WIDTH_MAX, PANEL_WIDTH_DEFAULT } from './settings.js';
+import { loadNative } from './native-data.js';
 
 const RELIGION_MIN_PCT = 5; // religions below this % are grouped into "Other"
 const ELECTRICITY_MIN_PCT = 3; // smaller generation sources fold into "Other"
@@ -55,9 +56,13 @@ let escHandler = null;
 // still closes the whole thing rather than unwinding it one country at a time.
 let trail = [];
 
+// data/native.json, for the languages breakdown.
+let nativeData = {};
+
 function ensureData() {
   if (!dataPromise) {
-    dataPromise = Promise.all([loadDatasets(), loadEntities(), loadAttributes(), loadElectricity(), loadEmblems(), loadHeritage(), loadRelations(), loadSources()]);
+    dataPromise = Promise.all([loadDatasets(), loadEntities(), loadAttributes(), loadElectricity(), loadEmblems(), loadHeritage(), loadRelations(), loadSources(),
+      loadNative().then((n) => { nativeData = n; })]);
   }
   return dataPromise;
 }
@@ -366,6 +371,12 @@ function render(code) {
       note: `Share of electricity generated, ${elec.year}`,
     }));
   }
+  const spoken = nativeData[code]?.languages;
+  if (spoken?.length) {
+    breaks.appendChild(buildBreakdown('Languages',
+      spoken.map((l) => ({ name: l.official === 'official' ? `${l.name} (official)` : l.name, pct: l.pct })),
+      { fold: false, note: 'Share who speak it. Most people speak more than one, so these overlap' }));
+  }
   if (breaks.children.length) facts.appendChild(breaks);
 
   if (!attr.capital && !anyMetric && !attr.religion && !elec && !hasTrade(code)) {
@@ -433,7 +444,7 @@ function render(code) {
 // Shared labelled-bar breakdown, used by religion and the electricity mix (TODOS #29)
 // and ready for export products (TODOS #32). `colors` maps a row name to a bar colour;
 // without it every bar uses the default accent, which is what religion wants.
-function buildBreakdown(label, items, { minPct = 5, colors = null, note = null } = {}) {
+function buildBreakdown(label, items, { minPct = 5, colors = null, note = null, fold = true } = {}) {
   const wrap = el('div', 'cp-religion');
   wrap.appendChild(el('div', 'cp-section-label', label));
   if (note) wrap.appendChild(el('div', 'cp-section-note', note));
@@ -454,12 +465,13 @@ function buildBreakdown(label, items, { minPct = 5, colors = null, note = null }
 
   // Sort most→least, keep the significant ones, fold the small tail into "Other".
   const sorted = [...items].sort((a, b) => b.pct - a.pct);
-  let major = sorted.filter((r) => r.pct >= minPct);
+  // Shares that overlap (languages) have no remainder to fold, so every row is shown.
+  let major = fold ? sorted.filter((r) => r.pct >= minPct) : sorted;
   if (major.length < 2) major = sorted.slice(0, Math.min(3, sorted.length));
   const majorSet = new Set(major);
   const otherPct = sorted.filter((r) => !majorSet.has(r)).reduce((s, r) => s + r.pct, 0);
   const rows = [...major];
-  if (otherPct >= 0.5) {
+  if (fold && otherPct >= 0.5) {
     // Some sources already carry their own catch-all row (the Factbook's religion
     // lists have a literal "other"), which used to render alongside ours as
     // "other 5.1%" / "Other 3.7%". Merge into it rather than showing both.

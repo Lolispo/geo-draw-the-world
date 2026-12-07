@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { geoSummary } from '../../js/quiz/geo.js';
+import { withThanks } from '../../js/native-data.js';
 
 const root = fileURLToPath(new URL('../../data/', import.meta.url));
 const read = (f) => JSON.parse(readFileSync(root + f, 'utf8'));
@@ -15,6 +16,7 @@ export function loadRaw() {
       relations: read('relations.json').relations,
       flags: read('flags.json').flags,
       emblems: read('emblems.json').emblems,
+      native: withThanks(read('native.json').countries, read('thanks.json').thanks),
     };
     const regions = ['africa', 'asia', 'europe', 'north-america', 'oceania', 'south-america'];
     const masks = read('shape-masks.json').masks;
