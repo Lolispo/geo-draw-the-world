@@ -479,6 +479,13 @@ well."* In Their Own Words is `PACK_ONLY` (`js/quiz/round.js`) so the scheduled 
 not change under people; adding it, and #89 once built, to the daily mix needs a start date
 so past dailies keep their questions — check how GAME_TYPES dates new types in.
 
+## 91. "Thank you" without the CC BY-SA share-alike (owner ask, 2026-12-07)
+
+Owner: *"ideally we try to get this data without getting license issues, its just language
+translations, we could get it from google translate."* `data/thanks.json` is Wiktionary (CC BY-SA,
+kept apart, `DATA-LICENSES.md`). Undecided: keep it, or regenerate the phrases and romanisations
+ourselves and only check them against Wiktionary. Settle this before #89 adds more phrases.
+
 ## 88. Menu: a rotating game of the day, the rest grouped (owner ask, 2026-12-05)
 
 The hub has outgrown its grid: eleven game cards, and the latest one (In Their Own Words)
