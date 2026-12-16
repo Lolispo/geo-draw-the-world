@@ -7,17 +7,17 @@ export const DAILY_CURVE = ['gentle', 'easy', 'easy', 'medium', 'hard'];
 export const ROUND_SIZE = 5;
 // Types that would feel like the same question twice in one round.
 const FAMILY = { outline: 'shape', insert: 'order' };
-// One question per round comes from these: a single round of one of the app's games.
-export const GAME_TYPES = ['mix', 'flag-missing', 'order', 'insert', 'top-pick', 'flag-pie'];
+// Single rounds of the app's own games. Each question of a round draws from these or from
+// the plain types with even odds, so the number of games varies from round to round.
+export const GAME_TYPES = ['mix', 'flag-missing', 'order', 'insert', 'top-pick', 'flag-pie', 'native'];
 // The first daily with a game question. Earlier dailies must build exactly as they did
 // when they were played, so a deploy never rewrites a day someone is half-way through.
 export const GAMES_FROM = '2026-11-28';
 // A game type added after GAMES_FROM joins the daily from its own date, for the same
 // reason: adding it must not change a daily that is already scheduled.
-export const GAME_TYPE_FROM = { 'flag-pie': '2026-11-29' };
-// Menu games only: never drawn into the daily or the random quiz. Joining those changes
-// every daily already scheduled, so a type leaves this list for GAME_TYPES with a date.
-export const PACK_ONLY = ['native'];
+export const GAME_TYPE_FROM = { 'flag-pie': '2026-11-29', native: '2026-12-18' };
+// Dailies before this hold exactly one game question, in a random slot.
+export const EVEN_MIX_FROM = '2026-12-18';
 export const gameTypesOn = (day) => GAME_TYPES.filter((t) => !GAME_TYPE_FROM[t] || (day != null && day >= GAME_TYPE_FROM[t]));
 const family = (t) => FAMILY[t] || t;
 const MIX = {
@@ -49,9 +49,11 @@ export function buildRound({ seed, mode, day }, raw, { territories = false } = {
   const slots = daily ? DAILY_CURVE.slice() : Array.from({ length: ROUND_SIZE }, () => drawBand(rng, MIX[mode]));
   if (!daily) slots.sort((a, b) => BANDS.indexOf(a) - BANDS.indexOf(b));
   const gamesOn = !daily || (day != null && day >= GAMES_FROM);
-  const gameSlot = gamesOn ? Math.floor(rng() * slots.length) : -1;
+  const evenMix = !daily || (day != null && day >= EVEN_MIX_FROM);
+  const gameSlot = gamesOn && !evenMix ? Math.floor(rng() * slots.length) : -1;
   const allTypes = Object.keys(GENERATORS);
-  const plainTypes = allTypes.filter((t) => !GAME_TYPES.includes(t) && !PACK_ONLY.includes(t));
+  const plainTypes = allTypes.filter((t) => !GAME_TYPES.includes(t));
+  const gameTypes = daily ? gameTypesOn(day) : GAME_TYPES;
 
   const tryBand = (band, types) => {
     // Easy is well-known countries throughout; the daily only in its gentle/easy slots.
@@ -70,8 +72,9 @@ export function buildRound({ seed, mode, day }, raw, { territories = false } = {
   const out = [];
   for (const [i, band] of slots.entries()) {
     let q = null;
-    // The game slot falls back to an ordinary question rather than leave a gap.
-    const lists = i === gameSlot ? [daily ? gameTypesOn(day) : GAME_TYPES, plainTypes] : [plainTypes];
+    const isGame = evenMix ? rng() < 0.5 : i === gameSlot;
+    // A game slot falls back to an ordinary question rather than leave a gap.
+    const lists = isGame ? [gameTypes, plainTypes] : [plainTypes];
     for (const types of lists) {
       for (const b of fallbackBands(band)) {
         q = tryBand(b, types);

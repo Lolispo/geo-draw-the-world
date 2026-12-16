@@ -470,14 +470,8 @@ has each language's own name, script and where it is spoken. Open questions for 
 before building: which phrases beyond "thank you" (hello, goodbye, yes/no, numbers; all in
 Wiktionary's translation tables, so the same kaikki extract builds them), whether options are
 languages or the countries that speak them, and how decoys are chosen (same script and same
-region, as In Their Own Words does). A new quiz pack, so `PACK_ONLY` until it is in the daily.
-
-## 90. Daily quiz: include the newer packs (owner ask, 2026-12-06)
-
-Owner: *"our daily quizzes should have the possibilities of these game modes later as
-well."* In Their Own Words is `PACK_ONLY` (`js/quiz/round.js`) so the scheduled dailies did
-not change under people; adding it, and #89 once built, to the daily mix needs a start date
-so past dailies keep their questions — check how GAME_TYPES dates new types in.
+region, as In Their Own Words does). A new quiz pack; to join the daily it goes in `GAME_TYPES` with a
+start date in `GAME_TYPE_FROM` (`js/quiz/round.js`).
 
 ## 91. "Thank you" without the CC BY-SA share-alike (owner ask, 2026-12-07)
 
@@ -578,6 +572,7 @@ Completed items, removed from the queue on 2026-09-06. One line each so the
 `TODOS #N` references throughout `js/`, `scripts/` and `docs/` still resolve;
 full write-ups are in git history.
 
+- **#90** Daily quiz: each question is a game or a plain one with even odds, and In Their Own Words joins, from 2026-12-18 — 2026-12-16
 - **#86** One shared game header and results panel: the way out is top left and says where it goes, "New best!" / "Best: N" everywhere, results buttons pinned on a phone (Quiz, Top 10, Rank; Names header only) — 2026-11-29
 - **#38** Replaced by the Name Them All game (type every country or capital for a letter); the letter filter on other games was dropped — 2026-11-27
 - **#22** Random Geography Quiz + Daily Quiz, fifteen generated question types — 2026-11-27

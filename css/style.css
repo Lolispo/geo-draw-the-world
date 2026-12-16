@@ -1218,10 +1218,10 @@ canvas {
 }
 .rank-flag {
   width: 30px;
-  height: auto;
-  border-radius: 3px;
+  height: 20px;
+  object-fit: contain;
   flex-shrink: 0;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+  filter: drop-shadow(0 0 1px #8b949e);
 }
 .rank-row-name {
   flex: 1;
@@ -2582,9 +2582,7 @@ a.hub-go:hover { text-decoration: underline; }
   width: 128px;
   height: auto;
   object-fit: contain;
-  border-radius: 5px;
-  border: 1px solid var(--border);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  filter: drop-shadow(0 0 1px #8b949e) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
   flex-shrink: 0;
 }
 /* Coat of arms beside the flag (TODOS #31). Height-matched to the flag rather than
@@ -2807,7 +2805,7 @@ a.hub-go:hover { text-decoration: underline; }
 .match-flag {
   width: 26px;
   height: 18px;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 2px;
 }
 .match-name {
@@ -3072,7 +3070,7 @@ a.hub-go:hover { text-decoration: underline; }
 }
 .cp-trade-row.is-clickable { cursor: pointer; transition: background 0.12s, border-color 0.12s; }
 .cp-trade-row.is-clickable:hover { background: var(--surface2); border-color: var(--border); }
-.cp-trade-flag { width: 24px; height: auto; border-radius: 2px; display: block; }
+.cp-trade-flag { width: 24px; height: 16px; object-fit: contain; display: block; }
 .cp-trade-name { font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* A partner list with no published shares has no bar and no share column. */
 .cp-trade-row--nameonly { grid-template-columns: 24px 1fr; }
@@ -3512,7 +3510,9 @@ a.hub-go:hover { text-decoration: underline; }
 .quiz-choice-figure.is-pending, .quiz-combo-figure.is-pending { visibility: hidden; }
 .quiz-choice-pic { flex: none; display: flex; align-items: center; justify-content: center; }
 .quiz-choice-pic.is-flag { width: 46px; height: 31px; }
-.quiz-choice-pic.is-flag img { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; border: 1px solid var(--border); }
+/* A flag keeps its own shape inside the slot. The edge is a filter, not a border, so it
+   follows a flag that isn't a rectangle. */
+.quiz-choice-pic.is-flag img, .quiz-choice-pic.is-flag-big img { max-width: 100%; max-height: 100%; filter: drop-shadow(0 0 1px #8b949e); }
 .quiz-choice-pic.is-emblem { width: 40px; height: 44px; }
 .quiz-choice-pic.is-emblem img { max-width: 100%; max-height: 100%; }
 .quiz-choice-pic.is-pending { visibility: hidden; }
@@ -3639,7 +3639,6 @@ a.hub-go:hover { text-decoration: underline; }
 .quiz-blank-flag, .quiz-mix-flag { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border); display: block; }
 .quiz-blank-flag { max-width: 280px; }
 .quiz-choice-pic.is-flag-big { width: 72px; height: 48px; }
-.quiz-choice-pic.is-flag-big img { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; border: 1px solid var(--border); }
 .quiz-mix { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .quiz-mix-flags { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 460px; }
 .quiz-mix-panel { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -3998,10 +3997,12 @@ a.hub-go:hover { text-decoration: underline; }
 }
 
 /* Explore → Languages: a list on the left, one language on the right */
-.lang-view { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 18px; align-items: start; }
-.lang-side { position: sticky; top: 12px; display: flex; flex-direction: column; gap: 8px; }
+/* The pane itself doesn't scroll: each column fills it and scrolls on its own. */
+.explore-list.is-languages { overflow: hidden; }
+.lang-view { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / 260px minmax(0, 1fr); gap: 18px; }
+.lang-side { min-height: 0; display: flex; flex-direction: column; gap: 8px; }
 .lang-search { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); font: inherit; }
-.lang-items { max-height: 70vh; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+.lang-items { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
 .lang-item {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; text-align: left;
   padding: 6px 10px; border-radius: 6px; border: 0; background: none; color: var(--text); font: inherit; cursor: pointer;
@@ -4012,7 +4013,8 @@ a.hub-go:hover { text-decoration: underline; }
 .lang-item-n { grid-row: span 2; align-self: center; color: var(--text-dim); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
 .lang-item-own { color: var(--text-dim); font-size: 0.82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lang-item-own:empty { display: none; }
-.lang-detail { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.lang-detail { display: flex; flex-direction: column; gap: 14px; min-width: 0; overflow-y: auto; }
+.lang-detail > * { flex-shrink: 0; }
 .lang-own, .lang-phrase-text, .lang-card-native { text-align: left; }
 .lang-own { font-size: 2rem; font-weight: 700; line-height: 1.2; }
 .lang-en { color: var(--text-dim); font-size: 1.05rem; }
@@ -4028,7 +4030,7 @@ a.hub-go:hover { text-decoration: underline; }
   padding: 5px 8px; border: 0; border-radius: 6px; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer;
 }
 .lang-country:hover { background: var(--surface2); }
-.lang-flag { width: 28px; height: 19px; object-fit: cover; border-radius: 2px; }
+.lang-flag { width: 28px; height: 19px; object-fit: contain; border-radius: 2px; }
 .lang-country-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lang-bar { height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
 .lang-bar-fill { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
@@ -4043,9 +4045,18 @@ a.hub-go:hover { text-decoration: underline; }
 .lang-card-native { font-weight: 600; }
 .lang-card-en { color: var(--text-dim); font-size: 0.82rem; }
 @media (max-width: 700px) {
-  .lang-view { grid-template-columns: minmax(0, 1fr); }
-  .lang-side { position: static; }
-  .lang-items { max-height: 200px; }
+  .explore-list.is-languages { overflow-y: auto; }
+  .lang-view { flex: none; grid-template: none / minmax(0, 1fr); }
+  .lang-items { flex: none; max-height: 200px; }
+  .lang-detail { overflow: visible; }
   .lang-country { grid-template-columns: 28px minmax(0, 1fr) 4em; }
   .lang-bar, .lang-official { display: none; }
 }
+
+/* The enlarged flag or coat of arms under the mouse (js/hover-zoom.js) */
+.hover-zoom {
+  position: fixed; z-index: 10000; pointer-events: none; padding: 10px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+}
+.hover-zoom[hidden] { display: none; }
+.hover-zoom img { display: block; width: 100%; height: 100%; object-fit: contain; }

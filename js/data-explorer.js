@@ -152,6 +152,7 @@ export class DataExplorer {
     this._listEl.className = 'explore-list'
       + (this.view === 'coverage' ? ' is-coverage' : '')
       + (this.view === 'sources' || this.view === 'quiz' || this.view === 'native' ? ' is-sources' : '')
+      + (this.view === 'languages' ? ' is-languages' : '')
       + (this.view === 'map' ? ' is-map' : '');
     c.appendChild(this._listEl);
     this.onState?.({

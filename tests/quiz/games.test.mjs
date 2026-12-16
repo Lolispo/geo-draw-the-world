@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { scoreAnswer, markFor } from '../../js/quiz/score.js';
-import { buildRound, GAME_TYPES, GAMES_FROM } from '../../js/quiz/round.js';
+import { buildRound, GAME_TYPES, GAMES_FROM, EVEN_MIX_FROM, gameTypesOn } from '../../js/quiz/round.js';
 import { dailySeed } from '../../js/quiz/daily.js';
 import { deltaE } from '../../js/color.js';
 import { loadRaw } from './fixtures.mjs';
@@ -56,15 +56,31 @@ test('dailies before GAMES_FROM build exactly as before', () => {
   }
 });
 
-test('every round with games on holds exactly one game question', () => {
-  const check = (qs, label) => {
-    assert.equal(qs.length, 5, label);
-    assert.equal(qs.filter((q) => GAME_TYPES.includes(q.type)).length, 1, label);
-  };
-  for (const mode of ['easy', 'hard']) {
-    for (let s = 1; s <= 30; s++) check(buildRound({ seed: s, mode }, raw), `${mode} ${s}`);
+test('dailies before EVEN_MIX_FROM build exactly as before', () => {
+  const before = JSON.parse(readFileSync(new URL('./daily-one-game-snapshot.json', import.meta.url), 'utf8'));
+  for (const [day, want] of Object.entries(before)) {
+    assert.ok(day < EVEN_MIX_FROM);
+    const qs = buildRound({ seed: dailySeed(day), mode: 'daily', day }, raw);
+    assert.deepEqual(qs.map((q) => `${q.prompt} | ${q.reveal}`), want, day);
   }
-  for (const day of ['2099-01-02', '2099-03-04']) check(buildRound({ seed: dailySeed(day), mode: 'daily', day }, raw), day);
+});
+
+test('rounds mix game and plain questions about evenly, in varying numbers', () => {
+  const rounds = { easy: [], hard: [], daily: [] };
+  for (let s = 1; s <= 60; s++) {
+    for (const mode of ['easy', 'hard']) rounds[mode].push(buildRound({ seed: s, mode }, raw));
+    const day = `2099-${String((s % 12) + 1).padStart(2, '0')}-${String((s % 28) + 1).padStart(2, '0')}`;
+    rounds.daily.push(buildRound({ seed: dailySeed(day), mode: 'daily', day }, raw));
+  }
+  for (const [mode, all] of Object.entries(rounds)) {
+    for (const qs of all) assert.equal(qs.length, 5, mode);
+    const counts = all.map((qs) => qs.filter((q) => GAME_TYPES.includes(q.type)).length);
+    const share = counts.reduce((a, b) => a + b, 0) / (all.length * 5);
+    assert.ok(share > 0.38 && share < 0.62, `${mode} ${share}`);
+    assert.ok(new Set(counts).size >= 4, `${mode} ${[...new Set(counts)]}`);
+    assert.ok(all.some((qs) => qs.some((q) => q.type === 'native')), `${mode} has In Their Own Words`);
+  }
+  assert.ok(!gameTypesOn('2026-12-17').includes('native'));
 });
 
 // ---------- Task 2: order, insert, top-pick ----------
