@@ -1,0 +1,29 @@
+TODO.md
+  s_2efbf6bf70163f::t_674523706ca1f3 566
+css/style.css
+  s_2efbf6bf70163f::t_0b506d2ed82ccf 4086-4093
+data/sources.json
+  s_2efbf6bf70163f::t_8b7e71a0f70b52 92,103-107,110,116-119,155,159,172,177,181,194,198,211,215
+js/data-explorer.js
+  s_2efbf6bf70163f::t_c79ccd8f402123 453
+js/games-overview.js
+  s_2efbf6bf70163f::t_90adbbc80d1411 13,39,43,52
+scripts/build-sources.mjs
+  s_2efbf6bf70163f::t_e1009f1cb216d7 48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "23c39be75d375ab65fa00d379e4d968ba3791f8b",
+  "prompts": {},
+  "sessions": {
+    "s_2efbf6bf70163f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b880e9db-b590-4226-87be-04d026fe5794",
+        "model": "unknown"
+      },
+      "human_author": "Petter Andersson <12279747+Lolispo@users.noreply.github.com>"
+    }
+  }
+}
