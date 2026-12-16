@@ -1,0 +1,35 @@
+CLAUDE.md
+  s_2efbf6bf70163f::t_4acda16a38af76 25
+TODO.md
+  s_2efbf6bf70163f::t_019daa74d49e8a 566
+css/style.css
+  s_2efbf6bf70163f::t_3ade523732f000 3869-3874
+js/names-game.js
+  s_2efbf6bf70163f::t_40d6ec8d3cc52c 1-2,12,14,17,32-34,38-39,58,93-96,111,114-119,163-178,183-184,190,206,223,232-234,236-241,269,272,288-289,291-294,297,314-319,381-382,411
+js/names-regions.js
+  s_2efbf6bf70163f::t_51c83e19675ccf 1-50
+js/names-sets.js
+  s_2efbf6bf70163f::t_15e6f515e068e1 12-14,29,31,54,124,126
+js/score-labels.js
+  s_2efbf6bf70163f::t_9f769a0511079d 173-174,178-179
+tests/names.test.mjs
+  s_2efbf6bf70163f::t_4938a6193c47dd 168-185
+tests/score-labels.test.mjs
+  s_2efbf6bf70163f::t_40188f946d2dcb 34-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "74df63e88673ad1566655dc8d381bf77ea9e44f5",
+  "prompts": {},
+  "sessions": {
+    "s_2efbf6bf70163f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b880e9db-b590-4226-87be-04d026fe5794",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Petter Andersson <12279747+Lolispo@users.noreply.github.com>"
+    }
+  }
+}
