@@ -1,0 +1,33 @@
+TODO.md
+  s_2efbf6bf70163f::t_82e294c514ce51 473-474,575
+css/style.css
+  s_2efbf6bf70163f::t_9f7ae0b312c395 1221-1222,1224,2585,2808,3073,3513-3515,4000-4003,4005,4016-4017,4033,4048-4051,4055-4062
+js/data-explorer.js
+  s_2efbf6bf70163f::t_84ef0b43fa46cd 155
+js/hover-zoom.js
+  s_2efbf6bf70163f::t_624950dd63c228 1-86
+js/main.js
+  s_2efbf6bf70163f::t_92ff07b0678bb2 19-21
+js/quiz/round.js
+  s_2efbf6bf70163f::t_42761c2649577a 10-12,18-20,52-53,55-56,75-77
+tests/quiz/daily-one-game-snapshot.json
+  s_2efbf6bf70163f::t_b97c19be58f7c3 1-30
+tests/quiz/games.test.mjs
+  s_2efbf6bf70163f::t_d843d22ec2d094 5,59-81,83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "df145386fac37ea342bfb137583126cef4a28b01",
+  "prompts": {},
+  "sessions": {
+    "s_2efbf6bf70163f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b880e9db-b590-4226-87be-04d026fe5794",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Petter Andersson <12279747+Lolispo@users.noreply.github.com>"
+    }
+  }
+}
