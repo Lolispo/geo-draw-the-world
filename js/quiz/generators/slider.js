@@ -10,10 +10,11 @@ const SLIDERS = {
   'elec-coal-pct': { ...PCT, prompt: (n) => `What share of ${poss(n)} electricity comes from coal?` },
   'elec-renewable-pct': { ...PCT, prompt: (n) => `What share of ${poss(n)} electricity comes from renewables?` },
   'life-expectancy': { min: 40, max: 90, unit: ' yrs', tolerance: 10, step: 0.5, prompt: (n) => `What is life expectancy in ${n}?` },
+  borders: { min: 0, max: 15, unit: '', tolerance: 4, step: 1, prompt: (n) => `How many countries does ${n} border?` },
 };
 
 export function generate(rng, band, qd, { maxFam } = {}) {
-  const id = pick(rng, Object.keys(SLIDERS));
+  const id = pick(rng, Object.keys(SLIDERS).filter((d) => qd.allows(d, 'slider')));
   const s = SLIDERS[id];
   // Zero is dropped like in comparisons: "0% nuclear" for half the world is no question.
   const ok = qd.values(id).filter(([c, v]) => v > 0 && v >= s.min && v <= s.max

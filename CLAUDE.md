@@ -22,6 +22,7 @@ him. What is specific to this repo:
 #/top10                                   Top 10 / Bottom 10 picker
 #/rank[/<datasetId>]                      Rank the World
 #/names[/<countries|capitals>[/<letter>]]  Name Them All (letter picker, or that letter's board)
+#/names/<us-states|china-provinces>[/all]  Name Them All, the whole set on one board
 #/flags  #/flag-picker                    the two flag games
 #/flag-pie[?seed=N]                       Flag Pie (a quiz pack, js/quiz/packs.js)
 #/native[?seed=N]                         In Their Own Words (a quiz pack; audit at #/about/native)
@@ -29,7 +30,7 @@ him. What is specific to this repo:
 #/flag-ring?region=Europe&territories=1&collide=1&watch=se,cn   Flag Ring screensaver
 #/flag-ring?region=teams[&collide=1]       Flag Ring team draw (teams set up in its panel)
 #/explore[/map|/shapes|/heritage|/languages]?metric=<id>&continent=<name>&lang=<code>
-#/about[/coverage|/native|/quiz]            About the data: Sources (default), Coverage, Own words, Quiz audit
+#/about[/coverage|/native|/games|/quiz]     About the data: Sources (default), Coverage, Own words, Games, Quiz audit
                                           (#/explore/<one of these> still works and rewrites to #/about)
 #/scores                                  Your Scores
 #/country/<code>                          menu with that country's panel open
@@ -45,6 +46,13 @@ off. Spell out `=0` in a link that needs one off.
 Unknown routes, views and continents fall back rather than rendering blank. The app writes its
 own URL with `history.replaceState`, which fires neither `hashchange` nor `popstate` — so there
 is no guard flag and no re-entry loop. Keep it that way.
+
+## Which data each game uses
+
+`js/dataset-games.js` is the one table: every game asks it, and `#/about/games` draws it. A new
+dataset gets a row there (with `since`, the first daily it may join) or nothing but the Explorer
+uses it. A new question type gets its description in `js/quiz/types.js` and a date in `TYPE_FROM`
+(`js/quiz/round.js`), so dailies already played never change.
 
 ## Data builds
 

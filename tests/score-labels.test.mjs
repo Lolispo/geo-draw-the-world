@@ -31,6 +31,8 @@ const CASES = [
   ['topn2-gdp-per-capita-europe-lo-5-flags-hard', 'Top 10 / Bottom 10', 'Bottom 5 · GDP per capita', 'Europe · flags only · hard', '420/10'],
   ['topn2-population-south-america-hi-10-type', 'Top 10 / Bottom 10', 'Top 10 · Population', 'South America · typing', '420/10'],
   ['names-countries-s', 'Name Them All', 'Countries · S', undefined, '420/10'],
+  ['names-us-states-all', 'Name Them All', 'US states', undefined, '420/10'],
+  ['names-china-provinces-all', 'Name Them All', 'Chinese provinces', undefined, '420/10'],
   ['names-capitals-b', 'Name Them All', 'Capitals · B', undefined, '420/10'],
   ['shape-easy', 'Guess the Shape', 'Outline · Mixed', undefined, '420/1000'],
   ['shape-hard-any', 'Guess the Shape', '12 × 12 · Anywhere', undefined, '420/1000'],

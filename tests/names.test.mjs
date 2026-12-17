@@ -165,3 +165,21 @@ test('countries with several capitals: each one is its own slot under its own le
   const src = readFileSync(new URL('../scripts/build-attributes.mjs', import.meta.url), 'utf8');
   assert.match(src, /lk: \['Colombo', 'Sri Jayawardenepura Kotte'\]/, 'the build script carries the list, not just the JSON');
 });
+
+test('US states and Chinese provinces: complete, unique, and typed either way', async () => {
+  const { US_STATES, CN_PROVINCES } = await import('../js/names-regions.js');
+  const us = fromList(US_STATES), cn = fromList(CN_PROVINCES);
+  assert.equal(us.length, 50);
+  assert.equal(cn.length, 33);
+  assert.equal(board(cn, null).length, 33);
+  const forms = cn.flatMap((e) => e.forms);
+  assert.equal(new Set(forms).size, forms.length, 'no spelling answers two provinces');
+  const hit = (set, typed) => matchTyped(set, new Set(), typed).match?.name;
+  for (const typed of ['四川', '四川省', 'Sichuan', 'Sìchuān', 'si chuan']) assert.equal(hit(cn, typed), 'Sichuan', typed);
+  assert.equal(hit(cn, '陕西'), 'Shaanxi');
+  assert.equal(hit(cn, '山西'), 'Shanxi');
+  assert.equal(hit(cn, '廣東'), 'Guangdong');
+  assert.equal(hit(us, 'north carolina'), 'North Carolina');
+  assert.equal(hit(us, 'kansas'), 'Kansas');
+  assert.equal(hit(cn, '-'), undefined);
+});

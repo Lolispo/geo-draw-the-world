@@ -89,7 +89,7 @@
       "endpoint": "https://raw.githubusercontent.com/factbook/factbook.json/master",
       "license": "Public domain",
       "licenseUrl": "https://www.cia.gov/the-world-factbook/about/copyright-and-contributors/",
-      "provides": "capitals, religion, independence dates and trade partners",
+      "provides": "capitals, religion, independence dates, trade partners and land borders",
       "files": [
         {
           "path": "data/attributes.json",
@@ -100,14 +100,23 @@
           "path": "data/relations.json",
           "retrieved": "2026-10-24T15:17:27+02:00",
           "covers": 234
+        },
+        {
+          "path": "data/borders.json",
+          "retrieved": "2026-12-16T23:05:35+01:00",
+          "covers": 196
         }
       ],
-      "retrieved": "2026-11-28T15:34:02+01:00",
+      "retrieved": "2026-12-16T23:05:35+01:00",
       "covers": 250,
       "datasets": [
         {
           "id": "independence-year",
           "name": "Independence year"
+        },
+        {
+          "id": "borders",
+          "name": "Bordering countries"
         }
       ]
     },
@@ -143,11 +152,11 @@
         },
         {
           "path": "data/native.json",
-          "retrieved": "2026-12-05T22:08:46+01:00",
+          "retrieved": "2026-12-07T09:13:37+01:00",
           "covers": 198
         }
       ],
-      "retrieved": "2026-12-05T22:08:46+01:00",
+      "retrieved": "2026-12-07T09:13:37+01:00",
       "covers": 239
     },
     "cldr": {
@@ -160,16 +169,16 @@
       "files": [
         {
           "path": "data/native.json",
-          "retrieved": "2026-12-05T22:08:46+01:00",
+          "retrieved": "2026-12-07T09:13:37+01:00",
           "covers": 198
         },
         {
           "path": "data/languages.json",
-          "retrieved": null,
+          "retrieved": "2026-12-07T09:13:37+01:00",
           "covers": null
         }
       ],
-      "retrieved": "2026-12-05T22:08:46+01:00",
+      "retrieved": "2026-12-07T09:13:37+01:00",
       "covers": 198
     },
     "wiktionary": {
@@ -182,11 +191,11 @@
       "files": [
         {
           "path": "data/thanks.json",
-          "retrieved": "2026-12-05T22:08:46+01:00",
+          "retrieved": "2026-12-07T09:13:37+01:00",
           "covers": null
         }
       ],
-      "retrieved": "2026-12-05T22:08:46+01:00",
+      "retrieved": "2026-12-07T09:13:37+01:00",
       "covers": null
     },
     "geonames": {
@@ -199,11 +208,11 @@
       "files": [
         {
           "path": "data/native.json",
-          "retrieved": "2026-12-05T22:08:46+01:00",
+          "retrieved": "2026-12-07T09:13:37+01:00",
           "covers": 198
         }
       ],
-      "retrieved": "2026-12-05T22:08:46+01:00",
+      "retrieved": "2026-12-07T09:13:37+01:00",
       "covers": 198
     },
     "geoboundaries": {

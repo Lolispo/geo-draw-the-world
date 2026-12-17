@@ -14,6 +14,7 @@ export function loadRaw() {
       entities: read('entities.json').entities,
       attributes: read('attributes.json').attributes,
       relations: read('relations.json').relations,
+      borders: read('borders.json').borders,
       flags: read('flags.json').flags,
       emblems: read('emblems.json').emblems,
       native: withThanks(read('native.json').countries, read('thanks.json').thanks),

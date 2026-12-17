@@ -1,13 +1,13 @@
 import { pick } from '../rng.js';
 import { PHRASES } from '../phrases.js';
-import { comparableDatasets, entries, fmt, figure, printsDistinct, ratioIn } from './common.js';
+import { datasetsFor, entries, fmt, figure, printsDistinct, ratioIn } from './common.js';
 
 // Neither entity's territory is claimed by the other, or the sum counts people twice.
 const canCombine = (qd, a, b) => a !== b
   && qd.entity(a)?.claimedBy !== b && qd.entity(b)?.claimedBy !== a;
 
 export function generate(rng, band, qd, { maxFam } = {}) {
-  const ds = pick(rng, comparableDatasets(qd, { summable: true }));
+  const ds = pick(rng, datasetsFor(qd, 'combo'));
   const list = entries(qd, ds.id, maxFam);
   if (list.length < 3) return null;
   const [a, va] = pick(rng, list);

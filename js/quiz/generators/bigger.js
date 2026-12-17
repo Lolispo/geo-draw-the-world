@@ -1,13 +1,14 @@
 import { pick, shuffle } from '../rng.js';
 import { PHRASES } from '../phrases.js';
-import { comparableDatasets, entries, figure, fmt, printsDistinct, ratioIn } from './common.js';
+import { datasetsFor, entries, figure, fmt, printsDistinct, ratioIn } from './common.js';
 
 export function generate(rng, band, qd, { maxFam } = {}) {
-  const ds = pick(rng, comparableDatasets(qd));
+  const ds = pick(rng, datasetsFor(qd, 'bigger'));
   const list = entries(qd, ds.id, maxFam);
   if (list.length < 2) return null;
   const [a, va] = pick(rng, list);
-  const partners = list.filter(([c, v]) => c !== a && ratioIn(Math.max(v, va) / Math.min(v, va), band));
+  const partners = list.filter(([c, v]) => c !== a && ratioIn(Math.max(v, va) / Math.min(v, va), band)
+    && Math.abs(v - va) >= (PHRASES[ds.id].minGap || 0));
   if (!partners.length) return null;
   const [b, vb] = pick(rng, partners);
   if (!printsDistinct(qd, ds.id, [a, b])) return null;

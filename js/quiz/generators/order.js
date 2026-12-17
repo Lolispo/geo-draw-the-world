@@ -1,9 +1,9 @@
 import { pick, shuffle } from '../rng.js';
-import { chainInBand, comparableDatasets, datasetLabel, entries, figure, fmt, printsDistinct } from './common.js';
+import { chainInBand, datasetsFor, datasetLabel, entries, figure, fmt, printsDistinct } from './common.js';
 
 // Rank the World in one question: put four countries in order.
 export function generate(rng, band, qd, { maxFam } = {}) {
-  const ds = pick(rng, comparableDatasets(qd));
+  const ds = pick(rng, datasetsFor(qd, 'order'));
   const chain = chainInBand(rng, entries(qd, ds.id, maxFam), band, 4);
   if (!chain) return null;
   const ranked = chain.map(([c]) => c);

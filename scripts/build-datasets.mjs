@@ -9,6 +9,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { INDICATORS } from './lib/indicators.mjs';
 import { SOURCES } from './lib/provenance.mjs';
+import { bordersDataset, bordersGap } from './lib/borders-dataset.mjs';
 
 const WB = SOURCES['world-bank'].endpoint;
 
@@ -220,6 +221,17 @@ async function readJsonIfPresent(path) {
 }
 
 {
+  // Built by build-borders.mjs, which also refreshes this one dataset on its own.
+  const borders = (await readJsonIfPresent('data/borders.json'))?.borders;
+  const registry = (await readJsonIfPresent('data/entities.json'))?.entities;
+  if (!borders || !registry) console.log('! data/borders.json missing — skipping borders. Run build-borders.mjs.');
+  else {
+    datasets.push(bordersDataset(borders, registry));
+    for (const code of Object.keys(borders)) usedCodes.add(code);
+  }
+}
+
+{
   // TODOS #29 — rankable slices of the electricity mix built by build-electricity.mjs.
   // Not summable: these are percentage shares of each country's own generation.
   // A country present in electricity.json but with no nuclear row genuinely generates
@@ -334,7 +346,7 @@ if (!entities) {
   for (const ds of datasets) {
     const reasons = {};
     for (const code of codes) {
-      if (ds.values[code] != null) continue;
+      if (ds.values[code] != null || ds.territoryValues?.[code] != null) continue;
       const name = entities[code].name;
       let why = null;
       if (wbReported.has(ds.id)) {
@@ -348,6 +360,8 @@ if (!entities) {
         // (the French overseas departements, Svalbard, Aland) or does not cover it as a
         // state (the de-facto ones). We looked; there is nothing to parse.
         else if (!raw) why = `The World Factbook has no independence entry for ${name}`;
+      } else if (ds.id === 'borders') {
+        why = bordersGap(code, (await readJsonIfPresent('data/entities.json'))?.entities?.[code]);
       } else if (ds.id.startsWith('elec-')) {
         if (!elec[code]) why = `Ember publishes no electricity generation data for ${name}`;
       }

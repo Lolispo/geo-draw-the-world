@@ -2,7 +2,7 @@ import { pick, sample, shuffle } from '../rng.js';
 import { PHRASES } from '../phrases.js';
 import { GROUPS } from '../groups.js';
 import { bandForRatio } from '../bands.js';
-import { comparableDatasets, figure, fmt, printsDistinct } from './common.js';
+import { datasetsFor, figure, fmt, printsDistinct } from './common.js';
 
 // The set is a named group, so the band can't be steered — it is measured, and a set
 // that lands in the wrong band is simply not this slot's question.
@@ -13,7 +13,7 @@ function groups(qd) {
 }
 
 export function generate(rng, band, qd, { maxFam } = {}) {
-  const ds = pick(rng, comparableDatasets(qd));
+  const ds = pick(rng, datasetsFor(qd, 'best-in-group'));
   const g = pick(rng, groups(qd));
   const vals = ds.values;
   let members = g.codes.filter((c) => qd.inPool(c) && vals[c] > 0);

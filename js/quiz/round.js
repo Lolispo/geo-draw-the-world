@@ -13,12 +13,13 @@ export const GAME_TYPES = ['mix', 'flag-missing', 'order', 'insert', 'top-pick',
 // The first daily with a game question. Earlier dailies must build exactly as they did
 // when they were played, so a deploy never rewrites a day someone is half-way through.
 export const GAMES_FROM = '2026-11-28';
-// A game type added after GAMES_FROM joins the daily from its own date, for the same
-// reason: adding it must not change a daily that is already scheduled.
-export const GAME_TYPE_FROM = { 'flag-pie': '2026-11-29', native: '2026-12-18' };
+// A type added later joins the daily from its own date, for the same reason: adding it
+// must not change a daily that is already scheduled.
+export const TYPE_FROM = { 'flag-pie': '2026-11-29', native: '2026-12-18', neighbour: '2026-12-19' };
 // Dailies before this hold exactly one game question, in a random slot.
 export const EVEN_MIX_FROM = '2026-12-18';
-export const gameTypesOn = (day) => GAME_TYPES.filter((t) => !GAME_TYPE_FROM[t] || (day != null && day >= GAME_TYPE_FROM[t]));
+const startedBy = (day) => (t) => !TYPE_FROM[t] || (day != null && day >= TYPE_FROM[t]);
+export const gameTypesOn = (day) => GAME_TYPES.filter(startedBy(day));
 const family = (t) => FAMILY[t] || t;
 const MIX = {
   easy: { gentle: 25, easy: 35, medium: 25, hard: 15 },
@@ -42,7 +43,7 @@ const fallbackBands = (band) => {
 export function buildRound({ seed, mode, day }, raw, { territories = false } = {}) {
   const daily = mode === 'daily';
   // Everyone gets the same daily, whatever their territories setting.
-  const qd = makeQuizData(raw, { territories: daily ? false : territories });
+  const qd = makeQuizData(raw, { territories: daily ? false : territories, mode, day });
   const rng = makeRng(seed);
   const used = {};
   const seen = new Set();
@@ -52,7 +53,7 @@ export function buildRound({ seed, mode, day }, raw, { territories = false } = {
   const evenMix = !daily || (day != null && day >= EVEN_MIX_FROM);
   const gameSlot = gamesOn && !evenMix ? Math.floor(rng() * slots.length) : -1;
   const allTypes = Object.keys(GENERATORS);
-  const plainTypes = allTypes.filter((t) => !GAME_TYPES.includes(t));
+  const plainTypes = allTypes.filter((t) => !GAME_TYPES.includes(t) && (!daily || startedBy(day)(t)));
   const gameTypes = daily ? gameTypesOn(day) : GAME_TYPES;
 
   const tryBand = (band, types) => {

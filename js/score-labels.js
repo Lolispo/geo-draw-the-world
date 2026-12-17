@@ -170,11 +170,13 @@ registerScoreMode({
 
 // ---------- Name Them All ----------
 
+const NAMES_WHOLE = { 'us-states': 'US states', 'china-provinces': 'Chinese provinces' };
+
 registerScoreMode({
   group: GROUPS.NAMES,
   match: (key) => {
-    const m = key.match(/^names-(.+)-([a-z])$/);
-    return m ? { label: `${titleFromSlug(m[1])} · ${m[2].toUpperCase()}` } : null;
+    const m = key.match(/^names-(.+)-([a-z]|all)$/);
+    return m ? { label: m[2] === 'all' ? (NAMES_WHOLE[m[1]] || titleFromSlug(m[1])) : `${titleFromSlug(m[1])} · ${m[2].toUpperCase()}` } : null;
   },
   format: (rec) => `${rec.score}/${rec.total}${rec.ms == null ? '' : ` in ${formatElapsed(rec.ms)}`}`,
 });

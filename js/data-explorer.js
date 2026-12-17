@@ -10,6 +10,10 @@ import { drawSilhouette, drawPixelGrid } from './silhouette.js';
 import { ExplorerMap } from './explorer-map.js';
 import { loadWorldOutlines } from './geo-data.js';
 import { flagUrl } from './flags.js';
+import { allows } from './dataset-games.js';
+import { loadBorders, markBorders } from './borders.js';
+import { valuesFor } from './dataset-values.js';
+import { renderGamesOverview } from './games-overview.js';
 import { loadEmblems, emblemUrl, emblemFile } from './emblems.js';
 import { loadHeritage, allSites, siteCard } from './heritage.js';
 import { loadRelations, hasTrade } from './relations.js';
@@ -53,6 +57,7 @@ const ABOUT_VIEWS = [
   { id: 'sources', label: '🔗 Sources' },
   { id: 'coverage', label: '📋 Coverage' },
   { id: 'native', label: '📜 Own words' },
+  { id: 'games', label: '🎮 Games' },
   { id: 'quiz', label: '❓ Quiz audit' },
 ];
 const VIEWS = [...EXPLORE_VIEWS, ...ABOUT_VIEWS];
@@ -68,6 +73,9 @@ const ORDERS = [
   { id: 'continent', label: 'By continent' },
   { id: 'random', label: 'Random' },
 ];
+
+// A country opened from here reads its figures with the Explorer's own territories setting.
+const openPanel = (code) => openCountryPanel(code, { territories: getExploreTerritories() });
 
 export class DataExplorer {
   constructor(containerEl, onFinish, onPlayDataset, onState = null) {
@@ -115,7 +123,7 @@ export class DataExplorer {
     await loadFlagColors();
     // The Coverage health strip asks cross-file questions, so it needs the files the
     // rank views never touch.
-    await Promise.all([loadAttributes(), loadElectricity(), loadEmblems(), loadHeritage(), loadRelations(), loadSources()]);
+    await Promise.all([loadAttributes(), loadElectricity(), loadEmblems(), loadHeritage(), loadRelations(), loadSources(), loadBorders()]);
     this._loaded = true;
   }
 
@@ -145,13 +153,13 @@ export class DataExplorer {
     c.innerHTML = '';
     // A wall of photographs wants the screen, and so does a five-column table of
     // sources with URLs in it.
-    c.classList.toggle('is-wide', this.view === 'heritage' || this.view === 'sources' || this.view === 'quiz' || this.view === 'native' || this.view === 'languages');
+    c.classList.toggle('is-wide', this.view === 'heritage' || this.view === 'sources' || this.view === 'games' || this.view === 'quiz' || this.view === 'native' || this.view === 'languages');
     c.appendChild(this._renderHeader());
     c.appendChild(this._renderControls());
     this._listEl = document.createElement('div');
     this._listEl.className = 'explore-list'
       + (this.view === 'coverage' ? ' is-coverage' : '')
-      + (this.view === 'sources' || this.view === 'quiz' || this.view === 'native' ? ' is-sources' : '')
+      + (this.view === 'sources' || this.view === 'games' || this.view === 'quiz' || this.view === 'native' ? ' is-sources' : '')
       + (this.view === 'languages' ? ' is-languages' : '')
       + (this.view === 'map' ? ' is-map' : '');
     c.appendChild(this._listEl);
@@ -172,6 +180,7 @@ export class DataExplorer {
   _renderBody() {
     if (this.view !== 'map') this._mapView = null;   // leaving the map forgets its zoom
     if (this.view === 'sources') this._renderSources();
+    else if (this.view === 'games') renderGamesOverview(this._listEl);
     else if (this.view === 'quiz') this._renderQuizAudit();
     else if (this.view === 'native') this._renderNative();
     else if (this.view === 'languages') this._renderLanguages();
@@ -277,7 +286,7 @@ export class DataExplorer {
     if (!this._world) this._world = await loadWorldOutlines();
     // A re-render replaces the canvas, so the map is rebuilt around the new one.
     const map = new ExplorerMap(canvas, {
-      onPick: (code) => openCountryPanel(code),
+      onPick: (code) => openPanel(code),
       formatValue,
       sovereignOf: (code) => this._sovereignOf(code),
     });
@@ -298,7 +307,7 @@ export class DataExplorer {
     };
 
     // Shaded = what the rankings would list: pool rules, plus the continent filter.
-    const scope = new Set(getEntries(this.datasetId, { continent: this.continent })
+    const scope = new Set(getEntries(this.datasetId, { continent: this.continent, ...this._pool() })
       .filter((e) => inCountryPool(e.code, this._pool())).map((e) => e.code));
     // Territories on means "show dependencies as themselves", and that cannot depend on
     // whether this particular metric has a row for them: World Bank reports most series
@@ -315,7 +324,7 @@ export class DataExplorer {
       ? new Set(getEntitiesList().filter((e) => e.continent === this.continent).map((e) => e.code))
       : null;
     map.setWorld(this._world).setMetric({
-      values: ds.values, format: ds.format, scope, frame, scale: this.bandScale,
+      values: valuesFor(ds, getExploreTerritories()), format: ds.format, scope, frame, scale: this.bandScale,
     });
     // Every control rebuilds the map, and throwing the reader's zoom away each time
     // made the territories toggle unusable while zoomed in (owner, 2026-10-11).
@@ -445,7 +454,7 @@ export class DataExplorer {
 
     // A list of third parties has no continent and no territories; nor does the quiz
     // audit, which checks the playing pool with territories off.
-    const pooled = this.view !== 'sources' && this.view !== 'quiz' && this.view !== 'native';
+    const pooled = this.view !== 'sources' && this.view !== 'games' && this.view !== 'quiz' && this.view !== 'native';
     if (pooled) {
       bar.appendChild(this._select(
         [{ id: '', label: 'All continents' }, ...getContinents().map((c) => ({ id: c, label: c }))],
@@ -495,7 +504,7 @@ export class DataExplorer {
         () => { setExploreTerritories(!getExploreTerritories()); this._render(); }));
     }
 
-    if (rankView) {
+    if (rankView && allows(this.datasetId, 'rank')) {
       const playBtn = document.createElement('button');
       playBtn.className = 'btn btn-accent explore-play';
       playBtn.textContent = 'Rank this →';
@@ -518,7 +527,7 @@ export class DataExplorer {
 
     const ds = getDataset(this.datasetId);
     const rows = this._ordered(
-      getEntries(this.datasetId, { continent: this.continent })
+      getEntries(this.datasetId, { continent: this.continent, ...this._pool() })
         .filter((e) => inCountryPool(e.code, this._pool())),
       (e) => e.value,
     );
@@ -566,10 +575,11 @@ export class DataExplorer {
       const val = document.createElement('span');
       val.className = 'explore-value';
       val.textContent = e.value == null ? '—' : formatValue(ds.format, e.value);
+      if (ds.id === 'borders') markBorders(val, e.code, getExploreTerritories());
 
       row.append(img, name, val);
-      row.title = `View ${e.name}`;
-      row.addEventListener('click', () => openCountryPanel(e.code));
+      if (ds.id !== 'borders') row.title = `View ${e.name}`;
+      row.addEventListener('click', () => openPanel(e.code));
       list.appendChild(row);
     });
   }
@@ -608,7 +618,7 @@ export class DataExplorer {
     const rows = this._ordered(
       getEntitiesList().filter((e) => inCountryPool(e, this._pool())
         && (!this.continent || e.continent === this.continent)),
-      (e) => ds?.values[e.code] ?? null,
+      (e) => (ds ? valuesFor(ds, getExploreTerritories())[e.code] : null) ?? null,
     );
 
     const missing = rows.filter((e) => e.hasGeometry === false).length;
@@ -635,7 +645,7 @@ export class DataExplorer {
       name.className = 'shape-tile-name';
       name.textContent = e.name;
       tile.append(this._outlineCanvas(e.code, GRID_THUMB_SIZE), name);
-      const open = () => openCountryPanel(e.code);
+      const open = () => openPanel(e.code);
       tile.addEventListener('click', open);
       tile.addEventListener('keydown', (ev) => {
         if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); }
@@ -849,7 +859,7 @@ export class DataExplorer {
     wall.className = 'whs-wall';
     for (const site of sites) {
       const tile = siteCard(site, { tile: true, flag: getEntity(site.code)?.name });
-      tile.addEventListener('click', () => openCountryPanel(site.code));
+      tile.addEventListener('click', () => openPanel(site.code));
       wall.appendChild(tile);
     }
     list.appendChild(wall);
@@ -956,7 +966,7 @@ export class DataExplorer {
       bar.append(fill);
       row.append(img, el('span', 'lang-country-name', getEntity(c.code)?.name || c.code), bar,
         el('span', 'lang-pct', `${c.pct}%`), el('span', 'lang-official', c.official || ''));
-      row.addEventListener('click', () => openCountryPanel(c.code));
+      row.addEventListener('click', () => openPanel(c.code));
       table.append(row);
     }
     detail.append(table);
@@ -975,7 +985,7 @@ export class DataExplorer {
           return d;
         };
         card.append(line(n.name.native, getEntity(c)?.name), line(n.city.native, n.city.en), line(n.person.native, n.person.en));
-        card.addEventListener('click', () => openCountryPanel(c));
+        card.addEventListener('click', () => openPanel(c));
         grid.append(card);
       }
       detail.append(grid);
@@ -1035,7 +1045,7 @@ export class DataExplorer {
       const lang = n.lang.replace(/_/g, '-');
       const tr = tbody.insertRow();
       tr.className = 'native-row';
-      tr.addEventListener('click', () => openCountryPanel(code));
+      tr.addEventListener('click', () => openPanel(code));
       two(tr.insertCell(), getEntity(code)?.name || code, n.lang, null, null);
       two(tr.insertCell(), n.name.native, null, lang,
         [n.thanks ? `“${n.thanks}”` : null,
@@ -1065,12 +1075,12 @@ export class DataExplorer {
   // state, so the count in the blurb is the thing to read.
   async _renderQuizAudit() {
     const list = this._listEl;
-    const [{ relations }, emblems, outlines, masks, native] = await Promise.all([
-      loadRelations(), loadEmblems(), loadWorldOutlines(), loadShapeMasks().catch(() => null), loadNative(),
+    const [{ relations }, emblems, outlines, masks, native, borders] = await Promise.all([
+      loadRelations(), loadEmblems(), loadWorldOutlines(), loadShapeMasks().catch(() => null), loadNative(), loadBorders(),
     ]);
     const { datasets, entities, attributes, flags } = getRawData();
     if (this._listEl !== list) return;   // re-rendered while those loaded
-    const raw = { datasets, entities, attributes, relations: relations || {}, emblems, flags, masks, native, geo: geoSummary(outlines) };
+    const raw = { datasets, entities, attributes, relations: relations || {}, emblems, flags, masks, native, borders, geo: geoSummary(outlines) };
     const rows = auditRows(raw, { seeds: 12 });
     const bad = rows.filter((r) => r.violation).length;
 
@@ -1272,7 +1282,7 @@ export class DataExplorer {
     const metrics = getMetricMeta();
     const shortLabel = {
       'gdp-nominal': 'GDP', 'population': 'Pop', 'gdp-per-capita': 'GDP/cap',
-      'land-area': 'Area', 'life-expectancy': 'Life', 'exports': 'Exp', 'urbanization': 'Urb',
+      'land-area': 'Area', 'life-expectancy': 'Life', 'exports': 'Exp', 'urbanization': 'Urb', 'borders': 'Borders',
     };
     // One description per column, so the header, the completeness maths and the cell all
     // read the same definition instead of three parallel lists drifting apart.
@@ -1411,7 +1421,7 @@ export class DataExplorer {
       if (e.type === 'aggregate') tr.classList.add('is-aggregate');
       tr.classList.add('is-clickable');
       tr.title = `View ${e.name}`;
-      tr.addEventListener('click', () => openCountryPanel(e.code));
+      tr.addEventListener('click', () => openPanel(e.code));
 
       const flagTd = document.createElement('td');
       const img = document.createElement('img');

@@ -1,0 +1,1435 @@
+{
+ "borders": {
+  "ad": {
+   "neighbours": [
+    "es",
+    "fr"
+   ]
+  },
+  "ae": {
+   "neighbours": [
+    "om",
+    "sa"
+   ]
+  },
+  "af": {
+   "neighbours": [
+    "cn",
+    "ir",
+    "pk",
+    "tj",
+    "tm",
+    "uz"
+   ]
+  },
+  "ag": {
+   "neighbours": []
+  },
+  "al": {
+   "neighbours": [
+    "gr",
+    "me",
+    "mk",
+    "xk"
+   ]
+  },
+  "am": {
+   "neighbours": [
+    "az",
+    "ge",
+    "ir",
+    "tr"
+   ]
+  },
+  "ao": {
+   "neighbours": [
+    "cd",
+    "cg",
+    "na",
+    "zm"
+   ]
+  },
+  "ar": {
+   "neighbours": [
+    "bo",
+    "br",
+    "cl",
+    "py",
+    "uy"
+   ]
+  },
+  "at": {
+   "neighbours": [
+    "ch",
+    "cz",
+    "de",
+    "hu",
+    "it",
+    "li",
+    "si",
+    "sk"
+   ]
+  },
+  "au": {
+   "neighbours": []
+  },
+  "az": {
+   "neighbours": [
+    "am",
+    "ge",
+    "ir",
+    "ru",
+    "tr"
+   ]
+  },
+  "ba": {
+   "neighbours": [
+    "hr",
+    "me",
+    "rs"
+   ]
+  },
+  "bb": {
+   "neighbours": []
+  },
+  "bd": {
+   "neighbours": [
+    "in",
+    "mm"
+   ]
+  },
+  "be": {
+   "neighbours": [
+    "de",
+    "fr",
+    "lu",
+    "nl"
+   ]
+  },
+  "bf": {
+   "neighbours": [
+    "bj",
+    "ci",
+    "gh",
+    "ml",
+    "ne",
+    "tg"
+   ]
+  },
+  "bg": {
+   "neighbours": [
+    "gr",
+    "mk",
+    "ro",
+    "rs",
+    "tr"
+   ]
+  },
+  "bh": {
+   "neighbours": []
+  },
+  "bi": {
+   "neighbours": [
+    "cd",
+    "rw",
+    "tz"
+   ]
+  },
+  "bj": {
+   "neighbours": [
+    "bf",
+    "ne",
+    "ng",
+    "tg"
+   ]
+  },
+  "bn": {
+   "neighbours": [
+    "my"
+   ]
+  },
+  "bo": {
+   "neighbours": [
+    "ar",
+    "br",
+    "cl",
+    "pe",
+    "py"
+   ]
+  },
+  "br": {
+   "neighbours": [
+    "ar",
+    "bo",
+    "co",
+    "fr",
+    "gy",
+    "pe",
+    "py",
+    "sr",
+    "uy",
+    "ve"
+   ],
+   "via": {
+    "fr": "French Guiana"
+   }
+  },
+  "bs": {
+   "neighbours": []
+  },
+  "bt": {
+   "neighbours": [
+    "cn",
+    "in"
+   ]
+  },
+  "bw": {
+   "neighbours": [
+    "na",
+    "za",
+    "zm",
+    "zw"
+   ]
+  },
+  "by": {
+   "neighbours": [
+    "lt",
+    "lv",
+    "pl",
+    "ru",
+    "ua"
+   ]
+  },
+  "bz": {
+   "neighbours": [
+    "gt",
+    "mx"
+   ]
+  },
+  "ca": {
+   "neighbours": [
+    "dk",
+    "us"
+   ],
+   "via": {
+    "dk": "Greenland (Hans Island)"
+   }
+  },
+  "cd": {
+   "neighbours": [
+    "ao",
+    "bi",
+    "cf",
+    "cg",
+    "rw",
+    "ss",
+    "tz",
+    "ug",
+    "zm"
+   ]
+  },
+  "cf": {
+   "neighbours": [
+    "cd",
+    "cg",
+    "cm",
+    "sd",
+    "ss",
+    "td"
+   ]
+  },
+  "cg": {
+   "neighbours": [
+    "ao",
+    "cd",
+    "cf",
+    "cm",
+    "ga"
+   ]
+  },
+  "ch": {
+   "neighbours": [
+    "at",
+    "de",
+    "fr",
+    "it",
+    "li"
+   ]
+  },
+  "ci": {
+   "neighbours": [
+    "bf",
+    "gh",
+    "gn",
+    "lr",
+    "ml"
+   ]
+  },
+  "cl": {
+   "neighbours": [
+    "ar",
+    "bo",
+    "pe"
+   ]
+  },
+  "cm": {
+   "neighbours": [
+    "cf",
+    "cg",
+    "ga",
+    "gq",
+    "ng",
+    "td"
+   ]
+  },
+  "cn": {
+   "neighbours": [
+    "af",
+    "bt",
+    "in",
+    "kg",
+    "kp",
+    "kz",
+    "la",
+    "mm",
+    "mn",
+    "np",
+    "pk",
+    "ru",
+    "tj",
+    "vn"
+   ]
+  },
+  "co": {
+   "neighbours": [
+    "br",
+    "ec",
+    "pa",
+    "pe",
+    "ve"
+   ]
+  },
+  "cr": {
+   "neighbours": [
+    "ni",
+    "pa"
+   ]
+  },
+  "cu": {
+   "neighbours": []
+  },
+  "cv": {
+   "neighbours": []
+  },
+  "cy": {
+   "neighbours": []
+  },
+  "cz": {
+   "neighbours": [
+    "at",
+    "de",
+    "pl",
+    "sk"
+   ]
+  },
+  "de": {
+   "neighbours": [
+    "at",
+    "be",
+    "ch",
+    "cz",
+    "dk",
+    "fr",
+    "lu",
+    "nl",
+    "pl"
+   ]
+  },
+  "dj": {
+   "neighbours": [
+    "er",
+    "et",
+    "so"
+   ]
+  },
+  "dk": {
+   "neighbours": [
+    "ca",
+    "de"
+   ],
+   "via": {
+    "ca": "Greenland (Hans Island)"
+   }
+  },
+  "dm": {
+   "neighbours": []
+  },
+  "do": {
+   "neighbours": [
+    "ht"
+   ]
+  },
+  "dz": {
+   "neighbours": [
+    "eh",
+    "ly",
+    "ma",
+    "ml",
+    "mr",
+    "ne",
+    "tn"
+   ]
+  },
+  "ec": {
+   "neighbours": [
+    "co",
+    "pe"
+   ]
+  },
+  "ee": {
+   "neighbours": [
+    "lv",
+    "ru"
+   ]
+  },
+  "eg": {
+   "neighbours": [
+    "il",
+    "ly",
+    "ps",
+    "sd"
+   ]
+  },
+  "eh": {
+   "neighbours": [
+    "dz",
+    "ma",
+    "mr"
+   ]
+  },
+  "er": {
+   "neighbours": [
+    "dj",
+    "et",
+    "sd"
+   ]
+  },
+  "es": {
+   "neighbours": [
+    "ad",
+    "fr",
+    "gb",
+    "ma",
+    "pt"
+   ],
+   "via": {
+    "ma": "Ceuta and Melilla",
+    "gb": "Gibraltar"
+   }
+  },
+  "et": {
+   "neighbours": [
+    "dj",
+    "er",
+    "ke",
+    "sd",
+    "so",
+    "ss"
+   ]
+  },
+  "fi": {
+   "neighbours": [
+    "no",
+    "ru",
+    "se"
+   ]
+  },
+  "fj": {
+   "neighbours": []
+  },
+  "fm": {
+   "neighbours": []
+  },
+  "fr": {
+   "neighbours": [
+    "ad",
+    "be",
+    "br",
+    "ch",
+    "de",
+    "es",
+    "it",
+    "lu",
+    "mc",
+    "nl",
+    "sr"
+   ],
+   "via": {
+    "br": "French Guiana",
+    "sr": "French Guiana",
+    "nl": "the island of Saint Martin"
+   }
+  },
+  "ga": {
+   "neighbours": [
+    "cg",
+    "cm",
+    "gq"
+   ]
+  },
+  "gb": {
+   "neighbours": [
+    "es",
+    "ie"
+   ],
+   "via": {
+    "es": "Gibraltar"
+   }
+  },
+  "gd": {
+   "neighbours": []
+  },
+  "ge": {
+   "neighbours": [
+    "am",
+    "az",
+    "ru",
+    "tr"
+   ]
+  },
+  "gh": {
+   "neighbours": [
+    "bf",
+    "ci",
+    "tg"
+   ]
+  },
+  "gm": {
+   "neighbours": [
+    "sn"
+   ]
+  },
+  "gn": {
+   "neighbours": [
+    "ci",
+    "gw",
+    "lr",
+    "ml",
+    "sl",
+    "sn"
+   ]
+  },
+  "gq": {
+   "neighbours": [
+    "cm",
+    "ga"
+   ]
+  },
+  "gr": {
+   "neighbours": [
+    "al",
+    "bg",
+    "mk",
+    "tr"
+   ]
+  },
+  "gt": {
+   "neighbours": [
+    "bz",
+    "hn",
+    "mx",
+    "sv"
+   ]
+  },
+  "gw": {
+   "neighbours": [
+    "gn",
+    "sn"
+   ]
+  },
+  "gy": {
+   "neighbours": [
+    "br",
+    "sr",
+    "ve"
+   ]
+  },
+  "hn": {
+   "neighbours": [
+    "gt",
+    "ni",
+    "sv"
+   ]
+  },
+  "hr": {
+   "neighbours": [
+    "ba",
+    "hu",
+    "me",
+    "rs",
+    "si"
+   ]
+  },
+  "ht": {
+   "neighbours": [
+    "do"
+   ]
+  },
+  "hu": {
+   "neighbours": [
+    "at",
+    "hr",
+    "ro",
+    "rs",
+    "si",
+    "sk",
+    "ua"
+   ]
+  },
+  "id": {
+   "neighbours": [
+    "my",
+    "pg",
+    "tl"
+   ]
+  },
+  "ie": {
+   "neighbours": [
+    "gb"
+   ]
+  },
+  "il": {
+   "neighbours": [
+    "eg",
+    "jo",
+    "lb",
+    "ps",
+    "sy"
+   ]
+  },
+  "in": {
+   "neighbours": [
+    "bd",
+    "bt",
+    "cn",
+    "mm",
+    "np",
+    "pk"
+   ]
+  },
+  "iq": {
+   "neighbours": [
+    "ir",
+    "jo",
+    "kw",
+    "sa",
+    "sy",
+    "tr"
+   ]
+  },
+  "ir": {
+   "neighbours": [
+    "af",
+    "am",
+    "az",
+    "iq",
+    "pk",
+    "tm",
+    "tr"
+   ]
+  },
+  "is": {
+   "neighbours": []
+  },
+  "it": {
+   "neighbours": [
+    "at",
+    "ch",
+    "fr",
+    "si",
+    "sm",
+    "va"
+   ]
+  },
+  "jm": {
+   "neighbours": []
+  },
+  "jo": {
+   "neighbours": [
+    "il",
+    "iq",
+    "ps",
+    "sa",
+    "sy"
+   ]
+  },
+  "jp": {
+   "neighbours": []
+  },
+  "ke": {
+   "neighbours": [
+    "et",
+    "so",
+    "ss",
+    "tz",
+    "ug"
+   ]
+  },
+  "kg": {
+   "neighbours": [
+    "cn",
+    "kz",
+    "tj",
+    "uz"
+   ]
+  },
+  "kh": {
+   "neighbours": [
+    "la",
+    "th",
+    "vn"
+   ]
+  },
+  "ki": {
+   "neighbours": []
+  },
+  "km": {
+   "neighbours": []
+  },
+  "kn": {
+   "neighbours": []
+  },
+  "kp": {
+   "neighbours": [
+    "cn",
+    "kr",
+    "ru"
+   ]
+  },
+  "kr": {
+   "neighbours": [
+    "kp"
+   ]
+  },
+  "kw": {
+   "neighbours": [
+    "iq",
+    "sa"
+   ]
+  },
+  "kz": {
+   "neighbours": [
+    "cn",
+    "kg",
+    "ru",
+    "tm",
+    "uz"
+   ]
+  },
+  "la": {
+   "neighbours": [
+    "cn",
+    "kh",
+    "mm",
+    "th",
+    "vn"
+   ]
+  },
+  "lb": {
+   "neighbours": [
+    "il",
+    "sy"
+   ]
+  },
+  "lc": {
+   "neighbours": []
+  },
+  "li": {
+   "neighbours": [
+    "at",
+    "ch"
+   ]
+  },
+  "lk": {
+   "neighbours": []
+  },
+  "lr": {
+   "neighbours": [
+    "ci",
+    "gn",
+    "sl"
+   ]
+  },
+  "ls": {
+   "neighbours": [
+    "za"
+   ]
+  },
+  "lt": {
+   "neighbours": [
+    "by",
+    "lv",
+    "pl",
+    "ru"
+   ]
+  },
+  "lu": {
+   "neighbours": [
+    "be",
+    "de",
+    "fr"
+   ]
+  },
+  "lv": {
+   "neighbours": [
+    "by",
+    "ee",
+    "lt",
+    "ru"
+   ]
+  },
+  "ly": {
+   "neighbours": [
+    "dz",
+    "eg",
+    "ne",
+    "sd",
+    "td",
+    "tn"
+   ]
+  },
+  "ma": {
+   "neighbours": [
+    "dz",
+    "eh",
+    "es"
+   ],
+   "via": {
+    "es": "Ceuta and Melilla"
+   }
+  },
+  "mc": {
+   "neighbours": [
+    "fr"
+   ]
+  },
+  "md": {
+   "neighbours": [
+    "ro",
+    "ua"
+   ]
+  },
+  "me": {
+   "neighbours": [
+    "al",
+    "ba",
+    "hr",
+    "rs",
+    "xk"
+   ]
+  },
+  "mg": {
+   "neighbours": []
+  },
+  "mh": {
+   "neighbours": []
+  },
+  "mk": {
+   "neighbours": [
+    "al",
+    "bg",
+    "gr",
+    "rs",
+    "xk"
+   ]
+  },
+  "ml": {
+   "neighbours": [
+    "bf",
+    "ci",
+    "dz",
+    "gn",
+    "mr",
+    "ne",
+    "sn"
+   ]
+  },
+  "mm": {
+   "neighbours": [
+    "bd",
+    "cn",
+    "in",
+    "la",
+    "th"
+   ]
+  },
+  "mn": {
+   "neighbours": [
+    "cn",
+    "ru"
+   ]
+  },
+  "mr": {
+   "neighbours": [
+    "dz",
+    "eh",
+    "ml",
+    "sn"
+   ]
+  },
+  "mt": {
+   "neighbours": []
+  },
+  "mu": {
+   "neighbours": []
+  },
+  "mv": {
+   "neighbours": []
+  },
+  "mw": {
+   "neighbours": [
+    "mz",
+    "tz",
+    "zm"
+   ]
+  },
+  "mx": {
+   "neighbours": [
+    "bz",
+    "gt",
+    "us"
+   ]
+  },
+  "my": {
+   "neighbours": [
+    "bn",
+    "id",
+    "th"
+   ]
+  },
+  "mz": {
+   "neighbours": [
+    "mw",
+    "sz",
+    "tz",
+    "za",
+    "zm",
+    "zw"
+   ]
+  },
+  "na": {
+   "neighbours": [
+    "ao",
+    "bw",
+    "za",
+    "zm"
+   ]
+  },
+  "ne": {
+   "neighbours": [
+    "bf",
+    "bj",
+    "dz",
+    "ly",
+    "ml",
+    "ng",
+    "td"
+   ]
+  },
+  "ng": {
+   "neighbours": [
+    "bj",
+    "cm",
+    "ne",
+    "td"
+   ]
+  },
+  "ni": {
+   "neighbours": [
+    "cr",
+    "hn"
+   ]
+  },
+  "nl": {
+   "neighbours": [
+    "be",
+    "de",
+    "fr"
+   ],
+   "via": {
+    "fr": "the island of Saint Martin"
+   }
+  },
+  "no": {
+   "neighbours": [
+    "fi",
+    "ru",
+    "se"
+   ]
+  },
+  "np": {
+   "neighbours": [
+    "cn",
+    "in"
+   ]
+  },
+  "nr": {
+   "neighbours": []
+  },
+  "nz": {
+   "neighbours": []
+  },
+  "om": {
+   "neighbours": [
+    "ae",
+    "sa",
+    "ye"
+   ]
+  },
+  "pa": {
+   "neighbours": [
+    "co",
+    "cr"
+   ]
+  },
+  "pe": {
+   "neighbours": [
+    "bo",
+    "br",
+    "cl",
+    "co",
+    "ec"
+   ]
+  },
+  "pg": {
+   "neighbours": [
+    "id"
+   ]
+  },
+  "ph": {
+   "neighbours": []
+  },
+  "pk": {
+   "neighbours": [
+    "af",
+    "cn",
+    "in",
+    "ir"
+   ]
+  },
+  "pl": {
+   "neighbours": [
+    "by",
+    "cz",
+    "de",
+    "lt",
+    "ru",
+    "sk",
+    "ua"
+   ]
+  },
+  "ps": {
+   "neighbours": [
+    "eg",
+    "il",
+    "jo"
+   ]
+  },
+  "pt": {
+   "neighbours": [
+    "es"
+   ]
+  },
+  "pw": {
+   "neighbours": []
+  },
+  "py": {
+   "neighbours": [
+    "ar",
+    "bo",
+    "br"
+   ]
+  },
+  "qa": {
+   "neighbours": [
+    "sa"
+   ]
+  },
+  "ro": {
+   "neighbours": [
+    "bg",
+    "hu",
+    "md",
+    "rs",
+    "ua"
+   ]
+  },
+  "rs": {
+   "neighbours": [
+    "ba",
+    "bg",
+    "hr",
+    "hu",
+    "me",
+    "mk",
+    "ro",
+    "xk"
+   ]
+  },
+  "ru": {
+   "neighbours": [
+    "az",
+    "by",
+    "cn",
+    "ee",
+    "fi",
+    "ge",
+    "kp",
+    "kz",
+    "lt",
+    "lv",
+    "mn",
+    "no",
+    "pl",
+    "ua"
+   ]
+  },
+  "rw": {
+   "neighbours": [
+    "bi",
+    "cd",
+    "tz",
+    "ug"
+   ]
+  },
+  "sa": {
+   "neighbours": [
+    "ae",
+    "iq",
+    "jo",
+    "kw",
+    "om",
+    "qa",
+    "ye"
+   ]
+  },
+  "sb": {
+   "neighbours": []
+  },
+  "sc": {
+   "neighbours": []
+  },
+  "sd": {
+   "neighbours": [
+    "cf",
+    "eg",
+    "er",
+    "et",
+    "ly",
+    "ss",
+    "td"
+   ]
+  },
+  "se": {
+   "neighbours": [
+    "fi",
+    "no"
+   ]
+  },
+  "sg": {
+   "neighbours": []
+  },
+  "si": {
+   "neighbours": [
+    "at",
+    "hr",
+    "hu",
+    "it"
+   ]
+  },
+  "sk": {
+   "neighbours": [
+    "at",
+    "cz",
+    "hu",
+    "pl",
+    "ua"
+   ]
+  },
+  "sl": {
+   "neighbours": [
+    "gn",
+    "lr"
+   ]
+  },
+  "sm": {
+   "neighbours": [
+    "it"
+   ]
+  },
+  "sn": {
+   "neighbours": [
+    "gm",
+    "gn",
+    "gw",
+    "ml",
+    "mr"
+   ]
+  },
+  "so": {
+   "neighbours": [
+    "dj",
+    "et",
+    "ke"
+   ]
+  },
+  "sr": {
+   "neighbours": [
+    "br",
+    "fr",
+    "gy"
+   ],
+   "via": {
+    "fr": "French Guiana"
+   }
+  },
+  "ss": {
+   "neighbours": [
+    "cd",
+    "cf",
+    "et",
+    "ke",
+    "sd",
+    "ug"
+   ]
+  },
+  "st": {
+   "neighbours": []
+  },
+  "sv": {
+   "neighbours": [
+    "gt",
+    "hn"
+   ]
+  },
+  "sy": {
+   "neighbours": [
+    "il",
+    "iq",
+    "jo",
+    "lb",
+    "tr"
+   ]
+  },
+  "sz": {
+   "neighbours": [
+    "mz",
+    "za"
+   ]
+  },
+  "td": {
+   "neighbours": [
+    "cf",
+    "cm",
+    "ly",
+    "ne",
+    "ng",
+    "sd"
+   ]
+  },
+  "tg": {
+   "neighbours": [
+    "bf",
+    "bj",
+    "gh"
+   ]
+  },
+  "th": {
+   "neighbours": [
+    "kh",
+    "la",
+    "mm",
+    "my"
+   ]
+  },
+  "tj": {
+   "neighbours": [
+    "af",
+    "cn",
+    "kg",
+    "uz"
+   ]
+  },
+  "tl": {
+   "neighbours": [
+    "id"
+   ]
+  },
+  "tm": {
+   "neighbours": [
+    "af",
+    "ir",
+    "kz",
+    "uz"
+   ]
+  },
+  "tn": {
+   "neighbours": [
+    "dz",
+    "ly"
+   ]
+  },
+  "to": {
+   "neighbours": []
+  },
+  "tr": {
+   "neighbours": [
+    "am",
+    "az",
+    "bg",
+    "ge",
+    "gr",
+    "iq",
+    "ir",
+    "sy"
+   ]
+  },
+  "tt": {
+   "neighbours": []
+  },
+  "tv": {
+   "neighbours": []
+  },
+  "tw": {
+   "neighbours": []
+  },
+  "tz": {
+   "neighbours": [
+    "bi",
+    "cd",
+    "ke",
+    "mw",
+    "mz",
+    "rw",
+    "ug",
+    "zm"
+   ]
+  },
+  "ua": {
+   "neighbours": [
+    "by",
+    "hu",
+    "md",
+    "pl",
+    "ro",
+    "ru",
+    "sk"
+   ]
+  },
+  "ug": {
+   "neighbours": [
+    "cd",
+    "ke",
+    "rw",
+    "ss",
+    "tz"
+   ]
+  },
+  "us": {
+   "neighbours": [
+    "ca",
+    "mx"
+   ]
+  },
+  "uy": {
+   "neighbours": [
+    "ar",
+    "br"
+   ]
+  },
+  "uz": {
+   "neighbours": [
+    "af",
+    "kg",
+    "kz",
+    "tj",
+    "tm"
+   ]
+  },
+  "va": {
+   "neighbours": [
+    "it"
+   ]
+  },
+  "vc": {
+   "neighbours": []
+  },
+  "ve": {
+   "neighbours": [
+    "br",
+    "co",
+    "gy"
+   ]
+  },
+  "vn": {
+   "neighbours": [
+    "cn",
+    "kh",
+    "la"
+   ]
+  },
+  "vu": {
+   "neighbours": []
+  },
+  "ws": {
+   "neighbours": []
+  },
+  "xk": {
+   "neighbours": [
+    "al",
+    "me",
+    "mk",
+    "rs"
+   ]
+  },
+  "ye": {
+   "neighbours": [
+    "om",
+    "sa"
+   ]
+  },
+  "za": {
+   "neighbours": [
+    "bw",
+    "ls",
+    "mz",
+    "na",
+    "sz",
+    "zw"
+   ]
+  },
+  "zm": {
+   "neighbours": [
+    "ao",
+    "bw",
+    "cd",
+    "mw",
+    "mz",
+    "na",
+    "tz",
+    "zw"
+   ]
+  },
+  "zw": {
+   "neighbours": [
+    "bw",
+    "mz",
+    "za",
+    "zm"
+   ]
+  }
+ },
+ "provenance": {
+  "*": "CIA World Factbook (public domain)"
+ }
+}

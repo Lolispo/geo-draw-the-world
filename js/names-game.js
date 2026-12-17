@@ -1,4 +1,5 @@
-// Name Them All: type every country (or capital) that starts with one letter.
+// Name Them All: type every country (or capital) that starts with one letter, or a whole
+// short set (US states, Chinese provinces) on one board.
 
 import { loadEntities, loadAttributes, loadAliases, getAliases } from './datasets.js';
 import { getIncludeTerritories } from './settings.js';
@@ -8,11 +9,12 @@ import { getHighScore, saveScore } from './high-scores.js';
 import { playClick, playPlace, playSkip, playScoreReveal } from './sounds.js';
 import {
   LETTERS, MIN_PLAYABLE, buildCountrySet, buildCapitalSet, letterCounts, board,
-  slotPattern, matchTyped, formatElapsed, entryContinents,
+  slotPattern, matchTyped, formatElapsed, entryContinents, fromList,
 } from './names-sets.js';
+import { US_STATES, CN_PROVINCES } from './names-regions.js';
 
 // A set only has to say what it is called and how to build its entries; a new one is a
-// data file and a line here.
+// data file and a line here. `whole` puts the set on one board instead of one per letter.
 export const NAME_SETS = [
   {
     id: 'countries', label: 'Countries', noun: 'countries',
@@ -27,10 +29,14 @@ export const NAME_SETS = [
     load: async () => { await Promise.all([loadEntities(), loadAttributes()]); },
     build: ({ entities, attributes, territories }) => buildCapitalSet(entities, attributes, { territories }),
   },
+  { id: 'us-states', label: 'US states', noun: 'US states', whole: true, build: () => fromList(US_STATES) },
+  { id: 'china-provinces', label: 'Chinese provinces', noun: 'Chinese provinces', whole: true, build: () => fromList(CN_PROVINCES),
+    note: 'Provinces, autonomous regions, municipalities, Hong Kong and Macau. Pinyin or characters both count.' },
 ];
 
 const setById = (id) => NAME_SETS.find((s) => s.id === id) || null;
-export const scoreKey = (setId, letter) => `names-${setId}-${letter.toLowerCase()}`;
+const WHOLE = 'all';   // the letter's place in the score key and the URL
+export const scoreKey = (setId, letter) => `names-${setId}-${letter ? letter.toLowerCase() : WHOLE}`;
 
 // Long enough to finish "Nigeria" after "Niger", short enough that a player who meant
 // Niger is not left wondering whether it counted.
@@ -49,7 +55,7 @@ export class NamesGame {
   }
 
   async loadData() {
-    await Promise.all(NAME_SETS.map((s) => s.load()));
+    await Promise.all(NAME_SETS.map((s) => s.load?.()));
     this._entities = await loadEntities();
     this._attributes = await loadAttributes();
   }
@@ -84,7 +90,10 @@ export class NamesGame {
 
     const intro = document.createElement('p');
     intro.className = 'names-intro';
-    intro.textContent = 'Pick a letter and type every one that starts with it. No clock to beat — your time breaks ties.';
+    const set = setById(this.setId);
+    intro.textContent = set.whole
+      ? `Type all ${entries.length} ${set.noun}, in any order. No clock to beat — your time breaks ties.`
+      : 'Pick a letter and type every one that starts with it. No clock to beat — your time breaks ties.';
     wrap.appendChild(intro);
 
     const tabs = document.createElement('div');
@@ -99,8 +108,14 @@ export class NamesGame {
       b.addEventListener('click', () => { if (s.id !== this.setId) { playClick(); this.showPicker(s.id); } });
       tabs.appendChild(b);
     }
-    tabs.appendChild(territoriesToggle({ onChange: () => this.showPicker(this.setId) }));
+    if (!set.whole) tabs.appendChild(territoriesToggle({ onChange: () => this.showPicker(this.setId) }));
     wrap.appendChild(tabs);
+
+    if (set.whole) {
+      wrap.appendChild(this._wholeStart(set, entries.length));
+      c.appendChild(wrap);
+      return;
+    }
 
     const grid = document.createElement('div');
     grid.className = 'names-grid';
@@ -145,18 +160,34 @@ export class NamesGame {
     c.appendChild(wrap);
   }
 
+  _wholeStart(set, total) {
+    const box = document.createElement('div');
+    box.className = 'names-whole';
+    const go = document.createElement('button');
+    go.className = 'btn btn-accent names-roll';
+    go.textContent = `Start · ${total} ${set.noun}`;
+    go.addEventListener('click', () => { playClick(); this.start(set.id, WHOLE); });
+    box.appendChild(go);
+    const hs = getHighScore(scoreKey(set.id));
+    const lines = [hs && `Best: ${hs.score}/${hs.total}${hs.ms != null ? ` in ${formatElapsed(hs.ms)}` : ''}`, set.note];
+    for (const text of lines.filter(Boolean)) {
+      box.appendChild(Object.assign(document.createElement('p'), { className: 'names-note', textContent: text }));
+    }
+    return box;
+  }
+
   // Returns false when the letter cannot be played, so the caller can fall back to the
   // picker rather than an empty board.
   start(setId, letter) {
     const set = setById(setId);
-    const L = String(letter || '').toUpperCase();
-    if (!set || !LETTERS.includes(L)) { this.showPicker(set ? setId : 'countries'); return false; }
+    const L = set?.whole ? null : String(letter || '').toUpperCase();
+    if (!set || (L !== null && !LETTERS.includes(L))) { this.showPicker(set ? setId : 'countries'); return false; }
     const entries = board(this._entries(setId), L);
     if (entries.length < MIN_PLAYABLE) { this.showPicker(setId); return false; }
 
     this._stop();
     this.setId = setId;
-    this.onRoute(['names', setId, L.toLowerCase()]);
+    this.onRoute(['names', setId, L ? L.toLowerCase() : WHOLE]);
     this.round = {
       set, letter: L, entries, found: new Set(), startedAt: Date.now(), endedAt: null, gaveUp: false, hinted: false,
     };
@@ -172,7 +203,7 @@ export class NamesGame {
     const wrap = document.createElement('div');
     wrap.className = 'names-round';
 
-    wrap.appendChild(gameHeader({ back: { label: 'Letters', onClick: () => this.showPicker(r.set.id) }, title: `${r.set.label} · ${r.letter}` }));
+    wrap.appendChild(gameHeader({ back: { label: r.letter ? 'Letters' : 'Name Them All', onClick: () => this.showPicker(r.set.id) }, title: r.letter ? `${r.set.label} · ${r.letter}` : r.set.label }));
 
     const bar = document.createElement('div');
     bar.className = 'names-bar';
@@ -189,7 +220,7 @@ export class NamesGame {
     hint.textContent = '🌍 Continents';
     hint.addEventListener('click', () => this._toggleContinents());
     this._hintBtn = hint;
-    stats.append(this._countEl, hint, this._clockEl);
+    stats.append(this._countEl, ...(r.set.whole ? [] : [hint]), this._clockEl);
 
     const input = document.createElement('input');
     input.className = 'names-input';
@@ -198,9 +229,16 @@ export class NamesGame {
     input.autocapitalize = 'words';
     input.spellcheck = false;
     input.setAttribute('autocorrect', 'off');
-    input.setAttribute('aria-label', `Type ${r.set.noun} starting with ${r.letter}`);
-    input.placeholder = `Type ${r.set.noun} starting with ${r.letter}…`;
+    const ask = r.letter ? `Type ${r.set.noun} starting with ${r.letter}` : `Type ${r.set.noun}`;
+    input.setAttribute('aria-label', ask);
+    input.placeholder = `${ask}…`;
     input.addEventListener('input', () => this._onType(false));
+    // A Chinese keyboard matches on the pinyin while composing, then still commits its
+    // characters into the emptied box.
+    input.addEventListener('compositionend', () => {
+      const { match } = matchTyped(r.entries.filter((e) => r.found.has(e.name)), new Set(), input.value);
+      if (match && /\p{Script=Han}/u.test(input.value)) input.value = '';
+    });
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); this._onType(true); }
     });
@@ -228,10 +266,10 @@ export class NamesGame {
     const again = document.createElement('button');
     again.className = 'btn btn-accent';
     again.textContent = 'Play again';
-    again.addEventListener('click', () => { playClick(); this.start(r.set.id, r.letter); });
+    again.addEventListener('click', () => { playClick(); this.start(r.set.id, r.letter || WHOLE); });
     const other = document.createElement('button');
     other.className = 'btn btn-tool';
-    other.textContent = 'Another letter';
+    other.textContent = r.letter ? 'Another letter' : 'Other sets';
     other.addEventListener('click', () => { playClick(); this.showPicker(r.set.id); });
     actions.append(again, other);
 
@@ -247,10 +285,16 @@ export class NamesGame {
     list.className = 'names-board';
     list.style.setProperty('--names-len', String(Math.max(...r.entries.map((e) => e.name.length))));
     this._slots = new Map();
+    list.classList.toggle('has-native', r.entries.some((e) => e.native));
+    let group = null;
     for (const e of r.entries) {
+      if (!r.letter && e.letter !== group) {
+        group = e.letter;
+        list.appendChild(Object.assign(document.createElement('li'), { className: 'names-head', textContent: group }));
+      }
       const li = document.createElement('li');
       li.className = 'names-entry';
-      li.setAttribute('aria-label', `${e.name.length} characters, starts with ${r.letter}`);
+      li.setAttribute('aria-label', `${e.name.length} characters, starts with ${e.letter}`);
       let word = document.createElement('span');
       word.className = 'names-word';
       li.appendChild(word);
@@ -266,6 +310,12 @@ export class NamesGame {
         s.dataset.ch = cell.ch;
         if (cell.kind !== 'blank') s.textContent = cell.ch;
         word.appendChild(s);
+      }
+      if (e.native) {
+        // Its room is held from the start, so finding one moves nothing.
+        const nat = Object.assign(document.createElement('span'), { className: 'names-native', lang: 'zh-Hans' });
+        nat.dataset.text = e.native;
+        li.appendChild(nat);
       }
       const cont = document.createElement('span');
       cont.className = 'names-cont';
@@ -328,6 +378,8 @@ export class NamesGame {
     if (!li) return;
     li.classList.add(`is-${cls}`);
     for (const s of li.querySelectorAll('.names-cell.is-blank')) s.textContent = s.dataset.ch;
+    const nat = li.querySelector('.names-native');
+    if (nat) nat.textContent = nat.dataset.text;
     if (cls === 'found') {
       li.classList.add('just-found');
       setTimeout(() => li.classList.remove('just-found'), 60);
@@ -356,7 +408,7 @@ export class NamesGame {
     const bestText = r.hinted
       ? 'With continents shown, so not counted.'
       : best
-        ? (prev ? 'New best!' : 'First score on this letter.')
+        ? (prev ? 'New best!' : `First score on this ${r.letter ? 'letter' : 'board'}.`)
         : `Best ${prev.score}/${prev.total}${prev.ms != null ? ` in ${formatElapsed(prev.ms)}` : ''}.`;
     this._msgEl.textContent = r.found.size === total
       ? `All ${total}! ${bestText}`

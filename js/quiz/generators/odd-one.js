@@ -1,11 +1,11 @@
 import { pick, sample, shuffle } from '../rng.js';
 import { PHRASES } from '../phrases.js';
-import { comparableDatasets, entries, figure, fmt, printsDistinct, ratioIn } from './common.js';
+import { datasetsFor, entries, figure, fmt, printsDistinct, ratioIn } from './common.js';
 
 // "Which of these four has the most/least X?" — the answer and its closest rival are
 // chosen to hit the band, the other two sit further away.
 export function generate(rng, band, qd, { maxFam } = {}) {
-  const ds = pick(rng, comparableDatasets(qd));
+  const ds = pick(rng, datasetsFor(qd, 'odd-one'));
   const most = rng() < 0.6;
   const list = entries(qd, ds.id, maxFam);
   if (list.length < 4) return null;

@@ -20,6 +20,7 @@ import * as insert from './insert.js';
 import * as topPick from './top-pick.js';
 import * as flagPie from './flag-pie.js';
 import * as native from './native.js';
+import * as neighbour from './neighbour.js';
 
 export const GENERATORS = {
   bigger: bigger.generate,
@@ -44,4 +45,5 @@ export const GENERATORS = {
   'top-pick': topPick.generate,
   'flag-pie': flagPie.generate,
   native: native.generate,
+  neighbour: neighbour.generate,
 };

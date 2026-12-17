@@ -1,12 +1,8 @@
 import { formatValue } from '../../datasets.js';
-import { PHRASES } from '../phrases.js';
 import { RATIO_RANGE } from '../bands.js';
 
-// Datasets a comparison may use: phrased, and higher-is-more (independence year is not).
-export function comparableDatasets(qd, { summable = false } = {}) {
-  return qd.datasets().filter((d) => PHRASES[d.id] && d.higherFirst !== false
-    && (!summable || (d.summable === true && PHRASES[d.id].together)));
-}
+// Datasets this question type may use in this round (js/dataset-games.js).
+export const datasetsFor = (qd, game) => qd.datasets().filter((d) => qd.allows(d.id, game));
 
 // Pool values for a dataset with zeros dropped (a ratio against 0 means nothing), and
 // optionally only familiar countries.

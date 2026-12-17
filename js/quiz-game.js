@@ -13,9 +13,11 @@ import { loadWorldOutlines } from './geo-data.js';
 import { loadEmblems, emblemUrl } from './emblems.js';
 import { loadNative } from './native-data.js';
 import { flagUrl } from './flags.js';
+import { loadBorders, markBorders } from './borders.js';
 import { geoSummary } from './quiz/geo.js';
 import { playPlace, playSkip, playScoreReveal } from './sounds.js';
 import { buildRound, buildTypeRound } from './quiz/round.js';
+import { openCountryPanel, isCountryPanelOpen } from './country-panel.js';
 import { PACKS, packLevel, packPool, packScoreKey, packTitle, packLevelLabel, packRoundCfg, packTally, SPOT_ON } from './quiz/packs.js';
 import { CONTROLS } from './quiz/controls/index.js';
 import { gapLabel } from './quiz/audit.js';
@@ -61,26 +63,67 @@ export class QuizGame {
     this.raw = null;
     this._keyHandler = null;
     document.addEventListener('keydown', (e) => this._key(e));
+    // Capturing, so the press that answers a question is seen as still unanswered here.
+    container.addEventListener('click', (e) => this._openPressed(e), true);
   }
 
   async loadData() {
     if (this.raw) return;
-    const [datasets, entities, attributes, relations, emblems, outlines, flags, masks, native] = await Promise.all([
+    const [datasets, entities, attributes, relations, emblems, outlines, flags, masks, native, borders] = await Promise.all([
       loadDatasets(), loadEntities(), loadAttributes(), loadRelations(), loadEmblems(), loadWorldOutlines(),
       loadFlags().catch(() => []),
       loadShapeMasks().catch(() => null),
       loadNative(),
+      loadBorders(),
     ]);
     this.outlines = outlines;
     this.raw = {
-      datasets, entities, attributes, relations: relations.relations || {}, emblems, flags, masks, native,
+      datasets, entities, attributes, relations: relations.relations || {}, emblems, flags, masks, native, borders,
       geo: geoSummary(outlines),
     };
   }
 
   _key(e) {
+    if (isCountryPanelOpen()) return;
     if (e.ctrlKey || e.metaKey || e.altKey || !this.container.getClientRects().length) return;
     if (this._keyHandler) this._keyHandler(e);
+  }
+
+  // ---------- country previews ----------
+
+  // Once a question is answered its countries open their preview over the round. Not
+  // before: the preview holds the answer.
+  _linkCountries(root, q) {
+    const codes = new Set([...(q.codes || []), ...(q.choices || []).map((ch) => ch.code), ...(q.line || []), q.subject, q.flag, ...(q.combo?.codes || [])]);
+    if (q.type === 'neighbour') for (const c of this.raw.borders[q.codes[0]].neighbours) codes.add(c);
+    const byName = new Map([...codes].filter((c) => this.raw.entities[c]).map((c) => [this.raw.entities[c].name, c]));
+    if (!byName.size) return;
+    const names = [...byName.keys()].sort((a, b) => b.length - a.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const re = new RegExp(`(?<!\\p{L})(${names.join('|')})(?!\\p{L})`, 'u');
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const texts = [];
+    while (walk.nextNode()) if (!walk.currentNode.parentElement.closest('a, .country-link')) texts.push(walk.currentNode);
+    for (const t of texts) {
+      const bits = t.data.split(re);
+      if (bits.length < 2) continue;
+      t.replaceWith(...bits.map((bit, i) => {
+        if (i % 2 === 0) return bit;
+        const a = el('span', 'country-link', bit);
+        a.dataset.open = byName.get(bit);
+        if (!t.parentElement?.closest('button')) { a.tabIndex = 0; a.setAttribute('role', 'button'); }
+        return a;
+      }));
+    }
+  }
+
+  // The daily ignores the toggle.
+  _territories() { return this.mode !== 'daily' && getIncludeTerritories(); }
+
+  _openPressed(e) {
+    const hit = !e.target.closest('.border-why, a') && e.target.closest('[data-open]');
+    if (!hit) return;
+    e.stopPropagation();
+    openCountryPanel(hit.dataset.open, { territories: this._territories(), inGame: this.index < this.questions.length });
   }
 
   // ---------- home ----------
@@ -590,6 +633,11 @@ export class QuizGame {
       const fmtd = (v) => formatValue(this.raw.datasets.datasets.find((d) => d.id === q.dataset).format, v);
       // The real value is marked on the track, so the line stays short enough for one row.
       this._revealEl.innerHTML = `<span class="quiz-reveal-verdict ${pts >= 50 ? 'good' : 'bad'}">+${pts}</span> you said ${esc(fmtd(given))}`;
+      if (q.dataset === 'borders') {
+        const which = el('span', 'quiz-borders', ` · ${q.reveal}`);
+        markBorders(which, q.codes[0], this._territories());
+        this._revealEl.append(which);
+      }
     } else {
       this._choiceEls.forEach((b, i) => {
         b.classList.add('disabled');
@@ -604,7 +652,11 @@ export class QuizGame {
           pic.classList.remove('is-pending');
         }
         const fig = b.querySelector('.quiz-choice-figure');
-        if (fig) { fig.textContent = q.figures[i]; fig.classList.remove('is-pending'); }
+        if (fig) {
+          fig.textContent = q.figures[i];
+          if (q.dataset === 'borders') markBorders(fig, q.choices[i].code, this._territories());
+          fig.classList.remove('is-pending');
+        }
       });
       this.container.querySelectorAll('.quiz-combo-figure').forEach((f) => f.classList.remove('is-pending'));
       this.container.querySelector('.quiz-pixel')?.classList.add('is-revealed');
@@ -619,6 +671,9 @@ export class QuizGame {
       const strip = this.container.querySelector('.quiz-marks');
       if (strip) strip.replaceWith(this._marksStrip());
     }
+    const card = this._revealEl.parentElement;
+    this._linkCountries(card, q);
+    if (q.choices) card.querySelectorAll('.quiz-choice').forEach((b, i) => { if (q.choices[i]?.code) b.dataset.open = q.choices[i].code; });
     this._nextBtn.textContent = this._nextLabel;
     this._nextBtn.classList.remove('is-waiting');
     this._nextBtn.focus({ preventScroll: true });
@@ -750,6 +805,7 @@ export class QuizGame {
       row.innerHTML = `
         <div class="quiz-result-top"><span class="quiz-result-q">${esc(q.prompt)}</span><span class="quiz-result-pts">+${this.points[i]}</span></div>
         <div class="quiz-result-detail">${esc(yours)} · ${esc(q.reveal)}</div>`;
+      this._linkCountries(row, q);
       list.append(row);
     });
 

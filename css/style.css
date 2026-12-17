@@ -3866,6 +3866,12 @@ a.hub-go:hover { text-decoration: underline; }
   border-radius: 6px;
   transition: background-color 0.4s ease-out;
 }
+/* A whole set on one board: its letter above each group */
+.names-head { color: var(--text-dim); font-size: 0.8rem; font-weight: 700; margin: 8px 0 4px; break-after: avoid; }
+.names-head:first-child { margin-top: 0; }
+.names-board.has-native { column-width: calc(var(--names-len, 12) * (var(--cell) + 2px) + 20px + 4.2em); }
+.names-native { width: 3.2em; min-height: 1.4em; align-self: center; color: var(--text); line-height: 1.4; }
+.names-whole { display: flex; flex-direction: column; gap: 10px; }
 .names-entry.is-found { border-color: color-mix(in srgb, var(--green) 50%, var(--border)); }
 .names-entry.is-missed { border-color: color-mix(in srgb, var(--orange) 50%, var(--border)); }
 .names-entry.just-found { background: color-mix(in srgb, var(--green) 22%, var(--surface)); transition: none; }
@@ -4060,3 +4066,59 @@ a.hub-go:hover { text-decoration: underline; }
 }
 .hover-zoom[hidden] { display: none; }
 .hover-zoom img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* Notes shown at once on hover (js/tip.js); "?" marks a border count that includes an overseas part */
+[data-tip] { cursor: help; }
+.border-why {
+  display: inline-flex; align-items: center; justify-content: center; width: 1.35em; height: 1.35em; margin-left: 6px;
+  border-radius: 50%; border: 1px solid currentColor; font-size: 0.7em; font-weight: 700; vertical-align: middle; opacity: 0.8;
+}
+.note-tip {
+  position: fixed; z-index: 10001; max-width: min(320px, calc(100vw - 12px)); padding: 10px 12px; border-radius: 10px; pointer-events: none;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+  font-size: 0.85rem; line-height: 1.4; text-align: left; color: var(--text);
+}
+.note-tip[hidden] { display: none; }
+.note-tip-head { font-weight: 700; }
+.note-tip-also { margin-top: 6px; color: var(--text-dim); }
+
+/* About → Games */
+.games-table { width: 100%; }
+.games-table th, .games-table td:first-child { background: var(--surface); }
+.games-table th:first-child, .games-table td:first-child { text-align: left; position: sticky; left: 0; }
+.games-table th:first-child { z-index: 1; }
+.games-table th:nth-child(2) { text-align: center; }
+/* Headings wrap so every game fits beside the data; a phone scrolls under the first column. */
+.games-table.is-matrix { min-width: 700px; }
+.games-table.is-matrix th { white-space: normal; line-height: 1.2; vertical-align: bottom; top: 25px; }
+.games-table.is-matrix .games-groups th { top: 0; height: 25px; padding: 0 4px; vertical-align: middle; border-bottom: none; color: var(--text); white-space: nowrap; }
+.games-table .is-divide { border-left: 1px solid var(--border); }
+.games-table th[data-tip] { text-decoration: underline dotted; text-underline-offset: 3px; }
+.games-table th[data-tip]:hover { color: var(--accent); }
+.games-table.is-listing { min-width: 640px; }
+.games-table.is-listing th, .games-table.is-listing td { text-align: left; vertical-align: top; padding-right: 14px; }
+.games-table.is-listing td { color: var(--text-dim); }
+.games-table.is-listing td:first-child { color: var(--text); font-weight: 600; }
+.games-link { color: var(--accent); text-decoration: none; }
+.games-link:hover { text-decoration: underline; }
+.games-table .is-yes { color: var(--green); font-weight: 700; }
+.games-table .is-hard { color: var(--orange); font-weight: 600; }
+.games-table .is-no { color: var(--text-dim); opacity: 0.6; }
+.games-head { margin: 14px 4px 4px; font-size: 1rem; }
+
+/* Countries in an answered question open their preview */
+.country-link { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); }
+.country-link:hover { text-decoration-style: solid; text-decoration-color: currentColor; }
+.quiz-choice[data-open] { cursor: pointer; }
+
+/* Country preview: neighbours */
+.cp-neighbour-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.cp-neighbour {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+  background: var(--surface2); border: 1px solid var(--border); color: var(--text); font: inherit; font-size: 0.82rem;
+}
+.cp-neighbour:hover { border-color: var(--accent); }
+.cp-neighbour img { width: 20px; height: 14px; object-fit: contain; }
+.cp-neighbour-via { color: var(--text-dim); font-size: 0.74rem; }
+.cp-neighbour.is-uncounted { background: none; border-style: dashed; }
+.country-panel:focus { outline: none; }

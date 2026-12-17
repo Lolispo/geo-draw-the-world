@@ -124,6 +124,14 @@ export function checkQuestion(q, qd) {
       if (!q.prompt.includes(qd.name(codes[q.answer]))) return 'answer is not the country asked for';
       return null;
     }
+    case 'neighbour': {
+      const b = qd.raw.borders?.[codes[0]];
+      if (!b?.neighbours.includes(ans)) return 'answer does not border it';
+      const also = others.find((c) => b.neighbours.includes(c));
+      if (also) return `${qd.name(also)} borders it too`;
+      if (bandForFam(qd.famRank(codes[0])) !== q.band) return 'familiarity band mismatch';
+      return null;
+    }
     case 'emblem':
       if (!qd.raw.emblems?.[q.emblem]) return 'no emblem';
       if (ans !== q.emblem) return 'answer is not the emblem';
@@ -238,7 +246,7 @@ export function measureLabel(type, m) {
   if (type === 'north') return `${m}° apart`;
   if (type === 'trade') return `leads by ${m} pts`;
   if (type.startsWith('shape ·')) return `fame #${m}`;
-  if (['slider', 'shape', 'outline', 'religion', 'flag', 'where', 'emblem', 'continent', 'mix', 'flag-missing', 'flag-pie', 'native'].includes(type)) return `fame #${m}`;
+  if (['slider', 'shape', 'outline', 'religion', 'flag', 'where', 'emblem', 'continent', 'mix', 'flag-missing', 'flag-pie', 'native', 'neighbour'].includes(type)) return `fame #${m}`;
   return `${m.toFixed(2)}× apart`;
 }
 

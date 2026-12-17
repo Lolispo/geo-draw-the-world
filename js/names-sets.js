@@ -9,7 +9,9 @@ export const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
 // "St Kitts" and "Saint Kitts" are the same answer, typed either way.
 export function canon(s) {
-  return normalizeName(s).replace(/\bst\b/g, 'saint');
+  const latin = normalizeName(s).replace(/\bst\b/g, 'saint');
+  // normalizeName keeps Latin letters only, so an answer typed in characters is read here.
+  return latin || (s.match(/\p{Script=Han}/gu) || []).join('');
 }
 const tight = (s) => s.replace(/ /g, '');
 
@@ -24,9 +26,9 @@ export function displayName(raw) {
   return raw.replace(/\s*\([^)]*\)/g, '').replace(/ SAR, China$/, '').trim();
 }
 
-function entry(name, aliases, codes) {
+function entry(name, aliases, codes, native) {
   const forms = [...new Set([name, ...aliases].map(canon).filter(Boolean))];
-  return { name, letter: firstLetter(name), forms, codes };
+  return { name, letter: firstLetter(name), forms, codes, ...(native ? { native } : {}) };
 }
 
 // Two entries that read the same (Kingston, Jamaica and Kingston, Norfolk Island) are one
@@ -49,7 +51,7 @@ function merge(entries) {
 }
 
 export function fromList(items) {
-  return merge(items.map((it) => entry(it.name, it.aliases || [], it.codes || [])));
+  return merge(items.map((it) => entry(it.name, it.aliases || [], it.codes || [], it.native)));
 }
 
 export function buildCountrySet(entities, aliases, { territories = false } = {}) {
@@ -119,7 +121,9 @@ export function playableLetters(entries) {
   return LETTERS.filter((l) => counts[l] >= MIN_PLAYABLE);
 }
 
+// Without a letter, the whole set on one board.
 export function board(entries, letter) {
+  if (!letter) return [...entries].sort(sortKey);
   const L = letter.toUpperCase();
   return entries.filter((e) => e.letter === L).sort(sortKey);
 }

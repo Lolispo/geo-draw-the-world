@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildRound, GAME_TYPE_FROM, gameTypesOn } from '../../js/quiz/round.js';
+import { buildRound, TYPE_FROM, gameTypesOn } from '../../js/quiz/round.js';
 import { dailySeed } from '../../js/quiz/daily.js';
 import { makeQuizData } from '../../js/quiz/data.js';
 import { checkQuestion } from '../../js/quiz/audit.js';
@@ -85,14 +85,14 @@ const BEFORE_FLAG_PIE = {
 
 test('dailies before flag-pie\'s start date build exactly as before it existed', () => {
   for (const [day, want] of Object.entries(BEFORE_FLAG_PIE)) {
-    assert.ok(day < GAME_TYPE_FROM['flag-pie']);
+    assert.ok(day < TYPE_FROM['flag-pie']);
     const qs = buildRound({ seed: dailySeed(day), mode: 'daily', day }, raw);
     assert.deepEqual(qs.map((q) => `${q.prompt} | ${q.reveal}`), want, day);
   }
 });
 
 test('flag-pie joins the daily on its start date and random rounds straight away', () => {
-  const from = GAME_TYPE_FROM['flag-pie'];
+  const from = TYPE_FROM['flag-pie'];
   assert.ok(!gameTypesOn('2026-11-28').includes('flag-pie'));
   assert.ok(gameTypesOn(from).includes('flag-pie'));
   for (let d = 1; d <= 58; d++) {

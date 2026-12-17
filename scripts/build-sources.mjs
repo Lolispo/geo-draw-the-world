@@ -45,7 +45,7 @@ function lastCommitted(path) {
 // ---- how much each file actually covers ------------------------------------
 // A directory of per-country files counts its files; a JSON file counts the keys of
 // whichever top-level map it keeps its entities in.
-const ENTITY_MAP = ['entities', 'attributes', 'relations', 'electricity', 'emblems', 'heritage', 'flags'];
+const ENTITY_MAP = ['entities', 'attributes', 'relations', 'borders', 'electricity', 'emblems', 'heritage', 'flags'];
 function coverageOf(path) {
   if (!existsSync(path)) return null;
   if (statSync(path).isDirectory()) return readdirSync(path).filter((f) => f.endsWith('.json')).length;

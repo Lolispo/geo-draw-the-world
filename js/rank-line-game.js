@@ -4,6 +4,7 @@
 
 import { playPlace, playSkip, playScoreReveal, playClick, playNav } from './sounds.js';
 import { getHighScore, saveScore } from './high-scores.js';
+import { allows } from './dataset-games.js';
 import { loadDatasets, loadEntities, inCountryPool, getDataset, getDatasetList, getEntries, formatValue } from './datasets.js';
 import { openCountryPanel } from './country-panel.js';
 import { flagUrl } from './flags.js';
@@ -76,10 +77,9 @@ export class RankLineGame {
 
     const listWrap = document.createElement('div');
     listWrap.className = 'rank-picker-list';
-    // Datasets where most countries share one value (e.g. 0% nuclear) make a
-    // degenerate round — build-datasets.mjs marks those rankable:false. They stay
-    // fully browsable in the Data Explorer.
-    for (const d of getDatasetList().filter((d) => d.rankable !== false)) {
+    // Datasets where many countries tie make a poor round (js/dataset-games.js). They
+    // stay fully browsable in the Data Explorer.
+    for (const d of getDatasetList().filter((d) => allows(d.id, 'rank'))) {
       const hs = getHighScore(`rank-line-${d.id}`);
       const btn = document.createElement('button');
       btn.className = 'btn rank-picker-item';
@@ -103,6 +103,7 @@ export class RankLineGame {
   }
 
   start(datasetId = 'gdp-nominal') {
+    if (!allows(datasetId, 'rank')) { this.showPicker(); return; }
     this._picking = false;
     this.dataset = getDataset(datasetId);
     this.onRoute(datasetId);

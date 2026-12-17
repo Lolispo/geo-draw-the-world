@@ -21,6 +21,8 @@ import {
 } from './datasets.js';
 import { openCountryPanel } from './country-panel.js';
 import { flagUrl } from './flags.js';
+import { allows } from './dataset-games.js';
+import { loadBorders, markBorders } from './borders.js';
 import { shuffle } from './quiz/rng.js';
 import { getIncludeTerritories, setIncludeTerritories, getHideAnswers, setHideAnswers } from './settings.js';
 import { territoriesToggle } from './territories-toggle.js';
@@ -122,16 +124,14 @@ export class TopNGame {
     await loadDatasets();
     await loadEntities(); // the country pool gate needs the registry
     await loadAliases();  // "uk" has to score before the first round, not after
+    await loadBorders();
     this._loaded = true;
   }
 
   // ---- round construction -------------------------------------------------
 
-  // Datasets that make a sane ranking round. Reuses Rank the World's own
-  // `rankable` verdict rather than a second list, so a dataset that is degenerate
-  // there (181 of 213 countries generate 0% nuclear) is degenerate here too.
   _datasets() {
-    return getDatasetList().filter((d) => d.rankable !== false);
+    return getDatasetList().filter((d) => allows(d.id, 'top10'));
   }
 
   _scopes() {
@@ -190,7 +190,11 @@ export class TopNGame {
     }
     if (!rule) return { reason: `only ${sorted.length} countries` };
 
-    const n = this.force10 ? 10 : rule.n;
+    let n = this.force10 ? 10 : rule.n;
+    // Whole-number counts tie in blocks, so the cut moves to the nearest gap between two.
+    if (ds.format === 'count' && !this.force10) {
+      n = [0, 1, -1, 2, -2].map((d) => rule.n + d).find((k) => this._boundaryFair(sorted, k, ds.format)) ?? n;
+    }
     if (sorted.length <= n) return { reason: `only ${sorted.length} countries` };
     if (!this._boundaryFair(sorted, n, ds.format)) return { reason: 'too close at the cut' };
 
@@ -831,14 +835,20 @@ export class TopNGame {
       `<span class="topn-result-rank">${rank}</span>` +
       `<img class="topn-flag" src="${flagUrl(entry.code, 'w40')}" alt="" onerror="this.style.visibility='hidden'">` +
       `<span class="topn-result-name">${entry.name}</span>` +
-      `<span class="topn-result-value">${formatValue(r.dataset.format, entry.value)}</span>` +
+      `<span class="topn-result-value"${r.dataset.id === 'borders' ? ` data-count="${entry.code}"` : ''}>${formatValue(r.dataset.format, entry.value)}</span>` +
       '</div>';
+  }
+
+  // A border count explains itself on hover (js/borders.js).
+  _markCounts(root) {
+    for (const v of root.querySelectorAll('[data-count]')) markBorders(v, v.dataset.count, getIncludeTerritories());
   }
 
   _renderLadder() {
     const el = document.createElement('div');
     el.className = 'topn-ladder';
     el.innerHTML = this._slotsHtml({ reveal: false, clickable: false });
+    this._markCounts(el);
     return el;
   }
 
@@ -850,6 +860,7 @@ export class TopNGame {
     const el = document.createElement('div');
     el.className = 'topn-misses';
     el.innerHTML = this._missesHtml({ clickable: false });
+    this._markCounts(el);
     return el;
   }
 
@@ -987,6 +998,7 @@ export class TopNGame {
     const ladder = document.createElement('div');
     ladder.className = 'topn-ladder is-final';
     ladder.innerHTML = answerRows + wrongRows;
+    this._markCounts(ladder);
 
     const panel = resultsPanel({
       className: 'topn-results',

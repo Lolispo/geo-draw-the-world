@@ -1,6 +1,7 @@
 // Shared dataset loader, canonical country-pool rule, and value formatters.
 // Single source consumed by the Data Explorer, Rank line game and the flag quizzes.
 
+import { valuesFor } from './dataset-values.js';
 import { getIncludeTerritories } from './settings.js';
 import { loadJson } from './load-json.js';
 
@@ -162,8 +163,8 @@ export function getElectricity(code) {
 }
 
 // A code's rank within a metric: { rank, total } (1-based), or null if absent.
-export function getRank(id, code) {
-  const entries = getEntries(id);
+export function getRank(id, code, territories) {
+  const entries = getEntries(id, { territories });
   const idx = entries.findIndex((e) => e.code === code);
   return idx < 0 ? null : { rank: idx + 1, total: entries.length };
 }
@@ -268,12 +269,12 @@ export function getCountry(code) {
 
 // Sorted entries for a dataset, optionally filtered to a continent.
 // Returns [{ code, name, continent, value }] sorted by value.
-export function getEntries(id, { continent = null, higherFirst = null } = {}) {
+export function getEntries(id, { continent = null, higherFirst = null, territories = getIncludeTerritories() } = {}) {
   const ds = getDataset(id);
   if (!ds) return [];
   const desc = higherFirst === null ? ds.higherFirst : higherFirst;
   const entries = [];
-  for (const [code, value] of Object.entries(ds.values)) {
+  for (const [code, value] of Object.entries(valuesFor(ds, territories))) {
     const country = _data.countries[code];
     if (!country) continue;
     if (continent && country.continent !== continent) continue;
@@ -285,6 +286,7 @@ export function getEntries(id, { continent = null, higherFirst = null } = {}) {
 
 // --- Value formatters ---
 const FORMATTERS = {
+  count: (v) => String(v),
   'currency-short': (v) => {
     const a = Math.abs(v), s = v < 0 ? '-' : '';
     if (a >= 1e12) return `${s}$${(a / 1e12).toFixed(2)}T`;

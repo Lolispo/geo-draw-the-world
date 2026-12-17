@@ -45,8 +45,8 @@ export const SOURCES = {
     tree: 'https://api.github.com/repos/factbook/factbook.json/git/trees/master?recursive=1',
     license: 'Public domain',
     licenseUrl: 'https://www.cia.gov/the-world-factbook/about/copyright-and-contributors/',
-    provides: 'capitals, religion, independence dates and trade partners',
-    writes: ['data/attributes.json', 'data/relations.json'],
+    provides: 'capitals, religion, independence dates, trade partners and land borders',
+    writes: ['data/attributes.json', 'data/relations.json', 'data/borders.json'],
   },
 
   'unesco-whc': {

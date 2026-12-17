@@ -496,15 +496,6 @@ phone and desktop as the review item.
 
 ---
 
-## 87. Name Them All: US states and Chinese provinces (owner ask, 2026-11-27)
-
-Two more sets after countries and capitals. A set is plain data run through `fromList()`
-(`js/names-sets.js`) plus one entry in `NAME_SETS` (`js/names-game.js`); the game knows
-nothing about a set's contents. Needs a sourced list with aliases (e.g. "Inner Mongolia" /
-"Nei Mongol") and a continent-hint equivalent or none.
-
----
-
 ## 85. Quiz: draw and place questions (batch 2 of the game-modes work)
 
 Owner asked for every game as a quiz question; batch 1 (mix, flag-missing, order, insert,
@@ -572,6 +563,8 @@ Completed items, removed from the queue on 2026-09-06. One line each so the
 `TODOS #N` references throughout `js/`, `scripts/` and `docs/` still resolve;
 full write-ups are in git history.
 
+- **#92** Country borders: neighbour, count and comparison questions, Explorer and Top 10, plus About → Games — 2026-12-16
+- **#87** Name Them All: US states and Chinese provinces, each on one board, pinyin or characters — 2026-12-16
 - **#90** Daily quiz: each question is a game or a plain one with even odds, and In Their Own Words joins, from 2026-12-18 — 2026-12-16
 - **#86** One shared game header and results panel: the way out is top left and says where it goes, "New best!" / "Best: N" everywhere, results buttons pinned on a phone (Quiz, Top 10, Rank; Names header only) — 2026-11-29
 - **#38** Replaced by the Name Them All game (type every country or capital for a letter); the letter filter on other games was dropped — 2026-11-27

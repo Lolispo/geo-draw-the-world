@@ -15,6 +15,9 @@ import { drawSilhouette } from './silhouette.js';
 import { spread, percentile, trackPos, tone, band } from './metric-context.js';
 import { getPanelWidth, setPanelWidth, PANEL_WIDTH_MIN, PANEL_WIDTH_MAX, PANEL_WIDTH_DEFAULT } from './settings.js';
 import { loadNative } from './native-data.js';
+import { loadBorders, markBorders, neighboursOf } from './borders.js';
+import { valuesFor } from './dataset-values.js';
+import { getIncludeTerritories } from './settings.js';
 
 const RELIGION_MIN_PCT = 5; // religions below this % are grouped into "Other"
 const ELECTRICITY_MIN_PCT = 3; // smaller generation sources fold into "Other"
@@ -55,13 +58,16 @@ let escHandler = null;
 // one reused overlay into a stack of them. So the trail is codes, not DOM, and Escape
 // still closes the whole thing rather than unwinding it one country at a time.
 let trail = [];
+let territories = false;
+let inGame = false;
+let returnFocus = null;
 
 // data/native.json, for the languages breakdown.
 let nativeData = {};
 
 function ensureData() {
   if (!dataPromise) {
-    dataPromise = Promise.all([loadDatasets(), loadEntities(), loadAttributes(), loadElectricity(), loadEmblems(), loadHeritage(), loadRelations(), loadSources(),
+    dataPromise = Promise.all([loadDatasets(), loadEntities(), loadAttributes(), loadElectricity(), loadEmblems(), loadHeritage(), loadRelations(), loadSources(), loadBorders(),
       loadNative().then((n) => { nativeData = n; })]);
   }
   return dataPromise;
@@ -122,13 +128,19 @@ function applyWidth(px, persist) {
   if (persist) setPanelWidth(w);
 }
 
-export async function openCountryPanel(code) {
+// Opens over whatever is on screen, and closing it gives the focus back there.
+export async function openCountryPanel(code, opts = {}) {
   buildShell();
+  territories = opts.territories ?? getIncludeTerritories();
+  inGame = !!opts.inGame;
+  if (!overlay.classList.contains('open')) returnFocus = document.activeElement;
   cardEl.innerHTML = '<div class="cp-loading">Loading…</div>';
   overlay.classList.add('open');
   escHandler = (e) => { if (e.key === 'Escape') closeCountryPanel(); };
   document.addEventListener('keydown', escHandler);
   trail = [code];
+  cardEl.tabIndex = -1;
+  cardEl.focus({ preventScroll: true });
 
   await ensureData();
   render(code);
@@ -163,10 +175,38 @@ function syncHash(code) {
   history.replaceState(null, '', `#/country/${encodeURIComponent(code)}`);
 }
 
+export const isCountryPanelOpen = () => !!overlay?.classList.contains('open');
+
 export function closeCountryPanel() {
   if (!overlay) return;
   overlay.classList.remove('open');
+  if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
+  returnFocus = null;
   if (escHandler) { document.removeEventListener('keydown', escHandler); escHandler = null; }
+}
+
+// The neighbours by name, each one press away. One that does not count right now is
+// still listed, and says why, so the number above never looks wrong.
+function buildNeighbours(code) {
+  const all = neighboursOf(code, territories);
+  if (!all) return null;
+  const n = all.filter((x) => x.counted).length;
+  const wrap = el('div', 'cp-neighbours');
+  wrap.appendChild(el('div', 'cp-section-label', n ? `Borders ${n} ${n === 1 ? 'country' : 'countries'}` : 'No land borders'));
+  const row = el('div', 'cp-neighbour-list');
+  for (const x of all) {
+    const b = el('button', `cp-neighbour${x.counted ? '' : ' is-uncounted'}`);
+    const flag = document.createElement('img');
+    flag.src = flagUrl(x.code, 'w40');
+    flag.alt = '';
+    b.append(flag, el('span', null, x.name));
+    if (x.via) b.append(el('span', 'cp-neighbour-via', `through ${x.via}`));
+    if (!x.counted) b.append(el('span', 'cp-neighbour-via', 'territory, not counted'));
+    b.addEventListener('click', () => navigateTo(x.code));
+    row.appendChild(b);
+  }
+  if (all.length) wrap.appendChild(row);
+  return wrap;
 }
 
 function render(code) {
@@ -196,8 +236,8 @@ function render(code) {
 
   // Straight to this country on the map, zoomed in — the panel is where you are when
   // you want that (owner, 2026-10-11). Routing by hash keeps the panel free of any
-  // dependency on the app shell.
-  if (entity && entity.hasGeometry !== false) {
+  // dependency on the app shell. Not during a round, which leaving would end.
+  if (!inGame && entity && entity.hasGeometry !== false) {
     const toMap = el('button', 'btn btn-tool cp-show-map', '🗺️ Show on map');
     toMap.title = 'Open the Data Explorer map, zoomed to this country';
     toMap.addEventListener('click', () => {
@@ -283,7 +323,7 @@ function render(code) {
   const metrics = el('div', 'cp-metrics');
   let anyMetric = false;
   for (const ds of getDatasetList()) {
-    const value = ds.values[code];
+    const value = valuesFor(ds, territories)[code];
     if (value == null) continue;
     anyMetric = true;
     const cell = el('div', 'cp-metric');
@@ -291,7 +331,9 @@ function render(code) {
     name.appendChild(el('span', 'cp-metric-info', 'ⓘ'));
     cell.appendChild(name);
     const t = tone(ds.id, value);
-    cell.appendChild(el('span', 'cp-metric-value', formatValue(ds.format, value)));
+    const figure = el('span', 'cp-metric-value', formatValue(ds.format, value));
+    if (ds.id === 'borders') markBorders(figure, code, territories);
+    cell.appendChild(figure);
 
     // Where this figure falls in the world, as a track with the median marked
     // (TODOS #82). Only the median is labelled: spelling out the lowest and highest
@@ -317,7 +359,7 @@ function render(code) {
     // Hover says what the metric measures on a desktop; tapping the tile says it on a
     // phone, which has no hover at all (TODOS #42).
     const desc = el('div', 'cp-metric-desc', ds.blurb);
-    const rank = getRank(ds.id, code);
+    const rank = getRank(ds.id, code, territories);
     if (rank) desc.appendChild(el('div', 'cp-metric-rank', `Ranks #${rank.rank} of ${rank.total}`));
     // Where this country's figure came from (TODOS #79) — the per-entity note where
     // there is one, so Taiwan's GDP says IMF/DGBAS rather than World Bank.
@@ -339,7 +381,7 @@ function render(code) {
     }
     desc.hidden = true;
     cell.appendChild(desc);
-    cell.title = ds.blurb;
+    if (ds.id !== 'borders') cell.title = ds.blurb;
     cell.tabIndex = 0;
     cell.setAttribute('role', 'button');
     cell.setAttribute('aria-label', word
@@ -353,6 +395,9 @@ function render(code) {
     metrics.appendChild(cell);
   }
   if (anyMetric) facts.appendChild(metrics);
+
+  const bordering = buildNeighbours(code);
+  if (bordering) facts.appendChild(bordering);
 
   // Religion and the electricity mix are both short lists of labelled bars, so they
   // sit beside each other wherever the panel is wide enough for two readable columns.

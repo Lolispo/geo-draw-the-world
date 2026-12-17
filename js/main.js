@@ -17,8 +17,10 @@ import { openCountryPanel, closeCountryPanel } from './country-panel.js';
 import { readRoute, writeRoute } from './router.js';
 import { DrawGame, DRAW_SCREENS } from './draw-game.js';
 import { initHoverZoom } from './hover-zoom.js';
+import { initTips } from './tip.js';
 
 initHoverZoom();
+initTips();
 
 const STATES = {
   MENU: 'menu',

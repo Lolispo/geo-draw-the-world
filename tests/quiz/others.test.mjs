@@ -72,7 +72,7 @@ test('slider: answer within its range', () => {
   for (const { band, q } of out) {
     assertShape(assert, q, qd);
     assert.ok(q.answer >= q.slider.min && q.answer <= q.slider.max);
-    assert.ok(q.slider.tolerance === 25 || q.slider.tolerance === 10);
+    assert.ok([25, 10, 4].includes(q.slider.tolerance));
     assert.equal(bandForFam(qd.famRank(q.codes[0])), band);
   }
 });

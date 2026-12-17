@@ -2,14 +2,18 @@
 // decided by the caller's `territories`, not read from settings, so the daily can ignore
 // the player's toggle and the generators run under node.
 
-export function makeQuizData(raw, { territories = false } = {}) {
+import { allows } from '../dataset-games.js';
+import { valuesFor } from '../dataset-values.js';
+
+export function makeQuizData(raw, { territories = false, mode = null, day = null } = {}) {
   const { entities } = raw;
   const inPool = (code) => {
     const e = entities[code];
     return !!e && e.type !== 'aggregate' && (!e.optional || territories);
   };
   const pool = Object.keys(entities).filter(inPool);
-  const byId = new Map(raw.datasets.datasets.map((d) => [d.id, d]));
+  const datasets = raw.datasets.datasets.map((d) => (d.territoryValues ? { ...d, values: valuesFor(d, territories) } : d));
+  const byId = new Map(datasets.map((d) => [d.id, d]));
   const valueCache = new Map();
 
   const values = (id) => {
@@ -43,8 +47,9 @@ export function makeQuizData(raw, { territories = false } = {}) {
     // 80×80 outline masks (js/raster.js), when the caller loaded them.
     mask: (code) => raw.masks?.get(code) || null,
     dataset: (id) => byId.get(id) || null,
-    datasets: () => raw.datasets.datasets,
+    datasets: () => datasets,
     values,
+    allows: (id, game) => allows(id, game, { mode, day }),
     famRank: (code) => fam.get(code) ?? last,
     familiar: (code, maxRank) => (fam.get(code) ?? last) <= maxRank,
   };

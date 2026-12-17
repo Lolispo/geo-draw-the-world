@@ -16,7 +16,8 @@ const REGION_CONTINENT = {
 };
 const METRIC_IDS = ['gdp-nominal', 'population', 'gdp-per-capita', 'land-area', 'life-expectancy', 'exports', 'urbanization',
   'export-share-gdp', 'independence-year', // TODOS #27, #28
-  'elec-nuclear-pct', 'elec-coal-pct', 'elec-renewable-pct']; // TODOS #29
+  'elec-nuclear-pct', 'elec-coal-pct', 'elec-renewable-pct', // TODOS #29
+  'borders'];
 
 // Geometry names that don't normalize-match a flag/stat name → explicit ISO code.
 const NAME_OVERRIDE = {
@@ -178,7 +179,7 @@ for (const code of [...allCodes].sort()) {
   const metrics = {};
   for (const m of METRIC_IDS) {
     const ds = datasets.datasets.find((d) => d.id === m);
-    metrics[m] = !!(ds && ds.values[code] != null);
+    metrics[m] = !!(ds && (ds.values[code] ?? ds.territoryValues?.[code]) != null);
   }
   const geom = geomByCode.get(code);
   const extra = EXTRA_ENTITIES[code];

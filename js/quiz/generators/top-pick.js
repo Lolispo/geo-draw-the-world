@@ -1,9 +1,9 @@
 import { pick, sample, shuffle } from '../rng.js';
-import { comparableDatasets, datasetLabel, entries, fmt, printsDistinct, ratioIn } from './common.js';
+import { datasetsFor, datasetLabel, entries, fmt, printsDistinct, ratioIn } from './common.js';
 
 // Top 10 / Bottom 10 in one question: pick the top (or bottom) three of eight.
 export function generate(rng, band, qd, { maxFam } = {}) {
-  const ds = pick(rng, comparableDatasets(qd));
+  const ds = pick(rng, datasetsFor(qd, 'top-pick'));
   const least = rng() < 0.3;
   // Work on a "score" that is higher for the side asked about, so one code path does both.
   const list = entries(qd, ds.id, maxFam).map(([c, v]) => [c, least ? 1 / v : v]);
