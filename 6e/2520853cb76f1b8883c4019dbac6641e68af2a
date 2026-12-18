@@ -1,0 +1,29 @@
+css/style.css
+  s_2efbf6bf70163f::t_2fb36aa5b72482 3467-3471
+js/quiz-game.js
+  s_2efbf6bf70163f::t_5f903cc63ee63f 23,571
+js/quiz/controls/dom.js
+  s_2efbf6bf70163f::t_861ed81d7d9f72 1-2,26-33
+js/quiz/controls/gaps.js
+  s_2efbf6bf70163f::t_8a903813a001f6 3,19
+js/quiz/controls/multi.js
+  s_2efbf6bf70163f::t_16954f1887e7a9 3,11-13
+js/quiz/controls/order.js
+  s_2efbf6bf70163f::t_0c73c48d35b7b5 3,12-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6e2520853cb76f1b8883c4019dbac6641e68af2a",
+  "prompts": {},
+  "sessions": {
+    "s_2efbf6bf70163f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b880e9db-b590-4226-87be-04d026fe5794",
+        "model": "unknown"
+      },
+      "human_author": "Petter Andersson <12279747+Lolispo@users.noreply.github.com>"
+    }
+  }
+}
