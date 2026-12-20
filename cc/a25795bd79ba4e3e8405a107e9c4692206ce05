@@ -1,0 +1,23 @@
+css/style.css
+  s_2efbf6bf70163f::t_f15551130d8ca1 3410,3414-3417
+js/flag-ring-board.js
+  s_2efbf6bf70163f::t_f991ed1116ff40 21,202-228,245-248,251,265,267-270
+js/flag-ring.js
+  s_2efbf6bf70163f::t_575ef6da160a73 11,370,449,457-472,533-541,567-570,581,588-606,674,724,743,757
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cca25795bd79ba4e3e8405a107e9c4692206ce05",
+  "prompts": {},
+  "sessions": {
+    "s_2efbf6bf70163f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b880e9db-b590-4226-87be-04d026fe5794",
+        "model": "unknown"
+      },
+      "human_author": "Petter Andersson <12279747+Lolispo@users.noreply.github.com>"
+    }
+  }
+}
