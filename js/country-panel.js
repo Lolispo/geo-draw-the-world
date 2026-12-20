@@ -16,6 +16,7 @@ import { spread, percentile, trackPos, tone, band } from './metric-context.js';
 import { getPanelWidth, setPanelWidth, PANEL_WIDTH_MIN, PANEL_WIDTH_MAX, PANEL_WIDTH_DEFAULT } from './settings.js';
 import { loadNative } from './native-data.js';
 import { loadJson } from './load-json.js';
+import { regionSet } from './regions.js';
 import { loadBorders, markBorders, neighboursOf } from './borders.js';
 import { valuesFor } from './dataset-values.js';
 import { getIncludeTerritories } from './settings.js';
@@ -312,6 +313,16 @@ function render(code) {
   if (emblem) header.append(shapeWrap, flag, emblem, titleWrap);
   else header.append(shapeWrap, flag, titleWrap);
   cardEl.appendChild(header);
+
+  const regions = regionSet(code);
+  if (!inGame && regions) {
+    const link = el('button', 'cp-regions', `🗺️ Its ${regions.noun} on a map →`);
+    link.addEventListener('click', () => {
+      closeCountryPanel();
+      window.location.hash = `#/explore/map?continent=${code}`;
+    });
+    cardEl.appendChild(link);
+  }
 
   const body = el('div', 'cp-body');
   const facts = el('div', 'cp-facts');

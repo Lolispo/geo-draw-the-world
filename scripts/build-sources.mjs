@@ -57,6 +57,7 @@ function coverageOf(path) {
   // countries-<region>.json is a bare array of shapes.
   if (Array.isArray(json)) return json.length;
   if (Array.isArray(json.countries)) return json.countries.length;
+  if (Array.isArray(json.regions)) return json.regions.length;
   if (json.countries && typeof json.countries === 'object') return Object.keys(json.countries).length;
   return null;
 }

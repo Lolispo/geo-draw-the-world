@@ -14,6 +14,8 @@ import { allows } from './dataset-games.js';
 import { loadBorders, markBorders } from './borders.js';
 import { valuesFor } from './dataset-values.js';
 import { renderGamesOverview } from './games-overview.js';
+import { createDropdown } from './dropdown.js';
+import { REGION_SETS, REGION_METRICS, regionSet, regionMetricFor, loadRegions } from './regions.js';
 import { loadEmblems, emblemUrl, emblemFile } from './emblems.js';
 import { loadHeritage, allSites, siteCard } from './heritage.js';
 import { loadRelations, hasTrade } from './relations.js';
@@ -61,6 +63,9 @@ const ABOUT_VIEWS = [
   { id: 'quiz', label: '❓ Quiz audit' },
 ];
 const VIEWS = [...EXPLORE_VIEWS, ...ABOUT_VIEWS];
+// The world and its continents share one kind of icon; a country picked from the same
+// list shows its flag.
+const GLOBE_OF = { Africa: '🌍', Europe: '🌍', Asia: '🌏', Oceania: '🌏', 'North America': '🌎', 'South America': '🌎' };
 const isAbout = (view) => ABOUT_VIEWS.some((v) => v.id === view);
 
 // One order list for every view that has rows. The table view used to own "by
@@ -96,6 +101,7 @@ export class DataExplorer {
 
     this.datasetId = 'gdp-nominal';
     this.continent = null;   // null = All
+    this.region = null;      // a REGION_SETS id: one country's states or provinces instead of the world
     this.higherFirst = true;
     this.view = 'rank';      // one of VIEWS
     this.order = 'hi';       // one of ORDERS, shared by the rows views
@@ -137,6 +143,8 @@ export class DataExplorer {
     this.continent = getContinents().includes(continent) ? continent : null;
     this.higherFirst = getDataset(this.datasetId).higherFirst;
     this.view = VIEWS.some((v) => v.id === view) ? view : 'rank';
+    // The same place in the URL as a continent, since it is picked from the same list.
+    this.region = regionSet(continent) && this._regionView() ? continent : null;
     this.about = isAbout(this.view);
     this.order = this.view === 'shapes' ? 'name' : (this.higherFirst ? 'hi' : 'lo');
     this._render();
@@ -168,7 +176,7 @@ export class DataExplorer {
       // framed the country the reader asked for (TODOS #69).
       focus: this._focus,
       about: this.about,
-      view: this.view, metric: this.about ? null : this.datasetId, continent: this.continent,
+      view: this.view, metric: this.about ? null : this.datasetId, continent: this.region || this.continent,
       gaps: this.view === 'coverage' && this.gapsOnly ? '1' : null,
       sort: this.view === 'coverage' && this.covSort
         ? (this.covSort.dir < 0 ? '-' : '') + this.covSort.key : null,
@@ -184,12 +192,16 @@ export class DataExplorer {
     else if (this.view === 'quiz') this._renderQuizAudit();
     else if (this.view === 'native') this._renderNative();
     else if (this.view === 'languages') this._renderLanguages();
+    else if (this.region) this._renderRegions();
     else if (this.view === 'coverage') this._renderCoverage();
     else if (this.view === 'heritage') this._renderHeritage();
     else if (this.view === 'shapes') this._renderShapes();
     else if (this.view === 'map') this._renderMap();
     else this._renderList();
   }
+
+  // The views that have something to say about a state.
+  _regionView() { return this.view === 'rank' || this.view === 'map' || this.view === 'coverage'; }
 
   // The one ordering every rows view uses. High/Low read the selected metric; the
   // rest are metric-independent, which is why they belong everywhere rather than in
@@ -265,23 +277,7 @@ export class DataExplorer {
     list.classList.add('is-map');
 
     const ds = getDataset(this.datasetId);
-    const wrap = document.createElement('div');
-    wrap.className = 'explore-map';
-    const canvas = document.createElement('canvas');
-    canvas.className = 'explore-map-canvas';
-    const tip = document.createElement('div');
-    tip.className = 'explore-map-tip';
-    tip.hidden = true;
-    const legend = document.createElement('div');
-    legend.className = 'explore-map-legend';
-    // Zooming out all the way resets the view, but a button says so out loud — there is
-    // no round to end here, so a map left zoomed in stays that way (TODOS #60).
-    const reset = document.createElement('button');
-    reset.className = 'btn btn-tool explore-map-reset';
-    reset.textContent = '⤢ Reset view';
-    reset.hidden = true;
-    wrap.append(canvas, tip, reset);
-    list.append(wrap, legend);
+    const { wrap, canvas, legend, reset, wire } = this._mapFrame(list);
 
     if (!this._world) this._world = await loadWorldOutlines();
     // A re-render replaces the canvas, so the map is rebuilt around the new one.
@@ -291,20 +287,12 @@ export class DataExplorer {
       sovereignOf: (code) => this._sovereignOf(code),
     });
     this._map = map;
-    reset.addEventListener('click', () => map.resetView());
-    map.onViewChange = (scale) => {
-      reset.hidden = scale <= 1;
-      this._focus = null;        // the reader has taken over; stop re-framing
-      this._mapView = map.getView();
-    };
-    map.onHover = (label, ev) => {
-      tip.hidden = !label;
-      if (!label) return;
-      tip.textContent = label;
-      const r = wrap.getBoundingClientRect();
-      tip.style.left = `${Math.min(ev.clientX - r.left + 12, r.width - tip.offsetWidth - 8)}px`;
-      tip.style.top = `${ev.clientY - r.top + 12}px`;
-    };
+    wire(map, {
+      onViewChange: () => {
+        this._focus = null;        // the reader has taken over; stop re-framing
+        this._mapView = map.getView();
+      },
+    });
 
     // Shaded = what the rankings would list: pool rules, plus the continent filter.
     const scope = new Set(getEntries(this.datasetId, { continent: this.continent, ...this._pool() })
@@ -341,22 +329,7 @@ export class DataExplorer {
       }
     };
 
-    legend.innerHTML = '';
-    const head = document.createElement('div');
-    head.className = 'explore-map-legend-head';
-    head.textContent = `${ds.name} · ${map.bandCount()} bands ${map.bandBasis()} · darker = lower, brighter = higher`;
-    legend.appendChild(head);
-    for (const row of map.legendRows()) {
-      const item = document.createElement('span');
-      item.className = 'explore-legend-item';
-      const sw = document.createElement('span');
-      sw.className = 'explore-legend-swatch';
-      sw.style.background = row.color;
-      const lab = document.createElement('span');
-      lab.textContent = row.label;
-      item.append(sw, lab);
-      legend.appendChild(item);
-    }
+    this._fillLegend(legend, map, ds.name);
 
     // The legend has only just taken its share of the height, so the frame is only
     // now the size the reader will see — focusing before this clipped Sweden and
@@ -369,19 +342,178 @@ export class DataExplorer {
     this._mapResize.observe(wrap);
   }
 
-  _select(options, value, onPick) {
-    const sel = document.createElement('select');
-    sel.className = 'explore-select';
-    for (const opt of options) {
-      const o = document.createElement('option');
-      o.value = opt.id;
-      o.textContent = opt.label;
-      if (opt.hint) o.title = opt.hint;          // shown in the open dropdown
-      if (opt.id === value) { o.selected = true; sel.title = opt.hint || ''; }
-      sel.appendChild(o);
+  // The map's frame, shared by the world and a country's regions: canvas, hover label,
+  // reset button and legend. `wire` hooks a built map up to them.
+  _mapFrame(list) {
+    const wrap = document.createElement('div');
+    wrap.className = 'explore-map';
+    const canvas = document.createElement('canvas');
+    canvas.className = 'explore-map-canvas';
+    const tip = document.createElement('div');
+    tip.className = 'explore-map-tip';
+    tip.hidden = true;
+    const legend = document.createElement('div');
+    legend.className = 'explore-map-legend';
+    // Zooming out all the way resets the view, but a button says so out loud — there is
+    // no round to end here, so a map left zoomed in stays that way (TODOS #60).
+    const reset = document.createElement('button');
+    reset.className = 'btn btn-tool explore-map-reset';
+    reset.textContent = '⤢ Reset view';
+    reset.hidden = true;
+    wrap.append(canvas, tip, reset);
+    list.append(wrap, legend);
+    const wire = (map, { onViewChange, label = (l) => l } = {}) => {
+      reset.addEventListener('click', () => map.resetView());
+      map.onViewChange = (scale) => { reset.hidden = scale <= 1; onViewChange?.(scale); };
+      map.onHover = (text, ev) => {
+        tip.hidden = !text;
+        if (!text) return;
+        tip.textContent = label(text, map.hovered);
+        const r = wrap.getBoundingClientRect();
+        tip.style.left = `${Math.min(ev.clientX - r.left + 12, r.width - tip.offsetWidth - 8)}px`;
+        tip.style.top = `${ev.clientY - r.top + 12}px`;
+      };
+    };
+    return { wrap, canvas, legend, reset, wire };
+  }
+
+  _fillLegend(legend, map, name) {
+    legend.innerHTML = '';
+    const head = document.createElement('div');
+    head.className = 'explore-map-legend-head';
+    head.textContent = `${name} · ${map.bandCount()} bands ${map.bandBasis()} · darker = lower, brighter = higher`;
+    legend.appendChild(head);
+    for (const row of map.legendRows()) {
+      const item = document.createElement('span');
+      item.className = 'explore-legend-item';
+      const sw = document.createElement('span');
+      sw.className = 'explore-legend-swatch';
+      sw.style.background = row.color;
+      const lab = document.createElement('span');
+      lab.textContent = row.label;
+      item.append(sw, lab);
+      legend.appendChild(item);
     }
-    sel.addEventListener('change', () => onPick(sel.value));
-    return sel;
+  }
+
+  // A ranking row's name, with a dim second name beside it on the same line.
+  _nameCell(text, note, lang) {
+    const name = document.createElement('span');
+    name.className = 'explore-name';
+    name.textContent = text;
+    if (note) {
+      const n = document.createElement('span');
+      n.className = 'explore-aliases';
+      n.textContent = note;
+      if (lang) n.lang = lang;
+      name.appendChild(n);
+    }
+    return name;
+  }
+
+  // One country's states or provinces: the ranking, the map or their coverage. The
+  // country-only parts (flags, territories, the country panel) are left out on purpose,
+  // since a state is not a country.
+  async _renderRegions() {
+    const list = this._listEl;
+    if (!list) return;
+    list.innerHTML = '';
+    const set = regionSet(this.region);
+    const metric = REGION_METRICS.find((m) => m.id === regionMetricFor(this.datasetId));
+    const data = await loadRegions(set.id);
+    if (this._listEl !== list || regionSet(this.region) !== set) return;   // re-rendered meanwhile
+    if (this.view === 'coverage') { this._ensureRegions(); this._renderRegionCoverage(list, set, data); return; }
+    const rows = data.regions.map((r) => ({ code: r.code, name: r.name, native: r.native, value: r[metric.id] }));
+
+    const blurb = document.createElement('div');
+    blurb.className = 'explore-blurb';
+    blurb.append(`${metric.name} — ${metric.blurb} · ${rows.length} ${set.noun} of `, this._parentLink(set, data));
+
+    if (this.view === 'rank') {
+      list.appendChild(blurb);
+      this._ordered(rows, (e) => e.value).forEach((e, i) => {
+        const row = document.createElement('div');
+        row.className = 'explore-row';
+        const rank = document.createElement('span');
+        rank.className = 'explore-rank';
+        rank.textContent = i + 1;
+        const val = document.createElement('span');
+        val.className = 'explore-value';
+        val.textContent = e.value == null ? '—' : formatValue(metric.format, e.value);
+        row.append(rank, this._nameCell(e.name, e.native, 'zh'), val);
+        list.appendChild(row);
+      });
+      return;
+    }
+
+    list.classList.add('is-map');
+    list.appendChild(blurb);
+    const { wrap, canvas, legend, wire } = this._mapFrame(list);
+    const map = new ExplorerMap(canvas, { onPick: () => {}, formatValue });
+    const native = Object.fromEntries(rows.map((r) => [r.code, r.native]));
+    wire(map, { label: (text, hit) => (native[hit?.code] ? `${text} · ${native[hit.code]}` : text) });
+    map.setWorld(data.regions, { insets: data.insets }).setMetric({
+      values: Object.fromEntries(rows.map((r) => [r.code, r.value])), format: metric.format, scope: null, frame: null, scale: this.bandScale,
+    });
+    map.render();
+    this._fillLegend(legend, map, metric.name);
+    this._mapResize?.disconnect();
+    this._mapResize = new ResizeObserver(() => map.render());
+    this._mapResize.observe(wrap);
+  }
+
+  _parentLink(set, data) {
+    const parent = document.createElement('button');
+    parent.className = 'explore-parent-link';
+    parent.textContent = set.label;
+    parent.addEventListener('click', () => openPanel(data.parent));
+    return parent;
+  }
+
+  // The same question the country table answers — what is missing — for one region set.
+  _renderRegionCoverage(list, set, data) {
+    const COLS = [
+      { label: 'Geo', has: (r) => r.polygons.length > 0 },
+      { label: 'Pop', has: (r) => r.population != null, note: (r) => r.populationYear },
+      { label: 'Area', has: (r) => r.area != null },
+    ];
+    const missing = data.regions.filter((r) => COLS.some((c) => !c.has(r)));
+    const blurb = document.createElement('div');
+    blurb.className = 'explore-blurb';
+    blurb.append(`Coverage · ${data.regions.length} ${set.noun} of `, this._parentLink(set, data),
+      ` · ${data.regions.length - missing.length} complete · ${missing.length} incomplete · `
+      + 'kept apart from the countries, so no game or country list includes them');
+    list.append(blurb, this._healthStrip());
+    const rows = this.gapsOnly ? missing : data.regions;
+    const table = document.createElement('table');
+    table.className = 'coverage-table';
+    const htr = document.createElement('tr');
+    for (const h of ['Region', 'Code', ...COLS.map((c) => c.label), 'Pop year']) {
+      const th = document.createElement('th');
+      th.textContent = h;
+      htr.appendChild(th);
+    }
+    const thead = document.createElement('thead');
+    thead.appendChild(htr);
+    const tbody = document.createElement('tbody');
+    for (const r of rows) {
+      const tr = document.createElement('tr');
+      const cells = [r.native ? `${r.name} ${r.native}` : r.name, r.code.toUpperCase(),
+        ...COLS.map((c) => (c.has(r) ? '✓' : '✗')), r.populationYear ?? ''];
+      for (const text of cells) {
+        const td = document.createElement('td');
+        td.textContent = text;
+        if (text === '✓' || text === '✗') td.className = `cov-cell ${text === '✓' ? 'ok' : 'no'}`;
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    }
+    table.append(thead, tbody);
+    list.appendChild(table);
+  }
+
+  _select(options, value, onPick) {
+    return createDropdown(options, value, onPick, { className: 'explore-select' });
   }
 
   _renderHeader() {
@@ -423,12 +555,16 @@ export class DataExplorer {
 
     bar.appendChild(this._select(this.about ? ABOUT_VIEWS : EXPLORE_VIEWS, this.view, (v) => {
       this.view = v;
+      if (!this._regionView()) this.region = null;
       // A view with no metric has nothing to call High or Low.
       if (v === 'shapes' && (this.order === 'hi' || this.order === 'lo')) this.order = this.order;
       this._render();
     }));
 
-    if (hasRows || this.view === 'map') {
+    if (this.region && this.view !== 'coverage') {
+      bar.appendChild(this._select(REGION_METRICS.map((m) => ({ id: m.id, label: m.name })), regionMetricFor(this.datasetId),
+        (v) => { this.datasetId = v === 'area' ? 'land-area' : 'population'; this._render(); }));
+    } else if (hasRows || this.view === 'map') {
       bar.appendChild(this._select(
         getDatasetList().map((d) => ({ id: d.id, label: d.name })),
         this.datasetId,
@@ -456,15 +592,23 @@ export class DataExplorer {
     // audit, which checks the playing pool with territories off.
     const pooled = this.view !== 'sources' && this.view !== 'games' && this.view !== 'quiz' && this.view !== 'native';
     if (pooled) {
+      const regions = this._regionView()
+        ? REGION_SETS.map((r) => ({ id: r.id, label: r.label, img: flagUrl(r.id, 'w40'), group: 'Inside a country' })) : [];
       bar.appendChild(this._select(
-        [{ id: '', label: 'All continents' }, ...getContinents().map((c) => ({ id: c, label: c }))],
-        this.continent || '',
-        (v) => { this.continent = v || null; this._renderBody(); },
+        [{ id: '', label: 'World', icon: '🌐' }, ...getContinents().map((c) => ({ id: c, label: c, icon: GLOBE_OF[c] || '🌐' })), ...regions],
+        this.region || this.continent || '',
+        (v) => {
+          // A region swaps the whole set of rows, so the controls change with it.
+          const wasRegion = !!this.region;
+          this.region = regionSet(v) ? v : null;
+          this.continent = this.region ? null : (v || null);
+          if (wasRegion || this.region) this._render(); else this._renderBody();
+        },
       ));
     }
 
     if (hasRows) {
-      bar.appendChild(this._select(ORDERS, this.order, (v) => {
+      bar.appendChild(this._select(this.region ? ORDERS.filter((o) => o.id !== 'continent') : ORDERS, this.order, (v) => {
         // Picking Random again means "shuffle again", which is what anyone expects.
         if (v === 'random') this._shuffleSeed = Math.floor(Math.random() * 1e9);
         this.order = v;
@@ -476,7 +620,7 @@ export class DataExplorer {
 
     // Columns of the table, so they live with the table. The grid has no columns —
     // it is outlines, and names are the thing it deliberately hides (owner, 2026-10-11).
-    if (rankView) {
+    if (rankView && !this.region) {
       const glyphs = document.createElement('div');
       glyphs.className = 'explore-glyphs';   // grouped, so a wrap cannot split them
       glyphs.append(
@@ -498,13 +642,13 @@ export class DataExplorer {
         () => { this.gapsOnly = !this.gapsOnly; this._render(); }));
     }
 
-    if (pooled) {
+    if (pooled && !this.region) {
       bar.appendChild(this._pill('🏝️ Territories', getExploreTerritories(),
         'Include small dependent/autonomous territories here. The games keep their own setting.',
         () => { setExploreTerritories(!getExploreTerritories()); this._render(); }));
     }
 
-    if (rankView && allows(this.datasetId, 'rank')) {
+    if (rankView && !this.region && allows(this.datasetId, 'rank')) {
       const playBtn = document.createElement('button');
       playBtn.className = 'btn btn-accent explore-play';
       playBtn.textContent = 'Rank this →';
@@ -768,7 +912,9 @@ export class DataExplorer {
     wrap.className = 'cov-health';
     let checks;
     try {
-      checks = runDataChecks({ ...getRawData(), sources: sourcesRaw(), counts: liveCounts() });
+      const counts = { ...liveCounts() };
+      for (const r of this._regions || []) counts[`data/regions/${r.parent}.json`] = r.regions.length;
+      checks = runDataChecks({ ...getRawData(), sources: sourcesRaw(), counts, regions: this._regions });
     } catch (err) {
       wrap.textContent = `Integrity checks could not run: ${err.message}`;
       return wrap;
@@ -818,6 +964,19 @@ export class DataExplorer {
   // board rather than in loadData(), where it made Rankings, Map and Shapes wait for
   // something none of them draw. The board renders immediately and redraws when it
   // lands; a failure leaves the checks saying they could not run.
+  // The state files are only needed for the Coverage checks, so only Coverage loads them.
+  _ensureRegions() {
+    if (this._regions !== undefined || this._regionsPending) return;
+    this._regionsPending = true;
+    Promise.all(REGION_SETS.map((r) => loadRegions(r.id)))
+      .catch(() => null)
+      .then((sets) => {
+        this._regions = sets;
+        this._regionsPending = false;
+        if (this.view === 'coverage') this._render();
+      });
+  }
+
   _ensureCeilings() {
     if (this._ceilings !== undefined || this._ceilingsPending) return;
     this._ceilingsPending = true;
@@ -1278,6 +1437,7 @@ export class DataExplorer {
     const list = this._listEl;
     if (!list) return;
     this._ensureCeilings();
+    this._ensureRegions();
     list.innerHTML = '';
 
     const metrics = getMetricMeta();

@@ -2058,18 +2058,36 @@ a.hub-go:hover { text-decoration: underline; }
   align-items: center;
   flex-shrink: 0;
 }
-.explore-select {
-  background: var(--surface2);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 8px 10px;
-  font-family: inherit;
-  font-size: 0.9rem;
-  cursor: pointer;
-}
 .explore-play { margin-left: auto; }
 
+/* The Explorer's dropdowns (js/dropdown.js). */
+.dd { position: relative; }
+.dd-btn {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 12px; font: inherit; font-size: 0.9rem; cursor: pointer; text-align: left;
+}
+.dd-btn:hover, .dd-btn[aria-expanded="true"] { border-color: var(--accent); }
+.dd-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.dd-chevron { margin-left: auto; width: 7px; height: 7px; flex: none; border-right: 2px solid var(--text-dim); border-bottom: 2px solid var(--text-dim); transform: translateY(-2px) rotate(45deg); }
+.dd-btn[aria-expanded="true"] .dd-chevron { transform: translateY(2px) rotate(225deg); }
+.dd-face { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; }
+.dd-label { overflow: hidden; text-overflow: ellipsis; }
+.dd-icon { width: 20px; text-align: center; flex: none; }
+.dd-img { width: 20px; height: 14px; object-fit: contain; flex: none; }
+.dd-list {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 50; min-width: 100%; overflow-y: auto;
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 4px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.5);
+}
+.dd-item { padding: 7px 10px; border-radius: 6px; cursor: pointer; font-size: 0.9rem; }
+.dd-item.is-active { background: var(--surface); }
+.dd-item[aria-selected="true"] { color: var(--accent); }
+.dd-group { padding: 8px 10px 3px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); border-top: 1px solid var(--border); margin-top: 4px; }
+
+.cp-regions { align-self: flex-start; background: none; border: 0; padding: 0 0 8px; font: inherit; font-size: 0.9rem; color: var(--accent); cursor: pointer; }
+.cp-regions:hover { text-decoration: underline; }
+.explore-parent-link { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .explore-blurb {
   font-size: 0.78rem;
   color: var(--text-dim);
@@ -2372,6 +2390,7 @@ a.hub-go:hover { text-decoration: underline; }
   .explore-header h2 { font-size: 1.05rem; }
   .explore-play { margin-left: 0; }
   .explore-select { flex: 1; }
+  .explore-controls .dd { flex: 1; }
 }
 
 /* Pinch-zoom magnifies, it does not reflow: on one line, a zoomed-in row puts the

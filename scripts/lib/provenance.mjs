@@ -72,8 +72,8 @@ export const SOURCES = {
     qlever: 'https://qlever.dev/api/wikidata',
     license: 'CC0 1.0',
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-    provides: 'coat-of-arms filenames, how many languages write about a heritage site, and each country\'s famous person and native city and person names',
-    writes: ['data/emblems.json', 'data/native.json'],
+    provides: 'coat-of-arms filenames, how many languages write about a heritage site, each country\'s famous person and native city and person names, and the population and area of US states and Chinese provinces',
+    writes: ['data/emblems.json', 'data/native.json', 'data/regions/us.json', 'data/regions/cn.json'],
   },
 
   'cldr': {
@@ -127,8 +127,8 @@ export const SOURCES = {
     endpoint: 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson',
     license: 'Public domain',
     licenseUrl: 'https://www.naturalearthdata.com/about/terms-of-use/',
-    provides: 'the world map geometry, and the outlines geoBoundaries does not carry',
-    writes: ['data/countries-africa.json', 'data/countries-europe.json', 'data/countries-asia.json',
+    provides: 'the world map geometry, the outlines geoBoundaries does not carry, and the US state and Chinese province outlines',
+    writes: ['data/regions/us.json', 'data/regions/cn.json', 'data/countries-africa.json', 'data/countries-europe.json', 'data/countries-asia.json',
              'data/countries-north-america.json', 'data/countries-south-america.json',
              'data/countries-oceania.json', 'data/entities.json'],
   },

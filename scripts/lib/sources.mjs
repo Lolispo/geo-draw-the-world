@@ -18,6 +18,7 @@ const DOWNLOADS = {
   'ne10.geojson':         `${NE}/ne_10m_admin_0_countries.geojson`,
   'ne10_units.geojson':   `${NE}/ne_10m_admin_0_map_units.geojson`,
   'ne10_disputed.geojson':`${NE}/ne_10m_admin_0_disputed_areas.geojson`,
+  'ne10_admin1.geojson':  `${NE}/ne_10m_admin_1_states_provinces.geojson`,
   'mledoze.json':         SOURCES['mledoze-countries'].endpoint,
 };
 

@@ -37,6 +37,8 @@ const OCEAN = '#0b0e13';
 // control and no more readable for it (owner, 2026-10-25). The outlines carry the
 // detail: a small island's segments stay well under a pixel here.
 const MAX_ZOOM = 48;
+const WORLD_W = 360 * 4.4569;   // the projection's width of one turn of longitude
+const INSET_FRAME = 'rgba(230,237,243,0.28)';
 
 // A country thinner than this on screen is drawn as a dot of this size instead, and
 // can be hovered within it. Monaco is 0.1px wide at world zoom: without a floor it is
@@ -78,11 +80,33 @@ export class ExplorerMap {
     this._bind();
   }
 
-  setWorld(countries) {
-    this.countries = countries;
-    // World-space boxes, computed once: the geometry never moves, only the view does.
-    this._boxes = countries.map((c) => multiPolygonBoundingBox(c.polygons));
+  setWorld(countries, { insets = [] } = {}) {
+    this._source = countries;
+    this.insets = insets;   // world-space boxes outlined around places drawn out of position
+    this._placeWorld();
     return this;
+  }
+
+  // A frame straddling the antimeridian (Oceania) would otherwise fit the whole world.
+  // When the widest gap between the framed places is mid-map rather than across the
+  // Pacific, everything west of that gap is drawn one world-width further east.
+  _placeWorld() {
+    const src = this._source || [];
+    const boxes = src.map((c) => multiPolygonBoundingBox(c.polygons));
+    const mid = (b) => (b.minX + b.maxX) / 2;
+    let cut = null;
+    if (this.frame) {
+      const xs = src.flatMap((c, i) => (this.frame.has(c.code) ? [mid(boxes[i])] : [])).sort((a, b) => a - b);
+      let gap = 0;
+      for (let i = 1; i < xs.length; i++) {
+        if (xs[i] - xs[i - 1] > gap) { gap = xs[i] - xs[i - 1]; cut = (xs[i] + xs[i - 1]) / 2; }
+      }
+      if (!xs.length || gap <= xs[0] + WORLD_W - xs[xs.length - 1]) cut = null;
+    }
+    this.countries = cut == null ? src : src.map((c, i) => (mid(boxes[i]) < cut
+      ? { ...c, polygons: c.polygons.map((r) => r.map(([x, y]) => [x + WORLD_W, y])) } : c));
+    // World-space boxes, computed once per placement: only the view moves after this.
+    this._boxes = cut == null ? boxes : this.countries.map((c) => multiPolygonBoundingBox(c.polygons));
   }
 
   // Frame one country: the view scale that makes its box about 60% of the canvas,
@@ -160,6 +184,7 @@ export class ExplorerMap {
     this.scope = scope;   // Set of codes, or null for every country
     this.frame = frame;   // Set of codes to fit the view to, or null for the world
     this.scale = scale;
+    this._placeWorld();
     this._bands = this._computeBands();
     return this;
   }
@@ -281,7 +306,8 @@ export class ExplorerMap {
     const subject = this.frame
       ? this.countries.filter((c) => this.frame.has(c.code))
       : this.countries;
-    const rings = (subject.length ? subject : this.countries).flatMap((c) => c.polygons);
+    const rings = (subject.length ? subject : this.countries).flatMap((c) => c.polygons)
+      .concat((this.insets || []).map((b) => [[b.x, b.y], [b.x + b.w, b.y + b.h]]));
     return fitBounds(multiPolygonBoundingBox(rings), w, h, 8);
   }
 
@@ -363,6 +389,12 @@ export class ExplorerMap {
       ctx.strokeStyle = dependency ? DEPENDENCY_RIM : BORDER;
       ctx.stroke();
     });
+
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = INSET_FRAME;
+    for (const b of this.insets || []) {
+      ctx.strokeRect(b.x * t.scale + t.ox, b.y * t.scale + t.oy, b.w * t.scale, b.h * t.scale);
+    }
 
     this._paint();
   }

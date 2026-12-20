@@ -14,11 +14,12 @@
 // is real and is not ours to fix, and crying wolf about it trains people to ignore the lot.
 
 import { MIN_SHARE_SEEN } from './flag-colors.js';
+import { US_STATES, CN_PROVINCES } from './names-regions.js';
 import { buildCountrySet, buildCapitalSet, capitalsSkipped, letterCounts, LETTERS, MIN_PLAYABLE } from './names-sets.js';
 
 const rgbDist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
-export function runDataChecks({ entities, datasets, attributes, electricity, flags, aliases, sources, counts }) {
+export function runDataChecks({ entities, datasets, attributes, electricity, flags, aliases, sources, counts, regions = null }) {
   const out = [];
   const add = (state, what, detail, codes = []) => out.push({ state, what, detail, codes });
   const codes = Object.keys(entities);
@@ -56,6 +57,29 @@ export function runDataChecks({ entities, datasets, attributes, electricity, fla
         ? `${unsourced.join(', ')} — add the source to scripts/lib/provenance.mjs and re-run the builds.`
         : `All ${(datasets?.datasets || []).length} metrics resolve to an entry in data/sources.json.`,
       []);
+  }
+
+  // States and provinces: every one the Name Them All board lists has an outline and
+  // both figures, and none of them is in the entity registry, where every country list
+  // and game would pick it up.
+  if (regions) {
+    const LISTS = { us: US_STATES, cn: CN_PROVINCES };
+    const gaps = [], leaks = [];
+    for (const set of regions) {
+      const names = new Set(set.regions.map((r) => r.name));
+      for (const x of LISTS[set.parent] || []) if (!names.has(x.name ?? x)) gaps.push(`${set.parent}: ${x.name ?? x} has no entry`);
+      for (const r of set.regions) {
+        const missing = [!r.polygons?.length && 'outline', r.population == null && 'population', r.area == null && 'area'].filter(Boolean);
+        if (missing.length) gaps.push(`${r.code}: no ${missing.join(', ')}`);
+        if (entities[r.code] || !r.code.startsWith(`${set.parent}-`)) leaks.push(r.code);
+      }
+    }
+    add(gaps.length ? 'fail' : 'pass', 'Every state and province has an outline, a population and an area',
+      gaps.length ? gaps.join('; ')
+        : `${regions.map((r) => `${r.regions.length} ${r.noun} of ${r.label}`).join(' and ')}, all complete.`);
+    add(leaks.length ? 'fail' : 'pass', 'States and provinces stay out of the country list',
+      leaks.length ? `${leaks.join(', ')} — a region code that is also an entity, or not prefixed with its country.`
+        : 'No region code is in entities.json, so no game or country list can pick one up.');
   }
 
   // 1. the joins
