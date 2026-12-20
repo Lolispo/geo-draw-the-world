@@ -1,0 +1,28 @@
+js/trade-charts.js
+  s_2efbf6bf70163f::t_0f2853c6c7581b 1-246
+  s_2efbf6bf70163f::t_7a45141288a294 247-317
+css/style.css
+  s_2efbf6bf70163f::t_b4514a973d8178 3075-3119,4208
+js/country-panel.js
+  s_2efbf6bf70163f::t_6cf847284f1d93 13,75,457-458,461
+js/trade-categories.js
+  s_2efbf6bf70163f::t_eb8024a5e97547 6,9,13-14
+tests/trade-goods.test.mjs
+  s_2efbf6bf70163f::t_9d3ec3e8076c1e 1-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "84335617cee868fd6033ba5187fbd6e8cd7f1e34",
+  "prompts": {},
+  "sessions": {
+    "s_2efbf6bf70163f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b880e9db-b590-4226-87be-04d026fe5794",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Petter Andersson <12279747+Lolispo@users.noreply.github.com>"
+    }
+  }
+}
