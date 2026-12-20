@@ -1,0 +1,25 @@
+img/team-flags/app.svg
+  s_2efbf6bf70163f::t_c8b4cb1988c4c5 1-5
+img/team-flags/data.svg
+  s_2efbf6bf70163f::t_bd8aff6db5d6c2 1-6
+img/team-flags/forward.svg
+  s_2efbf6bf70163f::t_34eef58fee4b5c 1-8
+img/team-flags/platform.svg
+  s_2efbf6bf70163f::t_dce4e6ab823c35 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2c5e687930a385cd88cedfea529715b5738f948e",
+  "prompts": {},
+  "sessions": {
+    "s_2efbf6bf70163f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b880e9db-b590-4226-87be-04d026fe5794",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Petter Andersson <12279747+Lolispo@users.noreply.github.com>"
+    }
+  }
+}
