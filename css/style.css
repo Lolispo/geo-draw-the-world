@@ -3072,6 +3072,51 @@ a.hub-go:hover { text-decoration: underline; }
 .cp-trade-section > .cp-section-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .cp-trade-year { font-variant-numeric: tabular-nums; opacity: 0.75; }
 
+/* Goods trade charts (js/trade-charts.js) */
+.tc-block { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+.tc-block > .cp-section-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.tc-balance-totals { font-size: 0.95rem; font-weight: 600; }
+.tc-balance-gap { color: var(--text-dim); font-size: 0.85rem; }
+.tc-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+.tc-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.tc-toggle[hidden] { display: none; }
+.tc-btn { white-space: nowrap; background: none; border: 0; color: var(--text-dim); font: inherit; font-size: 0.8rem; padding: 5px 10px; cursor: pointer; }
+.tc-btn + .tc-btn { border-left: 1px solid var(--border); }
+.tc-btn:hover { color: var(--text); }
+.tc-btn.is-on { background: var(--surface2); color: var(--text); font-weight: 600; }
+.tc-chart { min-height: 120px; }
+.tc-note { color: var(--text-dim); font-size: 0.68rem; opacity: 0.85; }
+.tc-split-bar { display: flex; height: 22px; border-radius: 4px; overflow: hidden; background: var(--bg); }
+.tc-seg { min-width: 1px; }
+.tc-seg + .tc-seg { box-shadow: inset 1px 0 0 rgba(0, 0, 0, 0.35); }
+.tc-legend { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 3px 16px; }
+.tc-legend-row { display: flex; align-items: center; gap: 7px; font-size: 0.82rem; padding: 2px 0; }
+.tc-legend-name { flex: 1; min-width: 0; }
+.tc-legend-val { font-variant-numeric: tabular-nums; color: var(--text-dim); }
+.tc-legend-small { color: var(--text-dim); }
+.tc-swatch { width: 10px; height: 10px; border-radius: 2px; flex: none; background: var(--border); }
+.tc-tree { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; background: var(--bg); }
+.tc-tile { position: absolute; box-sizing: border-box; border: 1px solid rgba(0, 0, 0, 0.45); padding: 3px 5px; overflow: hidden; color: #111; display: flex; flex-direction: column; font-size: 0.72rem; line-height: 1.2; }
+.tc-tile-other { background-image: repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.12) 0 4px, transparent 4px 8px); }
+.tc-tile-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.tc-tile-pct { opacity: 0.8; font-variant-numeric: tabular-nums; }
+.tc-waffle-head { font-size: 0.88rem; margin-bottom: 8px; }
+.tc-waffle { display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; max-width: 420px; }
+.tc-sq { aspect-ratio: 1; border-radius: 2px; }
+.tc-waffle-wrap .tc-note { margin-top: 6px; }
+.tc-mirror { display: flex; flex-direction: column; gap: 3px; }
+.tc-mirror-row { display: grid; grid-template-columns: 1fr minmax(120px, auto) 1fr; gap: 8px; align-items: center; font-size: 0.8rem; }
+.tc-mirror-head { color: var(--text-dim); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.tc-mirror-name { text-align: center; white-space: nowrap; }
+.tc-mirror-l, .tc-mirror-r { position: relative; display: flex; align-items: center; gap: 6px; height: 16px; background: var(--bg); border-radius: 3px; }
+.tc-mirror-head .tc-mirror-l, .tc-mirror-head .tc-mirror-r { background: none; }
+.tc-mirror-l { flex-direction: row-reverse; }
+.tc-mirror-bar { height: 100%; border-radius: 3px; flex: none; }
+.tc-mirror-pct { font-variant-numeric: tabular-nums; color: var(--text-dim); font-size: 0.72rem; white-space: nowrap; }
+.tc-mirror .tc-note { margin-top: 6px; }
+.tc-tip-title { font-weight: 600; }
+.tc-tip-dim { opacity: 0.75; }
+
 .cp-trade-row {
   display: grid;
   grid-template-columns: 24px 104px 1fr 42px;
@@ -4160,3 +4205,4 @@ a.hub-go:hover { text-decoration: underline; }
 /* A finished board: each country opens its preview. */
 .names-board.is-linked .names-entry[data-code] { cursor: pointer; }
 .names-board.is-linked .names-entry[data-code]:hover .names-word { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 600px) { .tc-tree { aspect-ratio: 4 / 3; } }

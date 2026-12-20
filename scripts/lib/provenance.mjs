@@ -26,6 +26,18 @@ export const SOURCES = {
     writes: ['data/datasets.json'],
   },
 
+  'oec': {
+    label: 'OEC, the Observatory of Economic Complexity',
+    url: 'https://oec.world',
+    // Its open API over BACI (CEPII) product trade, one country and direction per call.
+    endpoint: 'https://api-v2.oec.world/tesseract/data.jsonrecords',
+    cube: 'trade_i_baci_a_22',
+    license: 'OEC terms of use, credit required (data: BACI by CEPII, Etalab 2.0)',
+    licenseUrl: 'https://oec.world/en/resources/terms',
+    provides: 'what each country exports and imports, by product and by category, as shares of its goods trade',
+    writes: ['data/trade-goods.json'],
+  },
+
   'ember-owid': {
     label: 'Ember, via Our World in Data',
     url: 'https://ourworldindata.org/grapher/share-elec-by-source',

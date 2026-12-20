@@ -33,7 +33,7 @@ him. What is specific to this repo:
 #/about[/coverage|/native|/games|/quiz]     About the data: Sources (default), Coverage, Own words, Games, Quiz audit
                                           (#/explore/<one of these> still works and rewrites to #/about)
 #/scores                                  Your Scores
-#/country/<code>                          menu with that country's panel open
+#/country/<code>[?trade=overview|treemap|squares|sides&side=sells|buys]   that country's panel; trade picks the goods view
 ```
 
 `#/draw/country/` takes any code in `data/shapes/`, territories included — naming a code is

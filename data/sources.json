@@ -52,6 +52,23 @@
         }
       ]
     },
+    "oec": {
+      "label": "OEC, the Observatory of Economic Complexity",
+      "url": "https://oec.world",
+      "endpoint": "https://api-v2.oec.world/tesseract/data.jsonrecords",
+      "license": "OEC terms of use, credit required (data: BACI by CEPII, Etalab 2.0)",
+      "licenseUrl": "https://oec.world/en/resources/terms",
+      "provides": "what each country exports and imports, by product and by category, as shares of its goods trade",
+      "files": [
+        {
+          "path": "data/trade-goods.json",
+          "retrieved": "2026-12-21T12:00:00+01:00",
+          "covers": 226
+        }
+      ],
+      "retrieved": "2026-12-21T12:00:00+01:00",
+      "covers": 226
+    },
     "ember-owid": {
       "label": "Ember, via Our World in Data",
       "url": "https://ourworldindata.org/grapher/share-elec-by-source",

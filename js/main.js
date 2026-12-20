@@ -166,7 +166,11 @@ class Game {
       case 'country':
         // showScreen(MENU) rewrites the hash to #/, so the country goes back on after.
         this.showScreen(STATES.MENU);
-        if (sub) { openCountryPanel(sub); this._route(['country', sub]); }
+        if (sub) {
+          const trade = { trade: params.get('trade'), side: params.get('side') };
+          openCountryPanel(sub, { trade });
+          this._route(['country', sub], trade);
+        }
         return;
       default:
         this.showScreen(STATES.MENU);

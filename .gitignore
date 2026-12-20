@@ -14,3 +14,4 @@ TODO.local.md
 
 # Cached upstream geometry downloads (scripts/lib/sources.mjs)
 .cache/
+.cache/

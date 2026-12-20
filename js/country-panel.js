@@ -10,6 +10,8 @@ import { flagUrl } from './flags.js';
 import { loadEmblems, emblemUrl } from './emblems.js';
 import { loadHeritage, sitesFor, siteCard } from './heritage.js';
 import { loadRelations, hasTrade, partnerSection, reciprocalSection } from './relations.js';
+import { loadTradeGoods, goodsBlock } from './trade-charts.js';
+import { writeRoute } from './router.js';
 import { loadSources, sourceLineFor } from './sources.js';
 import { drawSilhouette } from './silhouette.js';
 import { spread, percentile, trackPos, tone, band } from './metric-context.js';
@@ -62,6 +64,7 @@ let escHandler = null;
 let trail = [];
 let territories = false;
 let inGame = false;
+let tradeWant = {};   // { trade, side } the address bar asked for, then whatever was pressed
 let returnFocus = null;
 
 // data/native.json, for the languages breakdown.
@@ -71,7 +74,7 @@ let iso3 = {};
 
 function ensureData() {
   if (!dataPromise) {
-    dataPromise = Promise.all([loadDatasets(), loadEntities(), loadAttributes(), loadElectricity(), loadEmblems(), loadHeritage(), loadRelations(), loadSources(), loadBorders(),
+    dataPromise = Promise.all([loadDatasets(), loadEntities(), loadAttributes(), loadElectricity(), loadEmblems(), loadHeritage(), loadRelations(), loadTradeGoods(), loadSources(), loadBorders(),
       loadNative().then((n) => { nativeData = n; }),
       loadJson('data/iso3.json').then((d) => { iso3 = d.iso3; }, () => {})]);
   }
@@ -138,6 +141,7 @@ export async function openCountryPanel(code, opts = {}) {
   buildShell();
   territories = opts.territories ?? getIncludeTerritories();
   inGame = !!opts.inGame;
+  tradeWant = opts.trade || {};
   if (!overlay.classList.contains('open')) returnFocus = document.activeElement;
   cardEl.innerHTML = '<div class="cp-loading">Loading…</div>';
   overlay.classList.add('open');
@@ -177,7 +181,7 @@ function navigateBack() {
 // a time (TODOS #30, #77).
 function syncHash(code) {
   if (!/^#\/country\//.test(window.location.hash)) return;
-  history.replaceState(null, '', `#/country/${encodeURIComponent(code)}`);
+  writeRoute(['country', code], tradeWant);
 }
 
 export const isCountryPanelOpen = () => !!overlay?.classList.contains('open');
@@ -453,10 +457,11 @@ function render(code) {
   const exports = partnerSection(code, 'exports', navigateTo);
   const imports = partnerSection(code, 'imports', navigateTo);
   const reciprocal = reciprocalSection(code, navigateTo);
-  if (exports || imports || reciprocal) {
+  const goods = goodsBlock(code, name, { want: tradeWant, onChange: (w) => { tradeWant = w; syncHash(code); } });
+  if (goods || exports || imports || reciprocal) {
     const trade = el('div', 'cp-trade');
     trade.appendChild(el('h3', 'cp-trade-head', 'Trade'));
-    for (const sec of [exports, imports, reciprocal]) if (sec) trade.appendChild(sec);
+    for (const sec of [goods, exports, imports, reciprocal]) if (sec) trade.appendChild(sec);
     cardEl.appendChild(trade);
   }
 
