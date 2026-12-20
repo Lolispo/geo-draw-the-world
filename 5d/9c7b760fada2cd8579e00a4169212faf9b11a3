@@ -1,0 +1,25 @@
+.gitignore
+  s_2efbf6bf70163f::t_d2624dd9e150c6 17
+scripts/build-trade-goods.mjs
+  s_2efbf6bf70163f::t_838cff0517ed11 1-76
+scripts/lib/provenance.mjs
+  s_2efbf6bf70163f::t_448859384abf1f 29-40
+data/trade-goods.json
+  s_2efbf6bf70163f::t_724f82550760bd 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5d9c7b760fada2cd8579e00a4169212faf9b11a3",
+  "prompts": {},
+  "sessions": {
+    "s_2efbf6bf70163f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b880e9db-b590-4226-87be-04d026fe5794",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Petter Andersson <12279747+Lolispo@users.noreply.github.com>"
+    }
+  }
+}
