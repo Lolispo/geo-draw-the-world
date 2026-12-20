@@ -1,0 +1,52 @@
+scripts/build-regions.mjs
+  s_2efbf6bf70163f::t_8f93100b7178a2 1-88,115-122,124-151,153-157,159-163
+  s_2efbf6bf70163f::t_b8f7622fd422e1 164-165
+  s_2efbf6bf70163f::t_e83b18535d0e1a 89-114,123,152,158
+css/style.css
+  s_2efbf6bf70163f::t_606939b5ef7651 2088-2090
+  s_2efbf6bf70163f::t_81b7a0931a1de1 2063-2087,2393
+data/regions/cn.json
+  s_2efbf6bf70163f::t_da2a4d2de8be48 1
+js/country-panel.js
+  s_2efbf6bf70163f::t_73343097a3d640 19,317-326
+js/data-explorer.js
+  s_2efbf6bf70163f::t_334ec931e3b111 18,104,146-147,179,205,417-424,426,427-429,431-439,440-441,444-449,452,456-458,460-464,558,565-567,595,599-606,611,623,645,651
+  s_2efbf6bf70163f::t_8e306bcf39489f 17,66-68,195,203-204,280,290-295,332-380,384,397,399-411,414-416,430,442-443,450-451,453-455,459,465-509,511-516,564,596,598,915-917
+  s_2efbf6bf70163f::t_dbf9a3355f2287 425,967-979,1440
+js/regions.js
+  s_2efbf6bf70163f::t_8d169f9a59fe5d 1-20
+scripts/lib/sources.mjs
+  s_2efbf6bf70163f::t_c46b8e899299f3 21
+js/dropdown.js
+  s_2efbf6bf70163f::t_1f55b21fe81783 1-123
+data/regions/us.json
+  s_2efbf6bf70163f::t_a45ca30a6c2f60 1
+data/sources.json
+  s_2efbf6bf70163f::t_03a5f4b2d9414d 146,157-166,169,256,258-267,304
+js/data-health.js
+  s_2efbf6bf70163f::t_2265eaf19acdd9 17,22,62-84
+js/explorer-map.js
+  s_2efbf6bf70163f::t_9df1c09a05c50e 40-41,83-86,90-111,187,309-310,393-398
+scripts/build-sources.mjs
+  s_2efbf6bf70163f::t_96759f80857397 60
+scripts/lib/provenance.mjs
+  s_2efbf6bf70163f::t_45fc7371cd2b92 75-76,130-131
+tests/regions.test.mjs
+  s_2efbf6bf70163f::t_cebefe9e4ccd2d 1-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b829b184ed76bdebc2b9221c361179a22f9bc260",
+  "prompts": {},
+  "sessions": {
+    "s_2efbf6bf70163f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b880e9db-b590-4226-87be-04d026fe5794",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Petter Andersson <12279747+Lolispo@users.noreply.github.com>"
+    }
+  }
+}
