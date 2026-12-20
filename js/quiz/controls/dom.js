@@ -1,3 +1,5 @@
+import { flagUrl } from '../../flags.js';
+
 export function el(tag, cls, text) {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -21,3 +23,11 @@ export const digit = (e, n) => {
   const i = Number(e.key) - 1;
   return Number.isInteger(i) && i >= 0 && i < n ? i : -1;
 };
+
+export function smallFlag(code) {
+  const img = el('img', 'quiz-choice-flag');
+  img.alt = '';
+  img.src = flagUrl(code, 'w80');
+  img.onerror = () => { img.style.visibility = 'hidden'; };
+  return img;
+}

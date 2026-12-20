@@ -695,6 +695,7 @@ export class DataExplorer {
   _emblemCell(e) {
     const td = document.createElement('td');
     td.className = 'cov-cell cov-emblem';
+    td.dataset.hoverZoom = '';
     const url = emblemUrl(e.code, 80);
     if (!url) {
       td.classList.add('no');

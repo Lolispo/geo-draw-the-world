@@ -1,5 +1,5 @@
-// In Their Own Words: a country's own name, its largest city, its most famous person and
-// "thank you", all in its own language, and six countries to pick from. data/native.json.
+// In Their Own Words: a country's own name, its most famous person and "thank you", all
+// in its own language, and six countries to pick from. data/native.json.
 import { pick, sample, shuffle } from '../rng.js';
 import { inFamBand } from './fam.js';
 
@@ -25,10 +25,10 @@ export const askable = (qd, code) => {
   return !!c && !!c.thanks && !nameGivesAway(c.name.native, qd.name(code));
 };
 
-export function generate(rng, band, qd, { maxFam } = {}) {
+export function generate(rng, band, qd, { maxFam, avoid } = {}) {
   const native = qd.raw.native || {};
   const usable = qd.pool.filter((c) => native[c] && (!maxFam || qd.familiar(c, maxFam)));
-  const cands = inFamBand(qd, usable.filter((c) => askable(qd, c)), band);
+  const cands = inFamBand(qd, usable.filter((c) => askable(qd, c) && !avoid?.has(c)), band);
   if (!cands.length) return null;
   const ans = pick(rng, cands);
   const card = native[ans];
@@ -55,9 +55,6 @@ export function generate(rng, band, qd, { maxFam } = {}) {
       lang: card.lang.replace(/_/g, '-'),
       name: card.name.native,
       nameEn: qd.name(ans),
-      city: card.city.native,
-      cityEn: card.city.en,
-      cityQid: card.city.qid,
       person: card.person.native,
       personEn: card.person.en,
       personQid: card.person.qid,

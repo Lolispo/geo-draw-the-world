@@ -18,8 +18,9 @@ import { geoSummary } from './quiz/geo.js';
 import { playPlace, playSkip, playScoreReveal } from './sounds.js';
 import { buildRound, buildTypeRound } from './quiz/round.js';
 import { openCountryPanel, isCountryPanelOpen } from './country-panel.js';
-import { PACKS, packLevel, packPool, packScoreKey, packTitle, packLevelLabel, packRoundCfg, packTally, SPOT_ON } from './quiz/packs.js';
+import { PACKS, packLevel, packPool, packScoreKey, packTitle, packLevelLabel, packRoundCfg, packTally, packFresh, SPOT_ON } from './quiz/packs.js';
 import { CONTROLS } from './quiz/controls/index.js';
+import { smallFlag } from './quiz/controls/dom.js';
 import { gapLabel } from './quiz/audit.js';
 import { paintBlanked } from './flag-blank.js';
 import { paintPie } from './pie.js';
@@ -47,6 +48,55 @@ const PACK_CHOICE_KEY = 'geo-pack-choice';
 function recallPackChoice(id) {
   try { return JSON.parse(localStorage.getItem(PACK_CHOICE_KEY) || '{}')[id] || {}; } catch { return {}; }
 }
+// A button that says the phrase aloud, only when the device has a voice for its language.
+// It sits in the row's corner, so it can arrive late without moving anything.
+function offerSpeech(row, text, lang) {
+  const synth = window.speechSynthesis;
+  if (!synth || !text) return;
+  const base = lang.split('-')[0].toLowerCase();
+  const voiceFor = () => synth.getVoices().find((v) => v.lang.toLowerCase().replace('_', '-').split('-')[0] === base);
+  const add = () => {
+    const voice = voiceFor();
+    if (!voice || row.querySelector('.quiz-speak')) return;
+    const b = el('button', 'quiz-speak', '🔊');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Hear it');
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.voice = voice;
+      u.lang = voice.lang;
+      u.rate = 0.85;
+      synth.speak(u);
+    });
+    row.append(b);
+  };
+  if (synth.getVoices().length) add();
+  else synth.addEventListener('voiceschanged', add, { once: true });
+}
+
+// The answers a small pool has already asked, per pack and choice, until it runs out.
+const SEEN_KEY = 'geo-pack-seen';
+function recallSeen(key) {
+  try { return new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || '{}')[key] || []); } catch { return new Set(); }
+}
+// Counted on answering, not on building: a round can be built and never shown.
+function markSeen(key, code) {
+  try {
+    const all = JSON.parse(localStorage.getItem(SEEN_KEY) || '{}');
+    all[key] = [...new Set([...(all[key] || []), code])];
+    localStorage.setItem(SEEN_KEY, JSON.stringify(all));
+  } catch { /* private mode: rounds are simply random */ }
+}
+function forgetSeen(key) {
+  try {
+    const all = JSON.parse(localStorage.getItem(SEEN_KEY) || '{}');
+    delete all[key];
+    localStorage.setItem(SEEN_KEY, JSON.stringify(all));
+  } catch { /* nothing to forget */ }
+}
+
 function rememberPackChoice(id, level, pool) {
   try {
     const all = JSON.parse(localStorage.getItem(PACK_CHOICE_KEY) || '{}');
@@ -180,8 +230,17 @@ export class QuizGame {
     if (this.pool && this.pool !== pack.defaultPool) route.push(this.pool);
     this.onRoute(route, seed == null ? {} : { seed });
     const cfg = packRoundCfg(pack, this.level, this.pool);
-    this.questions = buildTypeRound({ seed: this.seed, type: pack.type, size: pack.size, mix: cfg.mix, opts: cfg.opts },
+    const build = (avoid) => buildTypeRound({ seed: this.seed, type: pack.type, size: pack.size, mix: cfg.mix, opts: { ...cfg.opts, avoid } },
       this.raw, { territories: getIncludeTerritories() });
+    // A linked seed is a round someone else played, so it stays exactly that round.
+    const freshKey = packFresh(pack, this.pool) && seed == null ? packScoreKey(pack, this.level, this.pool) : null;
+    this._freshKey = freshKey;
+    if (freshKey) {
+      let qs = build(recallSeen(freshKey));
+      // Too few left for a whole round: the pool starts over.
+      if (qs.length < pack.size) { forgetSeen(freshKey); qs = build(new Set()); }
+      this.questions = qs;
+    } else this.questions = build();
     this.answers = [];
     this.points = [];
     this.index = 0;
@@ -310,6 +369,7 @@ export class QuizGame {
     if (this.mode === 'daily') c.append(this._marksStrip());
 
     const card = el('div', 'quiz-card');
+    if (q.pictures || q.type === 'flag-missing') card.dataset.hoverZoom = '';
     card.append(el('div', 'quiz-prompt', q.prompt));
 
     if (q.shape && q.res) card.append(this._pixelShape(q));
@@ -451,8 +511,9 @@ export class QuizGame {
     });
   }
 
-  // Four clues in the country's own language. The English under each is in place from
-  // the start and shown on answering, so nothing moves.
+  // Three clues in the country's own language. The English under each is in place from
+  // the start and shown on answering, so nothing moves. No city: most are spelled the same
+  // in English, so it gave the country away.
   _nativeCard(n) {
     const box = el('div', 'quiz-native');
     const row = (label, text, en) => {
@@ -464,12 +525,9 @@ export class QuizGame {
       r.append(t, el('span', 'quiz-native-en', en));
       return r;
     };
-    box.append(
-      row('Country', n.name, n.nameEn),
-      row('Largest city', n.city, n.cityEn),
-      row('Famous person', n.person, n.personEn),
-      row('Thank you', n.thanks, n.thanksRoman ? `${n.thanksRoman} · Thank you` : 'Thank you'),
-    );
+    const thanks = row('Thank you', n.thanks, n.thanksRoman ? `${n.thanksRoman} · Thank you` : 'Thank you');
+    box.append(row('Country', n.name, n.nameEn), row('Famous person', n.person, n.personEn), thanks);
+    offerSpeech(thanks, n.thanks, n.lang);
     return box;
   }
 
@@ -488,6 +546,8 @@ export class QuizGame {
     if (q.flagsShown) wrap.classList.add('quiz-choices-flags');
     // A country's own name can be long and in any script, so it goes under the label.
     if (q.native) wrap.classList.add('quiz-choices-stacked');
+    // Country answers carry their flag, unless a flag is what the question shows.
+    const smallFlags = !q.outlines && !q.pictures && !q.flagsShown && q.choices.every((ch) => ch.code);
     this._choiceEls = q.choices.map((ch, i) => {
       const b = el('button', 'btn quiz-choice');
       b.append(el('kbd', 'quiz-key', String(i + 1)));
@@ -508,6 +568,7 @@ export class QuizGame {
           pic.append(img);
           b.append(pic);
         } else if (q.pictures) b.append(el('span', `quiz-choice-pic is-${q.pictures} is-pending`));
+        else if (smallFlags) b.append(smallFlag(ch.code));
         b.append(el('span', 'quiz-choice-label', ch.label));
       }
       // The figure's slot is there from the start, as wide as the widest figure, so
@@ -614,6 +675,7 @@ export class QuizGame {
     const pts = timedPoints(scoreAnswer(q, given), elapsed, timer);
     if (timer) this._paintTimer(timer, elapsed, pts);
     this.answers.push(given);
+    if (this.mode === 'pack' && this._freshKey) markSeen(this._freshKey, q.codes[q.answer]);
     this.points.push(pts);
     this.score += pts;
     this._scoreEl.textContent = `${this.score}`;
@@ -792,7 +854,6 @@ export class QuizGame {
           <div class="quiz-result-top"><span class="quiz-result-q">${wikiLink(q.reveal, `https://en.wikipedia.org/wiki/${encodeURIComponent(q.reveal.replace(/ /g, '_'))}`)}
             <span class="quiz-result-native" lang="${esc(n.lang)}" dir="auto">${esc(n.name)}</span></span><span class="quiz-result-pts">+${this.points[i]}</span></div>
           <div class="quiz-result-detail">${[
-            [wikiLink(n.cityEn, `https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/${n.cityQid}`), n.cityEn, n.city],
             [wikiLink(n.personEn, `https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/${n.personQid}`), n.personEn, n.person],
             ['Thank you', '', n.thanks, n.thanksRoman],
           ].map(([en, plain, nat, roman]) => `<span class="quiz-result-pair">${en}${nat === plain ? ''

@@ -1,6 +1,6 @@
 // Insert: drag the country into a ranked list of three, then lock in. Keys 1–4 drop it
 // into that slot. The reveal reorders the list into the true order, so it reads top to bottom.
-import { el, figureSlot, fillFigure, digit } from './dom.js';
+import { el, figureSlot, fillFigure, digit, smallFlag } from './dom.js';
 
 export function create(q, { raw, onPick }) {
   const name = (c) => raw.entities[c]?.name || c;
@@ -16,7 +16,7 @@ export function create(q, { raw, onPick }) {
     const rank = el('span', 'quiz-gaps-rank', '');
     const label = el('span', 'quiz-choice-label', name(code));
     const fig = figureSlot(allFigs);
-    r.append(rank, label, fig);
+    r.append(rank, smallFlag(code), label, fig);
     return { r, rank, label, fig };
   };
   const lineRows = q.line.map((c) => row(c, ''));

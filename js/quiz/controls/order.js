@@ -1,6 +1,6 @@
 // Order: tap the rows in order, highest first. Tapping a numbered row takes back it and
 // every number after it.
-import { el, figureSlot, fillFigure, digit } from './dom.js';
+import { el, figureSlot, fillFigure, digit, smallFlag } from './dom.js';
 
 export function create(q, { onPick }) {
   const wrap = el('div', 'quiz-order');
@@ -9,7 +9,9 @@ export function create(q, { onPick }) {
     const b = el('button', 'btn quiz-choice quiz-order-row');
     b.append(el('kbd', 'quiz-key', String(i + 1)));
     const badge = el('span', 'quiz-order-badge', '');
-    b.append(badge, el('span', 'quiz-choice-label', ch.label));
+    b.append(badge);
+    if (ch.code) b.append(smallFlag(ch.code));
+    b.append(el('span', 'quiz-choice-label', ch.label));
     const fig = figureSlot(q.figures.map((f, k) => `#${k + 1} · ${f}`));
     b.append(fig);
     b.addEventListener('click', () => tap(i));

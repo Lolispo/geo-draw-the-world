@@ -27,10 +27,10 @@ function question(rng, qd, ans, others, band) {
 
 // opts.res draws the shape as a res×res grid of cells; opts.similar picks decoys that look
 // like the answer. Without either, this is the quiz's own shape question, unchanged.
-export function generate(rng, band, qd, { maxFam, res, similar } = {}) {
-  if (res || similar) return generateSimilar(rng, band, qd, { maxFam, res });
+export function generate(rng, band, qd, { maxFam, res, similar, avoid } = {}) {
+  if (res || similar) return generateSimilar(rng, band, qd, { maxFam, res, avoid });
   const drawable = qd.pool.filter((c) => qd.entity(c)?.hasGeometry);
-  const cands = inFamBand(qd, drawable, band).filter((c) => !maxFam || qd.familiar(c, maxFam));
+  const cands = inFamBand(qd, drawable, band).filter((c) => (!maxFam || qd.familiar(c, maxFam)) && !avoid?.has(c));
   if (!cands.length) return null;
   const ans = pick(rng, cands);
   const sameContinent = band === 'medium' || band === 'hard';
@@ -63,10 +63,10 @@ export function similarShapes(qd, ans, { maxFam, res } = {}) {
     .map((x) => x.c);
 }
 
-function generateSimilar(rng, band, qd, { maxFam, res }) {
+function generateSimilar(rng, band, qd, { maxFam, res, avoid }) {
   const shaped = qd.pool.filter((c) => qd.entity(c)?.hasGeometry && qd.mask(c));
   const cands = inFamBand(qd, shaped, band)
-    .filter((c) => (!maxFam || qd.familiar(c, maxFam)) && pixelPlayable(qd, c, res));
+    .filter((c) => (!maxFam || qd.familiar(c, maxFam)) && !avoid?.has(c) && pixelPlayable(qd, c, res));
   if (!cands.length) return null;
   const ans = pick(rng, cands);
   const near = similarShapes(qd, ans, { maxFam, res });

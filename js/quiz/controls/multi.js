@@ -1,6 +1,6 @@
 // Top-pick: toggle exactly `q.pick` of the options; a pick past that is ignored until
 // one is taken back.
-import { el, figureSlot, fillFigure, digit } from './dom.js';
+import { el, figureSlot, fillFigure, digit, smallFlag } from './dom.js';
 
 export function create(q, { onPick }) {
   const wrap = el('div', 'quiz-choices quiz-multi');
@@ -8,7 +8,9 @@ export function create(q, { onPick }) {
   let done = false;
   const opts = q.choices.map((ch, i) => {
     const b = el('button', 'btn quiz-choice quiz-multi-opt');
-    b.append(el('kbd', 'quiz-key', String(i + 1)), el('span', 'quiz-multi-tick', ''), el('span', 'quiz-choice-label', ch.label));
+    b.append(el('kbd', 'quiz-key', String(i + 1)), el('span', 'quiz-multi-tick', ''));
+    if (ch.code) b.append(smallFlag(ch.code));
+    b.append(el('span', 'quiz-choice-label', ch.label));
     const fig = figureSlot(q.figures);
     b.append(fig);
     b.addEventListener('click', () => toggle(i));

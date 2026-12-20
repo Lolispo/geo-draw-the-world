@@ -15,6 +15,7 @@ import { drawSilhouette } from './silhouette.js';
 import { spread, percentile, trackPos, tone, band } from './metric-context.js';
 import { getPanelWidth, setPanelWidth, PANEL_WIDTH_MIN, PANEL_WIDTH_MAX, PANEL_WIDTH_DEFAULT } from './settings.js';
 import { loadNative } from './native-data.js';
+import { loadJson } from './load-json.js';
 import { loadBorders, markBorders, neighboursOf } from './borders.js';
 import { valuesFor } from './dataset-values.js';
 import { getIncludeTerritories } from './settings.js';
@@ -64,11 +65,14 @@ let returnFocus = null;
 
 // data/native.json, for the languages breakdown.
 let nativeData = {};
+// data/iso3.json, the three-letter code beside our two-letter one.
+let iso3 = {};
 
 function ensureData() {
   if (!dataPromise) {
     dataPromise = Promise.all([loadDatasets(), loadEntities(), loadAttributes(), loadElectricity(), loadEmblems(), loadHeritage(), loadRelations(), loadSources(), loadBorders(),
-      loadNative().then((n) => { nativeData = n; })]);
+      loadNative().then((n) => { nativeData = n; }),
+      loadJson('data/iso3.json').then((d) => { iso3 = d.iso3; }, () => {})]);
   }
   return dataPromise;
 }
@@ -288,6 +292,8 @@ function render(code) {
   // the bare type, which would read as taking a side either way (TODOS #20).
   else if (entity?.disputed) sub.push(entity.disputed);
   else if (entity?.type && entity.type !== 'sovereign') sub.push(entity.type[0].toUpperCase() + entity.type.slice(1));
+  // Only real ISO codes: the X… ones (Kosovo, Somaliland, …) are user-assigned.
+  if (iso3[code]) sub.push(`ISO ${code.toUpperCase()} / ${iso3[code]}`);
   if (sub.length) titleWrap.appendChild(el('div', 'cp-sub', sub.join(' · ')));
 
   // The outline joins the flag and the arms in the header rather than holding a column

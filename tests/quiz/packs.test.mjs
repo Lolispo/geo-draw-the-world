@@ -62,3 +62,29 @@ test('shape pools: well known asks more familiar countries than anywhere', () =>
   const known = fams('known'), any = fams('any');
   assert.ok(known * 2 < any, `known avg fame ${known} vs anywhere ${any}`);
 });
+
+test('a small pool asks every country once before any comes back', async () => {
+  const { buildTypeRound } = await import('../../js/quiz/round.js');
+  const { PACKS, packRoundCfg, packFresh } = await import('../../js/quiz/packs.js');
+  const { loadRaw } = await import('./fixtures.mjs');
+  const raw = loadRaw();
+  for (const [id, pool] of [['shape', 'known'], ['native', null]]) {
+    const pack = PACKS[id];
+    assert.ok(packFresh(pack, pool), id);
+    const cfg = packRoundCfg(pack, 'easy', pool);
+    const seen = new Set();
+    let rounds = 0;
+    for (;;) {
+      const qs = buildTypeRound({ seed: 100 + rounds, type: pack.type, size: pack.size, mix: cfg.mix, opts: { ...cfg.opts, avoid: seen } }, raw);
+      if (qs.length < pack.size) break;
+      for (const q of qs) {
+        const code = q.codes[q.answer];
+        assert.ok(!seen.has(code), `${id}: ${code} came back in round ${rounds + 1}`);
+        seen.add(code);
+      }
+      rounds++;
+    }
+    assert.ok(rounds >= 5, `${id}: only ${rounds} rounds before the pool ran out`);
+  }
+  assert.ok(!packFresh(PACKS.shape, 'any'));
+});

@@ -1,5 +1,6 @@
-// Hovering a small flag or coat of arms with a mouse shows it enlarged beside it. One
-// listener for the whole page, so every screen has it without asking.
+// Hovering a small flag or coat of arms with a mouse shows it enlarged beside it, only
+// inside a [data-hover-zoom] container: where the picture is what you are looking at, not
+// a flag beside a name.
 
 const FLAGS = 'img[src*="flagcdn.com/"], img[src*="assets/flags/"]';
 const EMBLEMS = '.cp-emblem, .quiz-emblem img, .is-emblem img, .cov-emblem img';
@@ -75,7 +76,8 @@ function watch() {
 export function initHoverZoom() {
   document.addEventListener('pointerover', (e) => {
     if (e.pointerType !== 'mouse' || e.buttons) return;
-    const img = e.target.closest?.(`${FLAGS}, ${EMBLEMS}`);
+    const found = e.target.closest?.(`${FLAGS}, ${EMBLEMS}`);
+    const img = found?.closest('[data-hover-zoom]') ? found : null;
     if (img === current) return;
     hide();
     if (img) show(img);

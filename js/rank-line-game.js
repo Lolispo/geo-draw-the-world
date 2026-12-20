@@ -6,7 +6,7 @@ import { playPlace, playSkip, playScoreReveal, playClick, playNav } from './soun
 import { getHighScore, saveScore } from './high-scores.js';
 import { allows } from './dataset-games.js';
 import { loadDatasets, loadEntities, inCountryPool, getDataset, getDatasetList, getEntries, formatValue } from './datasets.js';
-import { openCountryPanel } from './country-panel.js';
+import { openCountryPanel, isCountryPanelOpen } from './country-panel.js';
 import { flagUrl } from './flags.js';
 import { territoriesToggle } from './territories-toggle.js';
 import { gameHeader, headerStat, hearts, resultsPanel } from './game-chrome.js';
@@ -385,7 +385,7 @@ export class RankLineGame {
     if (!inert) {
       row.classList.add('is-clickable');
       row.title = `View ${entry.name}`;
-      row.addEventListener('click', () => openCountryPanel(entry.code));
+      row.addEventListener('click', () => openCountryPanel(entry.code, { inGame: !this.gameOver }));
     }
     return row;
   }
@@ -490,7 +490,7 @@ export class RankLineGame {
   }
 
   _handleKey(e) {
-    if (!this._isScreenActive() || this._picking) return;
+    if (!this._isScreenActive() || this._picking || isCountryPanelOpen()) return;
 
     // Results screen: Space / Enter replays
     if (this.gameOver) {

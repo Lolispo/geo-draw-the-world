@@ -229,7 +229,7 @@ export function checkQuestion(q, qd) {
       if (codes.some((c) => !nat[c])) return 'an option has no language';
       const same = codes.filter((c) => nat[c].lang === card.lang).length;
       if (same > MAX_SAME_LANGUAGE) return `${same} options share the card's language`;
-      if (q.native.city !== card.city.native || q.native.person !== card.person.native) return 'card differs from data';
+      if (q.native.person !== card.person.native) return 'card differs from data';
       if (!askable(qd, ans)) return 'its own name gives the answer away, or it has no "thank you"';
       if (bandForFam(qd.famRank(ans)) !== q.band) return 'familiarity band mismatch';
       return null;

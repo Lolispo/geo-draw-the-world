@@ -84,8 +84,8 @@ export const SOURCES = {
     version: '46.0.0',
     license: 'Unicode License v3',
     licenseUrl: 'https://www.unicode.org/license.txt',
-    provides: 'which languages each country speaks and by what share, and each language\'s own name',
-    writes: ['data/native.json', 'data/languages.json'],
+    provides: 'which languages each country speaks and by what share, each language\'s own name, and three-letter country codes',
+    writes: ['data/native.json', 'data/languages.json', 'data/iso3.json'],
   },
 
   'wiktionary': {

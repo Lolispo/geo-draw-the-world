@@ -5,6 +5,7 @@ import { loadEntities, loadAttributes, loadAliases, getAliases } from './dataset
 import { getIncludeTerritories } from './settings.js';
 import { territoriesToggle } from './territories-toggle.js';
 import { gameHeader } from './game-chrome.js';
+import { openCountryPanel } from './country-panel.js';
 import { getHighScore, saveScore } from './high-scores.js';
 import { playClick, playPlace, playSkip, playScoreReveal } from './sounds.js';
 import {
@@ -294,6 +295,7 @@ export class NamesGame {
       }
       const li = document.createElement('li');
       li.className = 'names-entry';
+      if (e.codes.length === 1) li.dataset.code = e.codes[0];
       li.setAttribute('aria-label', `${e.name.length} characters, starts with ${e.letter}`);
       let word = document.createElement('span');
       word.className = 'names-word';
@@ -415,5 +417,12 @@ export class NamesGame {
       : `${total - r.found.size} missed, shown in orange. ${bestText}`;
     this._msgEl.classList.add('is-result');
     this._controls.classList.add('is-done');
+    // Only once the board is over: a country's preview names its neighbours, which would
+    // fill in the rest of a board.
+    this._board.classList.add('is-linked');
+    this._board.addEventListener('click', (ev) => {
+      const li = ev.target.closest('.names-entry[data-code]');
+      if (li) openCountryPanel(li.dataset.code);
+    });
   }
 }

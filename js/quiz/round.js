@@ -104,7 +104,9 @@ export function buildTypeRound({ seed, type, size, mix, opts = {} }, raw, { terr
   const out = [];
   for (const band of bands) {
     let q = null;
-    for (const b of fallbackBands(band)) {
+    // A round that skips seen countries stays inside its own bands, so running out of
+    // the familiar ones ends the cycle instead of reaching for obscure ones.
+    for (const b of fallbackBands(band).filter((x) => !opts.avoid || mix[x])) {
       for (let i = 0; i < ATTEMPTS && !q; i++) {
         const c = gen(rng, b, qd, { ...opts });
         if (c && !seen.has(c.reveal) && !(c.flag && seen.has(`flag:${c.flag}`))) q = c;

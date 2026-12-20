@@ -165,7 +165,7 @@
       "endpoint": "https://cdn.jsdelivr.net/npm",
       "license": "Unicode License v3",
       "licenseUrl": "https://www.unicode.org/license.txt",
-      "provides": "which languages each country speaks and by what share, and each language's own name",
+      "provides": "which languages each country speaks and by what share, each language's own name, and three-letter country codes",
       "files": [
         {
           "path": "data/native.json",
@@ -176,6 +176,11 @@
           "path": "data/languages.json",
           "retrieved": "2026-12-07T09:13:37+01:00",
           "covers": null
+        },
+        {
+          "path": "data/iso3.json",
+          "retrieved": "2026-12-18T08:45:00+01:00",
+          "covers": 245
         }
       ],
       "retrieved": "2026-12-07T09:13:37+01:00",

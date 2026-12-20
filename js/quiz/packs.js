@@ -28,7 +28,7 @@ export const PACKS = {
     poolsLabel: 'Countries',
     defaultPool: 'mixed',
     pools: {
-      known: { label: 'Well known', sub: 'Ones most people could name', mix: { gentle: 55, easy: 45 } },
+      known: { label: 'Well known', sub: 'Ones most people could name', mix: { gentle: 55, easy: 45 }, fresh: true },
       mixed: { label: 'Mixed', sub: 'Mostly familiar, a few harder', mix: { gentle: 30, easy: 40, medium: 20, hard: 10 } },
       any: { label: 'Anywhere', sub: 'Small and obscure ones too', mix: { easy: 15, medium: 40, hard: 45 } },
     },
@@ -58,6 +58,7 @@ export const PACKS = {
     title: 'In Their Own Words',
     type: 'native',
     size: 10,
+    fresh: true,
     mix: { gentle: 15, easy: 40, medium: 30, hard: 15 },
   },
   'flag-picker': {
@@ -94,6 +95,10 @@ export const packLevelLabel = (pack, level, pool) => {
 };
 export const packTitle = (pack, level, pool) => (pack.levels ? `${pack.title} · ${packLevelLabel(pack, level, pool)}` : pack.title);
 // What buildTypeRound takes from the pack for this choice.
+// A small pool plays through every country before any comes back (`fresh` on the pack or
+// on one of its pools).
+export const packFresh = (pack, pool) => !!(pack.fresh || (pack.pools && pack.pools[packPool(pack, pool)]?.fresh));
+
 export const packRoundCfg = (pack, level, pool) => {
   if (!pack.levels) return { mix: pack.mix, opts: {} };
   const lv = pack.levels[packLevel(pack, level)];
