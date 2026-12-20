@@ -1,0 +1,34 @@
+scripts/build-regions.mjs
+  s_2efbf6bf70163f::t_8f93100b7178a2 1-136
+  s_2efbf6bf70163f::t_b8f7622fd422e1 137-138
+css/style.css
+  s_2efbf6bf70163f::t_606939b5ef7651 2073-2075
+data/regions/cn.json
+  s_2efbf6bf70163f::t_da2a4d2de8be48 1
+data/regions/us.json
+  s_2efbf6bf70163f::t_523634b39d043e 1
+js/country-panel.js
+  s_2efbf6bf70163f::t_73343097a3d640 19,317-326
+js/data-explorer.js
+  s_2efbf6bf70163f::t_334ec931e3b111 17,100,142-143,175,194,199-201,380-481,485,492-497,542,548-551,579-580,582-590,595,607,629,635
+js/regions.js
+  s_2efbf6bf70163f::t_8d169f9a59fe5d 1-20
+scripts/lib/sources.mjs
+  s_2efbf6bf70163f::t_c46b8e899299f3 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bb7ee911bd3278d54346c4f2d8aef025233a8dcd",
+  "prompts": {},
+  "sessions": {
+    "s_2efbf6bf70163f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b880e9db-b590-4226-87be-04d026fe5794",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Petter Andersson <12279747+Lolispo@users.noreply.github.com>"
+    }
+  }
+}
