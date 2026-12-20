@@ -1,0 +1,63 @@
+css/style.css
+  s_2efbf6bf70163f::t_7ffa32051424ee 3465-3466,3616-3622,3633,4140-4143
+  s_2efbf6bf70163f::t_2fb36aa5b72482 3467-3471
+data/iso3.json
+  s_2efbf6bf70163f::t_03109862a9b8e2 1-249
+data/sources.json
+  s_2efbf6bf70163f::t_d95561c21892f3 168,179-183
+js/country-panel.js
+  s_2efbf6bf70163f::t_f60efcd3baa270 18,68-69,74-75,295-296
+js/data-explorer.js
+  s_2efbf6bf70163f::t_6dabb411c5a50e 698
+js/hover-zoom.js
+  s_2efbf6bf70163f::t_28c74a9ea9cac1 1-3,79-80
+js/names-game.js
+  s_2efbf6bf70163f::t_764b81da0c394f 8,298,420-426
+js/quiz-game.js
+  s_2efbf6bf70163f::t_88fe41dab4feb7 21,51-99,233,235-243,372,514-516,528-530,549-550,678
+  s_2efbf6bf70163f::t_5f903cc63ee63f 23,571
+js/quiz/audit.js
+  s_2efbf6bf70163f::t_434ca0d7db7862 232
+js/quiz/generators/native.js
+  s_2efbf6bf70163f::t_96fbc142c75fda 1-2,28,31
+js/quiz/generators/shape.js
+  s_2efbf6bf70163f::t_bd579c88a06c8e 30-31,33,66,69
+js/quiz/packs.js
+  s_2efbf6bf70163f::t_eb36da9b0ad964 31,61,98-101
+js/quiz/round.js
+  s_2efbf6bf70163f::t_583e433e8aeb48 107-109
+js/rank-line-game.js
+  s_2efbf6bf70163f::t_f9b9612248800f 9,388,493
+scripts/build-iso3.mjs
+  s_2efbf6bf70163f::t_a535b4f22f6a24 1-22
+scripts/build-sources.mjs
+  s_2efbf6bf70163f::t_adb34e47214f6c 48
+scripts/lib/provenance.mjs
+  s_2efbf6bf70163f::t_608a122cc81c48 87-88
+tests/quiz/packs.test.mjs
+  s_2efbf6bf70163f::t_faa98f48fd0243 65-90
+js/quiz/controls/dom.js
+  s_2efbf6bf70163f::t_861ed81d7d9f72 1-2,26-33
+js/quiz/controls/gaps.js
+  s_2efbf6bf70163f::t_8a903813a001f6 3,19
+js/quiz/controls/multi.js
+  s_2efbf6bf70163f::t_16954f1887e7a9 3,11-13
+js/quiz/controls/order.js
+  s_2efbf6bf70163f::t_0c73c48d35b7b5 3,12-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f965735411ec05970f076665b7e1c0ede3bb24a5",
+  "prompts": {},
+  "sessions": {
+    "s_2efbf6bf70163f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b880e9db-b590-4226-87be-04d026fe5794",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Petter Andersson <12279747+Lolispo@users.noreply.github.com>"
+    }
+  }
+}
