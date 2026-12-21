@@ -18,7 +18,7 @@ function read(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
 }
 function write(key, value) {
-  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode */ }
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -199,7 +199,33 @@ export function loadTeams() {
 }
 
 export function saveTeams(teams) {
-  write(TEAMS, teams);
+  return write(TEAMS, teams);
+}
+
+// An uploaded picture, made small enough to keep in this browser: about a flag's width,
+// and its shape held to what still reads as a flag.
+const PIC_W = 240;
+export function shrinkPicture(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const im = new Image();
+    im.onload = () => {
+      URL.revokeObjectURL(url);
+      const aspect = Math.min(3, Math.max(0.5, im.width / im.height));
+      const c = document.createElement('canvas');
+      c.width = PIC_W;
+      c.height = Math.round(PIC_W / aspect);
+      const x = c.getContext('2d');
+      // Cover the frame, cropping the overflow, so a tall photo does not squash.
+      const scale = Math.max(c.width / im.width, c.height / im.height);
+      const w = im.width * scale, h = im.height * scale;
+      x.drawImage(im, (c.width - w) / 2, (c.height - h) / 2, w, h);
+      const png = c.toDataURL('image/png');
+      resolve(png.length < 60000 ? png : c.toDataURL('image/jpeg', 0.85));
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); reject(new Error('unreadable')); };
+    im.src = url;
+  });
 }
 
 // Points become a share of a fixed number of entries. Rounding down and then handing the
@@ -216,9 +242,24 @@ export function splitEntries(teams, total = ENTRIES) {
   return out;
 }
 
+// Flags made for teams rather than countries, offered beside every country's.
+export const TEAM_FLAGS = ['Data', 'Forward', 'App', 'Platform'].map((name) => ({
+  name, id: `team-${name.toLowerCase()}`, src: `./img/team-flags/${name.toLowerCase()}.svg`,
+}));
+
+export function useTeamFlag(team, preset) {
+  team.image = preset.src;
+  team.imageId = preset.id;
+  team.imageName = preset.name;
+}
+
+// A team's own picture, when it has one, stands in for a country's flag everywhere.
+export const teamFlagSrc = (t, size = 'w40') => t.image || flagUrl(t.code, size);
+export const teamFlagKey = (t) => (t.image ? `img-${t.imageId}` : t.code);
+
 export function renderTeams(el, teams, byCode, total = ENTRIES) {
   const counts = splitEntries(teams, total);
-  const codes = teams.map((t) => t.code);
+  const codes = teams.map(teamFlagKey);
   const shared = codes.some((c, i) => codes.indexOf(c) !== i);
   el.innerHTML = `
     <div class="frp-head"><h3>Team draw</h3><button type="button" class="frp-close" aria-label="Close">×</button></div>
@@ -232,9 +273,12 @@ export function renderTeams(el, teams, byCode, total = ENTRIES) {
     </div>
     <div class="frp-teams">${teams.map((t, i) => `
       <div class="frp-team" data-i="${i}">
-        ${img(t.code, 'frp-team-flag')}
+        <img class="frp-team-flag" src="${teamFlagSrc(t)}" alt="">
         <input class="frp-name" value="${esc(t.name)}" aria-label="Team name" maxlength="30">
-        <input class="frp-flag" value="${esc(byCode.get(t.code)?.name || t.code)}" list="flag-ring-names" aria-label="Flag" autocomplete="off">
+        <input class="frp-flag" value="${t.image ? esc(t.imageName || 'Own picture') : esc(byCode.get(t.code)?.name || t.code)}" list="flag-ring-names" aria-label="Flag" autocomplete="off"${t.image ? ' disabled' : ''}>
+        ${t.image
+          ? '<button type="button" class="btn frp-pic frp-pic-remove">Remove</button>'
+          : '<label class="btn frp-pic">Picture<input type="file" accept="image/*" hidden></label>'}
         <input class="frp-points" type="number" min="0" step="1" inputmode="numeric" value="${t.points}" aria-label="Points">
         <span class="frp-share">${counts[i]}</span>
         <button type="button" class="frp-remove" aria-label="Remove team"${teams.length <= 2 ? ' disabled' : ''}>×</button>
@@ -243,6 +287,7 @@ export function renderTeams(el, teams, byCode, total = ENTRIES) {
     <p class="frp-warn"${shared ? '' : ' hidden'}>Two teams share a flag, so their entries look the same in the ring.</p>
     <div class="frp-actions">
       <button type="button" class="btn frp-add">+ Add team</button>
+      <button type="button" class="btn frp-preset">Use the four team flags</button>
       <button type="button" class="btn btn-accent frp-go">Start draw</button>
     </div>`;
 }

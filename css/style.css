@@ -3452,10 +3452,14 @@ a.hub-go:hover { text-decoration: underline; }
 .frp-detail { padding: 0 2px 10px; }
 .frp-clear { margin-top: 16px; }
 .frp-teams { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
-.frp-team { display: grid; grid-template-columns: 28px 1fr 64px 44px 28px; grid-template-areas: "flag name points share x" ". pick pick pick ."; gap: 4px 6px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.frp-team { display: grid; grid-template-columns: 28px 1fr 64px 44px 28px; grid-template-areas: "flag name points share x" ". pick pick pic pic"; gap: 4px 6px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
 .frp-team-flag { grid-area: flag; height: 18px; border-radius: 2px; }
 .frp-name { grid-area: name; }
 .frp-flag { grid-area: pick; }
+.flag-ring-panel .btn.frp-pic { grid-area: pic; padding: 6px; font-size: 13px; text-align: center; cursor: pointer; background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; }
+.flag-ring-panel .btn.frp-pic:hover { border-color: var(--accent); }
+.frp-flag:disabled { color: var(--text-dim); }
+.frp-team-flag { width: 28px; object-fit: contain; }
 .frp-points { grid-area: points; }
 .frp-share { grid-area: share; text-align: right; font-variant-numeric: tabular-nums; }
 .frp-share small { color: var(--text-dim); }
@@ -3471,7 +3475,8 @@ a.hub-go:hover { text-decoration: underline; }
   font-size: 16px; /* iOS zooms into anything smaller on focus */
 }
 .frp-warn { color: var(--orange); margin: 8px 0 0; }
-.frp-actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; }
+.frp-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 14px; }
+.frp-actions .frp-go { margin-left: auto; }
 .flag-ring-bar [hidden], .flag-ring-panel [hidden] { display: none; }
 .flag-ring-panel .btn { padding: 8px 14px; font-size: 14px; }
 .frp-scope { display: inline-flex; margin-top: 10px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }

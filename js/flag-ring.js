@@ -8,7 +8,7 @@ import { flagUrl } from './flags.js';
 import { loadEntities, loadFlags, getEntity, inCountryPool } from './datasets.js';
 import {
   modeKey, modeLabel, saveRun, clearRuns, roundResult,
-  loadTeams, saveTeams, splitEntries, clampEntries, ENTRIES, renderScores, renderTeams,
+  loadTeams, saveTeams, TEAM_FLAGS, useTeamFlag, teamFlagSrc, teamFlagKey, shrinkPicture, splitEntries, clampEntries, ENTRIES, renderScores, renderTeams,
 } from './flag-ring-board.js';
 
 const SPEED = 0.6;            // ring radii per second
@@ -339,7 +339,8 @@ export class FlagRing {
     this.flags = flags.map((f) => ({ ...f }));
     this.byCode = new Map(this.flags.map((f) => [f.code, f]));
     this.namesEl.innerHTML = this.flags
-      .map((f) => `<option value="${f.name.replace(/"/g, '&quot;')}">`).join('');
+      .map((f) => `<option value="${f.name.replace(/"/g, '&quot;')}">`).join('')
+      + TEAM_FLAGS.map((t) => `<option value="${t.name} (team flag)">`).join('');
     for (const f of this.flags) this._sprite(f);
   }
 
@@ -367,7 +368,7 @@ export class FlagRing {
       gx.drawImage(c, 0, 0);
       this.graySprites.set(flag.code, g);
     };
-    img.src = flagUrl(flag.code, 'w160');
+    img.src = this._flagSrc(flag, 'w160');
   }
 
   // `params` comes from the URL; anything it leaves out falls back to what was last used.
@@ -446,13 +447,29 @@ export class FlagRing {
     const counts = splitEntries(this.teams, this.settings.entries);
     const out = [];
     this.teams.forEach((t, i) => {
-      const base = this.byCode.get(t.code);
+      const base = t.image ? this._customFlag(t) : this.byCode.get(t.code);
       if (!base) return;
       const team = Object.assign(Object.create(base), { name: t.name, team: i });
       for (let k = 0; k < counts[i]; k++) out.push(team);
     });
     return out;
   }
+
+  // An uploaded picture joins the flags under a key of its own, so the ring, the banner
+  // and the winner screen draw it like any flag.
+  _customFlag(t) {
+    const key = teamFlagKey(t);
+    let f = this.byCode.get(key);
+    if (!f) {
+      f = { code: key, name: t.name, image: t.image };
+      this.byCode.set(key, f);
+      this._sprite(f);
+    }
+    f.name = t.name;
+    return f;
+  }
+
+  _flagSrc(flag, size) { return flag.image || flagUrl(flag.code, size); }
 
   get _teamMode() { return this.settings.region === 'teams'; }
 
@@ -514,6 +531,26 @@ export class FlagRing {
       this._setEntries(this.settings.entries + Number(stepBtn.dataset.step));
       return;
     }
+    const pic = t.closest('.frp-pic-remove');
+    if (pic) {
+      const team = this.teams[Number(pic.closest('[data-i]').dataset.i)];
+      delete team.image;
+      delete team.imageId;
+      delete team.imageName;
+      saveTeams(this.teams);
+      this._renderPanel();
+      return;
+    }
+    if (t.closest('.frp-preset')) {
+      this.teams = TEAM_FLAGS.map((p) => {
+        const team = { name: p.name, code: 'un', points: 10 };
+        useTeamFlag(team, p);
+        return team;
+      });
+      saveTeams(this.teams);
+      this._renderPanel();
+      return;
+    }
     const remove = t.closest('.frp-remove');
     if (remove && this.teams.length > 2) {
       this.teams.splice(Number(remove.closest('[data-i]').dataset.i), 1);
@@ -539,21 +576,52 @@ export class FlagRing {
     const row = e.target.closest('[data-i]');
     if (!row) return;
     const team = this.teams[Number(row.dataset.i)];
+    if (e.target.matches('.frp-pic input')) {
+      if (committed && e.target.files[0]) this._usePicture(team, e.target.files[0]);
+      return;
+    }
     if (e.target.matches('.frp-name')) team.name = e.target.value.trim() || team.name;
     if (e.target.matches('.frp-points')) team.points = Math.max(0, Number(e.target.value) || 0);
     if (e.target.matches('.frp-flag')) {
       if (!committed) return;
       const q = e.target.value.trim().toLowerCase();
+      const preset = TEAM_FLAGS.find((p) => q === p.name.toLowerCase() || q === `${p.name.toLowerCase()} (team flag)`);
+      if (preset) {
+        useTeamFlag(team, preset);
+        saveTeams(this.teams);
+        this._renderPanel();
+        return;
+      }
       const f = this.flags.find((x) => x.name.toLowerCase() === q || x.code === q)
         || this.flags.find((x) => x.name.toLowerCase().startsWith(q));
       if (f) team.code = f.code;
       e.target.value = this.byCode.get(team.code)?.name || team.code;
       row.querySelector('.frp-team-flag').src = flagUrl(team.code, 'w40');
-      const codes = this.teams.map((t) => t.code);
+      const codes = this.teams.map(teamFlagKey);
       this.panelEl.querySelector('.frp-warn').hidden = !codes.some((c, i) => codes.indexOf(c) !== i);
     }
     saveTeams(this.teams);
     this._showShares();
+  }
+
+  async _usePicture(team, file) {
+    try {
+      team.image = await shrinkPicture(file);
+    } catch {
+      this.panelEl.querySelector('.frp-warn').hidden = false;
+      this.panelEl.querySelector('.frp-warn').textContent = 'That picture could not be read.';
+      return;
+    }
+    team.imageId = Date.now().toString(36);
+    delete team.imageName;
+    if (!saveTeams(this.teams)) {
+      delete team.image;
+      delete team.imageId;
+      this.panelEl.querySelector('.frp-warn').hidden = false;
+      this.panelEl.querySelector('.frp-warn').textContent = 'No room left in this browser for another picture.';
+      return;
+    }
+    this._renderPanel();
   }
 
   _setEntries(n) {
@@ -623,7 +691,7 @@ export class FlagRing {
         const state = place === 1 ? 'winner' : left ? `${left} left` : `out · ${ordinal(place)}`;
         const kills = mine.reduce((n, b) => n + (b.kills || 0), 0);
         return `<span class="flag-ring-chip ${cls}">
-          <img src="${flagUrl(t.code, 'w40')}" alt="">${t.name} <em>${state}${kills ? ` · ☠ ${kills}` : ''}</em></span>`;
+          <img src="${teamFlagSrc(t)}" alt="">${t.name} <em>${state}${kills ? ` · ☠ ${kills}` : ''}</em></span>`;
       }).join('');
       return;
     }
@@ -673,7 +741,7 @@ export class FlagRing {
     const watched = events.filter((b) => this.settings.watch.includes(b.flag.code));
     if (watched.length) {
       const b = watched[watched.length - 1];
-      this.bannerEl.innerHTML = `<img src="${flagUrl(b.flag.code, 'w160')}" alt="">
+      this.bannerEl.innerHTML = `<img src="${this._flagSrc(b.flag, 'w160')}" alt="">
         <span><b>${b.flag.name}</b> is out — ${ordinal(b.place)} of ${this.sim.total}</span>`;
       this.bannerEl.hidden = false;
       this._bannerUntil = now + 3500;
@@ -692,7 +760,7 @@ export class FlagRing {
       shown = b;
     }
     if (shown) {
-      this.bannerEl.innerHTML = `<img src="${flagUrl(shown.flag.code, 'w160')}" alt="">
+      this.bannerEl.innerHTML = `<img src="${this._flagSrc(shown.flag, 'w160')}" alt="">
         <span><b>${shown.flag.name}</b> is out — ${ordinal(this.teamPlace.get(shown.flag.team))}</span>`;
       this.bannerEl.hidden = false;
       this._bannerUntil = now + 3500;
@@ -706,7 +774,7 @@ export class FlagRing {
     this.introEl.hidden = true;
     const f = this.sim.winner.flag;
     if (this._teamMode) this.teamPlace.set(f.team, 1);
-    this.winnerEl.querySelector('img').src = flagUrl(f.code, 'w640');
+    this.winnerEl.querySelector('img').src = this._flagSrc(f, 'w640');
     this.winnerEl.querySelector('.flag-ring-winner-name').textContent = f.name;
     this.winnerEl.querySelector('.flag-ring-winner-sub').textContent =
       this._teamMode ? 'wins the draw' : 'is the last flag standing';
